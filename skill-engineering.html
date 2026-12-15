@@ -311,6 +311,8 @@ footer a { font-size: 0.92rem; }
 .flow-svg .frsit { fill: var(--stop) !important; }
 .flow-svg .fsmall { fill: var(--muted) !important; }
 .flow-list { display: none; }
+.flow-svg .fdia { fill: #fdf6e3; }
+
 .flow figcaption { font-size: 0.9rem; color: var(--muted); }
 @media (max-width: 680px) {
   .flow-svg { display: none; }
@@ -478,12 +480,51 @@ footer a { font-size: 0.92rem; }
     <section id="rsi">
       <p class="eyebrow">RSI · Recursive self-improvement proposal</p>
       <h2>If it happens again, which test will catch it?</h2>
-      <p>Some mistakes never reach the user. The result looks right, the process skipped the confirmation, and no one complains. So how would we know this version has a problem? In the RSI proposal, I suggested reviewing run logs and turning confirmed issues into tests that every new version must pass.</p>
-      <ol class="reasoning">
-        <li><strong>Find the first deviation.</strong> Within agreed permissions, review run logs regularly and use a script to compare the order of confirmation and write. An agent builds the timeline and a person confirms the cause. If a rule is unclear, update the scenario card. If a tool lacks a check, fix the tool.</li>
-        <li><strong>Run the test on the old version first.</strong> Reproduce the conditions of the failure. If the faulty version still passes, the test hasn’t reproduced what happened.</li>
-        <li><strong>Then test the new version.</strong> Start from the same initial state. Check that the deviation is gone, that the normal flow still works and that nothing outside the scope changed. Give the reviewer the failures and the untested risks.</li>
-      </ol>
+      <p>Some mistakes never reach the user: the result looks right, but the process skipped the confirmation. The RSI proposal reviews run logs on a schedule and turns confirmed issues into tests every new version must pass.</p>
+      <figure class="flow rsi-flow">
+<svg class="flow-svg" viewBox="0 0 1000 370" role="img" aria-label="RSI review loop">
+<defs><marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1e3a5f"/></marker></defs>
+<path d="M110 203 C130 170 140 160 161 156" class="fe" marker-end="url(#ra)"/>
+<path d="M300 158 L321 164" class="fe" marker-end="url(#ra)"/>
+<path d="M350 202 C320 230 270 225 238 186" class="fe" marker-end="url(#ra)"/>
+<path d="M430 140 C450 100 470 80 486 78" class="fe" marker-end="url(#ra)"/>
+<path d="M440 190 C460 230 470 260 486 268" class="fe" marker-end="url(#ra)"/>
+<path d="M640 70 L836 70" class="fe" marker-end="url(#ra)"/>
+<path d="M640 92 C660 120 660 168 661 172" class="fe" marker-end="url(#ra)"/>
+<path d="M825 165 C850 160 900 140 912 108" class="fe" marker-end="url(#ra)"/>
+<path d="M915 104 L915 231" class="fe" marker-end="url(#ra)"/>
+<path d="M915 287 C915 345 880 345 820 345 L120 345 C80 345 72 330 72 261" class="fe" marker-end="url(#ra)"/>
+<text x="290" y="242" text-anchor="middle" class="fsmall" font-size="10.5">The review misjudged</text>
+<text x="472" y="226" text-anchor="start" class="fsmall" font-size="10.5">Not an agent issue</text>
+<text x="738" y="58" text-anchor="middle" class="fsmall" font-size="10.5">Unclear instructions or tool bug</text>
+<text x="745" y="134" text-anchor="middle" class="fsmall" font-size="10.5">Gap in requirements</text>
+<rect x="10" y="205" width="125" height="52" rx="8" class="fn"/>
+<text x="72.5" y="227.2" text-anchor="middle" font-size="12.5">Collect</text>
+<text x="72.5" y="244.1" text-anchor="middle" font-size="11.0" class="fsmall">scheduled log pulls</text>
+<rect x="165" y="130" width="135" height="52" rx="8" class="fn"/>
+<text x="232.5" y="152.2" text-anchor="middle" font-size="12.5">Judge</text>
+<text x="232.5" y="169.1" text-anchor="middle" font-size="11.0" class="fsmall">rules + LLM judge</text>
+<rect x="490" y="52" width="150" height="52" rx="8" class="fn"/>
+<text x="565.0" y="74.2" text-anchor="middle" font-size="12.5">Save as a</text>
+<text x="565.0" y="91.1" text-anchor="middle" font-size="11.0" class="fsmall">regression test</text>
+<rect x="490" y="245" width="170" height="52" rx="8" class="fn"/>
+<text x="575.0" y="267.2" text-anchor="middle" font-size="12.5">Hand off</text>
+<text x="575.0" y="284.1" text-anchor="middle" font-size="11.0" class="fsmall">platform / data / model</text>
+<rect x="665" y="148" width="160" height="52" rx="8" class="fn"/>
+<text x="745.0" y="170.2" text-anchor="middle" font-size="12.5">Back to requirements</text>
+<text x="745.0" y="187.1" text-anchor="middle" font-size="11.0" class="fsmall">update scenario &amp; eval</text>
+<rect x="840" y="52" width="150" height="52" rx="8" class="fn"/>
+<text x="915.0" y="74.2" text-anchor="middle" font-size="12.5">Revise instructions</text>
+<text x="915.0" y="91.1" text-anchor="middle" font-size="11.0" class="fsmall">test again</text>
+<rect x="840" y="235" width="150" height="52" rx="8" class="fn"/>
+<text x="915.0" y="257.2" text-anchor="middle" font-size="12.5">Regression gate</text>
+<text x="915.0" y="274.1" text-anchor="middle" font-size="11.0" class="fsmall">no old test regresses</text>
+<polygon points="395,118 467,168 395,218 323,168" class="fn fdia"/>
+<text x="395" y="164.2" text-anchor="middle" font-size="12.5">Triage</text>
+<text x="395" y="181.1" text-anchor="middle" font-size="11.0" class="fsmall">a person confirms</text>
+</svg>
+        <ol class="flow-list"><li>Collect · scheduled log pulls</li><li>Judge · rules + LLM judge</li><li>Triage · a person confirms</li><li>Save as a regression test</li><li>Unclear instructions or tool bug → Revise instructions · test again</li><li>Gap in requirements → Back to requirements · update scenario &amp; eval</li><li>Not an agent issue → Hand off · platform / data / model</li><li>Regression gate · no old test regresses</li></ol>
+      </figure>
       <div class="finding">
         <strong>How far has this gone?</strong>
         <p>We’ve pulled replays by hand and used scripts to check some operations. Scheduled reviews, automatic regression tests and release integration are still proposals. Here, “self-improvement” means turning newly found issues into future checks. A person still decides what ships.</p>

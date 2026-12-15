@@ -268,6 +268,8 @@ nav .links { margin-left: auto; }
 .flow-svg .frsit { fill: var(--stop) !important; }
 .flow-svg .fsmall { fill: var(--muted) !important; }
 .flow-list { display: none; }
+.flow-svg .fdia { fill: #fdf6e3; }
+
 .flow figcaption { font-size: 0.9rem; color: var(--muted); }
 @media (max-width: 680px) {
   .flow-svg { display: none; }
@@ -433,12 +435,50 @@ nav .links { margin-left: auto; }
     <section id="rsi">
       <p class="eyebrow">RSI · 自进化方案</p>
       <h2>下次再犯，哪条测试会拦住它？</h2>
-      <p>有些错误用户不会发现。结果看起来是对的，过程却越过了确认，线上也不会有人投诉。那怎么知道这一版有问题？在 RSI 方案里，我建议主动检查运行记录，把确认过的问题变成下次改版时必测的用例。</p>
-      <ol class="reasoning">
-        <li><strong>先找第一处偏差。</strong>在授权范围内定期检查运行记录，让脚本比对确认和写入的先后。Agent 整理时间线，人核实原因。规则没说清就回到场景卡，工具缺少校验就改工具。</li>
-        <li><strong>让旧版先跑这条测试。</strong>复现出错时的条件。要是出过错的旧版照样能过，就得先查用例有没有复现当时的情况。</li>
-        <li><strong>再验新版。</strong>从同一初始状态重跑，检查偏差有没有消失，也检查正常流程还能不能完成、范围外的数据有没有被动过。把失败记录和没验证的风险交给人决定。</li>
-      </ol>
+      <p>有些错误用户不会发现：结果看起来对，过程却越过了确认。RSI 方案是主动巡检运行记录，把确认过的问题变成下一版必测的用例。</p>
+      <figure class="flow rsi-flow">
+<svg class="flow-svg" viewBox="0 0 1000 370" role="img" aria-label="RSI 巡检流程图">
+<defs><marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1e3a5f"/></marker></defs>
+<path d="M110 203 C130 170 140 160 161 156" class="fe" marker-end="url(#ra)"/>
+<path d="M300 158 L321 164" class="fe" marker-end="url(#ra)"/>
+<path d="M350 202 C320 230 270 225 238 186" class="fe" marker-end="url(#ra)"/>
+<path d="M430 140 C450 100 470 80 486 78" class="fe" marker-end="url(#ra)"/>
+<path d="M440 190 C460 230 470 260 486 268" class="fe" marker-end="url(#ra)"/>
+<path d="M640 70 L836 70" class="fe" marker-end="url(#ra)"/>
+<path d="M640 92 C660 120 660 168 661 172" class="fe" marker-end="url(#ra)"/>
+<path d="M825 165 C850 160 900 140 912 108" class="fe" marker-end="url(#ra)"/>
+<path d="M915 104 L915 231" class="fe" marker-end="url(#ra)"/>
+<path d="M915 287 C915 345 880 345 820 345 L120 345 C80 345 72 330 72 261" class="fe" marker-end="url(#ra)"/>
+<text x="290" y="242" text-anchor="middle" class="fsmall" font-size="11">巡检自己判错了</text>
+<text x="472" y="226" text-anchor="start" class="fsmall" font-size="11">不是 Agent 的问题</text>
+<text x="738" y="58" text-anchor="middle" class="fsmall" font-size="11">说明没写清或工具有缺陷</text>
+<text x="745" y="134" text-anchor="middle" class="fsmall" font-size="11">需求或规则有缺口</text>
+<rect x="10" y="205" width="125" height="52" rx="8" class="fn"/>
+<text x="72.5" y="227.1" text-anchor="middle" font-size="13">采集</text>
+<text x="72.5" y="244.7" text-anchor="middle" font-size="11.5" class="fsmall">定时拉运行记录</text>
+<rect x="165" y="130" width="135" height="52" rx="8" class="fn"/>
+<text x="232.5" y="152.1" text-anchor="middle" font-size="13">判定</text>
+<text x="232.5" y="169.7" text-anchor="middle" font-size="11.5" class="fsmall">规则 + 模型裁判</text>
+<rect x="490" y="52" width="150" height="52" rx="8" class="fn"/>
+<text x="565.0" y="82.5" text-anchor="middle" font-size="13">先存成回归用例</text>
+<rect x="490" y="245" width="170" height="52" rx="8" class="fn"/>
+<text x="575.0" y="267.1" text-anchor="middle" font-size="13">转出</text>
+<text x="575.0" y="284.6" text-anchor="middle" font-size="11.5" class="fsmall">平台 / 数据 / 模型</text>
+<rect x="665" y="148" width="160" height="52" rx="8" class="fn"/>
+<text x="745.0" y="170.1" text-anchor="middle" font-size="13">回到需求</text>
+<text x="745.0" y="187.7" text-anchor="middle" font-size="11.5" class="fsmall">改场景卡和 Eval</text>
+<rect x="840" y="52" width="150" height="52" rx="8" class="fn"/>
+<text x="915.0" y="74.1" text-anchor="middle" font-size="13">改任务说明</text>
+<text x="915.0" y="91.7" text-anchor="middle" font-size="11.5" class="fsmall">再测一遍</text>
+<rect x="840" y="235" width="150" height="52" rx="8" class="fn"/>
+<text x="915.0" y="257.1" text-anchor="middle" font-size="13">回归门</text>
+<text x="915.0" y="274.6" text-anchor="middle" font-size="11.5" class="fsmall">旧用例不退化才放行</text>
+<polygon points="395,118 467,168 395,218 323,168" class="fn fdia"/>
+<text x="395" y="164.1" text-anchor="middle" font-size="13">分诊</text>
+<text x="395" y="181.7" text-anchor="middle" font-size="11.5" class="fsmall">人确认根因</text>
+</svg>
+        <ol class="flow-list"><li>采集 · 定时拉运行记录</li><li>判定 · 规则 + 模型裁判</li><li>分诊 · 人确认根因</li><li>先存成回归用例</li><li>说明没写清或工具有缺陷 → 改任务说明 · 再测一遍</li><li>需求或规则有缺口 → 回到需求 · 改场景卡和 Eval</li><li>不是 Agent 的问题 → 转出 · 平台 / 数据 / 模型</li><li>回归门 · 旧用例不退化才放行</li></ol>
+      </figure>
       <div class="finding">
         <strong>这件事做到了哪一步？</strong>
         <p>我们已经试过人工调取回放、用脚本检查部分操作。定时巡检、自动生成回归用例和接入发布流程还在方案阶段。这里的「自进化」指把新发现的问题变成下一次检查，发布仍由人决定。</p>

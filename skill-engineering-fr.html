@@ -311,6 +311,8 @@ footer a { font-size: 0.92rem; }
 .flow-svg .frsit { fill: var(--stop) !important; }
 .flow-svg .fsmall { fill: var(--muted) !important; }
 .flow-list { display: none; }
+.flow-svg .fdia { fill: #fdf6e3; }
+
 .flow figcaption { font-size: 0.9rem; color: var(--muted); }
 @media (max-width: 680px) {
   .flow-svg { display: none; }
@@ -478,12 +480,51 @@ footer a { font-size: 0.92rem; }
     <section id="rsi">
       <p class="eyebrow">RSI · Projet d’amélioration continue</p>
       <h2>Si l’erreur se reproduit, quel test l’arrêtera ?</h2>
-      <p>Certaines erreurs n’atteignent jamais l’utilisateur. Le résultat paraît juste, l’accord a été sauté, et personne ne se plaint. Comment savoir alors que cette version pose problème ? Dans le projet RSI, j’ai proposé d’examiner les journaux d’exécution et de transformer les problèmes confirmés en tests obligatoires pour chaque nouvelle version.</p>
-      <ol class="reasoning">
-        <li><strong>Trouver le premier écart.</strong> Dans le cadre des autorisations prévues, examiner régulièrement les journaux et comparer par script l’ordre de l’accord et de l’écriture. Un agent reconstitue la chronologie, une personne confirme la cause. Si une règle est floue, on revient à la fiche scénario. S’il manque un contrôle dans un outil, on corrige l’outil.</li>
-        <li><strong>Faire d’abord passer le test à l’ancienne version.</strong> Reproduire les conditions de l’erreur. Si la version fautive réussit quand même, le test ne reproduit pas ce qui s’est passé.</li>
-        <li><strong>Puis tester la nouvelle version.</strong> Repartir du même état initial. Vérifier que l’écart a disparu, que le parcours normal fonctionne toujours et que rien n’a bougé hors du périmètre. Transmettre les échecs et les risques non vérifiés à la personne qui décide.</li>
-      </ol>
+      <p>Certaines erreurs n’atteignent jamais l’utilisateur : le résultat paraît juste, mais l’accord a été sauté. Le projet RSI relit régulièrement les journaux d’exécution et transforme les problèmes confirmés en tests obligatoires pour chaque nouvelle version.</p>
+      <figure class="flow rsi-flow">
+<svg class="flow-svg" viewBox="0 0 1000 370" role="img" aria-label="Boucle de revue RSI">
+<defs><marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1e3a5f"/></marker></defs>
+<path d="M110 203 C130 170 140 160 161 156" class="fe" marker-end="url(#ra)"/>
+<path d="M300 158 L321 164" class="fe" marker-end="url(#ra)"/>
+<path d="M350 202 C320 230 270 225 238 186" class="fe" marker-end="url(#ra)"/>
+<path d="M430 140 C450 100 470 80 486 78" class="fe" marker-end="url(#ra)"/>
+<path d="M440 190 C460 230 470 260 486 268" class="fe" marker-end="url(#ra)"/>
+<path d="M640 70 L836 70" class="fe" marker-end="url(#ra)"/>
+<path d="M640 92 C660 120 660 168 661 172" class="fe" marker-end="url(#ra)"/>
+<path d="M825 165 C850 160 900 140 912 108" class="fe" marker-end="url(#ra)"/>
+<path d="M915 104 L915 231" class="fe" marker-end="url(#ra)"/>
+<path d="M915 287 C915 345 880 345 820 345 L120 345 C80 345 72 330 72 261" class="fe" marker-end="url(#ra)"/>
+<text x="290" y="242" text-anchor="middle" class="fsmall" font-size="10.5">La revue s’est trompée</text>
+<text x="472" y="226" text-anchor="start" class="fsmall" font-size="10.5">Pas un problème d’agent</text>
+<text x="738" y="58" text-anchor="middle" class="fsmall" font-size="10.5">Instructions floues ou outil défaillant</text>
+<text x="745" y="134" text-anchor="middle" class="fsmall" font-size="10.5">Lacune dans les besoins</text>
+<rect x="10" y="205" width="125" height="52" rx="8" class="fn"/>
+<text x="72.5" y="227.2" text-anchor="middle" font-size="12.5">Collecte</text>
+<text x="72.5" y="244.1" text-anchor="middle" font-size="11.0" class="fsmall">journaux à heure fixe</text>
+<rect x="165" y="130" width="135" height="52" rx="8" class="fn"/>
+<text x="232.5" y="152.2" text-anchor="middle" font-size="12.5">Jugement</text>
+<text x="232.5" y="169.1" text-anchor="middle" font-size="11.0" class="fsmall">règles + juge LLM</text>
+<rect x="490" y="52" width="150" height="52" rx="8" class="fn"/>
+<text x="565.0" y="74.2" text-anchor="middle" font-size="12.5">Enregistrer un</text>
+<text x="565.0" y="91.1" text-anchor="middle" font-size="11.0" class="fsmall">test de non-régression</text>
+<rect x="490" y="245" width="170" height="52" rx="8" class="fn"/>
+<text x="575.0" y="267.2" text-anchor="middle" font-size="12.5">Transfert</text>
+<text x="575.0" y="284.1" text-anchor="middle" font-size="11.0" class="fsmall">plateforme, données, modèle</text>
+<rect x="665" y="148" width="160" height="52" rx="8" class="fn"/>
+<text x="745.0" y="170.2" text-anchor="middle" font-size="12.5">Retour aux besoins</text>
+<text x="745.0" y="187.1" text-anchor="middle" font-size="11.0" class="fsmall">fiche scénario et éval.</text>
+<rect x="840" y="52" width="150" height="52" rx="8" class="fn"/>
+<text x="915.0" y="74.2" text-anchor="middle" font-size="12.5">Revoir les instructions</text>
+<text x="915.0" y="91.1" text-anchor="middle" font-size="11.0" class="fsmall">retester</text>
+<rect x="840" y="235" width="150" height="52" rx="8" class="fn"/>
+<text x="915.0" y="257.2" text-anchor="middle" font-size="12.5">Porte de régression</text>
+<text x="915.0" y="274.1" text-anchor="middle" font-size="11.0" class="fsmall">les anciens tests passent</text>
+<polygon points="395,118 467,168 395,218 323,168" class="fn fdia"/>
+<text x="395" y="164.2" text-anchor="middle" font-size="12.5">Tri</text>
+<text x="395" y="181.1" text-anchor="middle" font-size="11.0" class="fsmall">une personne confirme</text>
+</svg>
+        <ol class="flow-list"><li>Collecte · journaux à heure fixe</li><li>Jugement · règles + juge LLM</li><li>Tri · une personne confirme</li><li>Enregistrer un test de non-régression</li><li>Instructions floues ou outil défaillant → Revoir les instructions · retester</li><li>Lacune dans les besoins → Retour aux besoins · fiche scénario et éval.</li><li>Pas un problème d’agent → Transfert · plateforme, données, modèle</li><li>Porte de régression · les anciens tests passent</li></ol>
+      </figure>
       <div class="finding">
         <strong>Où en est ce projet ?</strong>
         <p>Nous avons extrait des relectures à la main et vérifié certaines opérations par script. Les contrôles programmés, la génération automatique de tests de non-régression et l’intégration au processus de déploiement restent au stade de projet. Ici, « amélioration continue » signifie transformer chaque problème découvert en contrôle futur. Le déploiement reste une décision humaine.</p>
