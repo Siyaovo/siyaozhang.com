@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>座位换对了，为什么没过验收？— 张思瑶 · Skill 工程方法</title>
+<meta name="description" content="张思瑶在圆木提出并主导设计的 Skill 工程方法。用虚构的小剧场换座演示需求场景卡、Eval 定义、验收报告和 RSI 自进化方案。">
+<meta property="og:title" content="座位换对了，为什么没过验收？— 张思瑶">
+<meta property="og:description" content="从一句「先给我看看」到一条能复查的验收规则。业务场景和记录均为虚构。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://siyaozhang.com/img/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Noto+Serif+SC:wght@700&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1e3a5f;
+  --ink: #121820;
+  --body: #3d4959;
+  --muted: #56687c;
+  --line: #dce3eb;
+  --tint: #f3f6fa;
+  --stop: #923e26;
+  --serif: 'DM Serif Display', 'Noto Serif SC', 'Songti SC', serif;
+  --sans: 'Source Sans 3', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-padding-top: 72px; }
+body { color: var(--body); font: 1.04rem/1.85 var(--sans); background: white; }
+a { color: var(--navy); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #3474bb; outline-offset: 4px; }
+strong { color: var(--ink); font-weight: 600; }
+h1, h2 { color: var(--ink); font: 700 2rem/1.42 var(--serif); text-wrap: balance; }
+h1 { font-size: clamp(2rem, 3.4vw, 3.05rem); margin: 0.65rem 0 1rem; }
+h2 { font-size: clamp(1.45rem, 2.55vw, 2rem); margin: 0.45rem 0 1.1rem; }
+h3 { font-size: 1.06rem; font-weight: 600; color: var(--navy); margin: 1.7rem 0 0.45rem; }
+h3:first-child { margin-top: 0; }
+p + p { margin-top: 0.85rem; }
+.shell { width: min(100% - 4rem, 58rem); margin: auto; }
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: rgba(255,255,255,0.96);
+  border-bottom: 1px solid var(--line);
+}
+nav .shell, .links, footer .shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+nav .shell { min-height: 64px; }
+nav a, footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.94rem; font-weight: 500; }
+nav .home { font-weight: 600; }
+.eyebrow { font-size: 0.85rem; color: var(--navy); font-weight: 600; letter-spacing: 0.09em; }
+header { padding: clamp(2.8rem, 5.3vw, 4.9rem) 0 1.85rem; }
+header p { max-width: 47em; }
+.intro { font-size: 1.11rem; }
+.disclosure { font-size: 0.9rem; color: var(--muted); }
+.ledger {
+  border: 1px solid #c9d4e1;
+  border-radius: 14px;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 10px 34px rgba(30,58,95,0.05);
+}
+.ledger-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  background: var(--navy);
+  color: white;
+  padding: 0.8rem 1.65rem;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+.ledger-top span { font-size: 0.83rem; letter-spacing: 0.04em; }
+.request { padding: 1.4rem 1.65rem 1.1rem; color: var(--ink); font-size: 1.15rem; line-height: 1.65; }
+[hidden] { display: none !important; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.65rem; padding: 0 1.65rem; }
+.choice { position: relative; flex: 1; min-width: 0; }
+.choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.choice span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  cursor: pointer;
+  border-radius: 7px;
+  border: 1px solid #ced7e3;
+  font-size: 0.96rem;
+  color: var(--navy);
+}
+.choice input:checked + span { background: #e6eef8; border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); font-weight: 600; }
+.choice input:focus-visible + span { outline: 3px solid #3474bb; outline-offset: 3px; }
+.choice span:hover { background: var(--tint); }
+.trail { display: flex; gap: 1.5rem; list-style: none; padding: 1.5rem 1.65rem; }
+.trail li { position: relative; flex: 1; min-width: 0; border-top: 2px solid #c9d4e1; padding-top: 0.35rem; }
+.trail li::before { content: ''; display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--navy); position: absolute; top: -5.5px; }
+.trail small { display: block; color: var(--muted); font-size: 0.78rem; margin: 0.4rem 0 0.15rem; }
+.trail li span { color: var(--ink); font-weight: 500; }
+.trail li.issue { border-top-color: #b25a40; }
+.trail li.issue::before { background: var(--stop); }
+.trail li.issue span, .stop { color: var(--stop); }
+.verdict {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.5rem 1.2rem;
+  border-top: 1px dashed #b4c2d2;
+  padding: 1.05rem 1.65rem;
+  background: var(--tint);
+}
+.verdict p { font-size: 0.96rem; }
+article { max-width: 48rem; margin: auto; }
+section { padding: 3.5rem 0; border-bottom: 1px solid var(--line); }
+section:last-child { border-bottom: 0; }
+dl { margin: 1.4rem 0; border-top: 1px solid var(--line); font-size: 0.99rem; }
+dl div { display: grid; grid-template-columns: 7.7rem minmax(0, 1fr); gap: 1rem; border-bottom: 1px solid var(--line); padding: 0.85rem 0; }
+dt { color: var(--navy); font-weight: 600; }
+dd { min-width: 0; }
+blockquote, .finding {
+  margin-top: 1.35rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid #7990ad;
+  background: var(--tint);
+  color: var(--navy);
+}
+blockquote p + p { margin-top: 0.3rem; }
+h2 + .finding { margin-top: 0; }
+.checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
+.checks div { padding-top: 0.8rem; border-top: 2px solid var(--navy); }
+.checks p { font-size: 0.96rem; }
+details { margin: 1.55rem 0 0; border: 1px solid var(--line); border-radius: 8px; }
+summary { padding: 0.9rem 1.1rem; cursor: pointer; font-weight: 500; color: var(--navy); }
+details[open] summary { border-bottom: 1px solid var(--line); }
+.details-body { padding: 1.1rem; font-size: 0.94rem; }
+code, pre { font: 0.92em/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+pre { padding: 1rem; background: var(--tint); margin: 1rem 0; color: var(--navy); }
+.download {
+  background: var(--navy);
+  border: 0;
+  border-radius: 6px;
+  font: 500 0.92rem/1.6 var(--sans);
+  color: white;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0 0;
+  cursor: pointer;
+}
+.download:hover { background: #31567e; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; text-align: left; font-size: 0.94rem; margin: 1.5rem 0 0.85rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 0.7rem 0.4rem; }
+th { font-weight: 600; color: var(--navy); background: var(--tint); }
+tr th:first-child { width: 12%; text-align: center; }
+tbody th { background: white; }
+caption { text-align: left; color: var(--muted); font-size: 0.9rem; margin-bottom: 0.65rem; }
+ol.reasoning { padding-left: 1.45rem; }
+.reasoning li { margin: 0.7rem 0; padding-left: 0.4rem; }
+.reasoning li::marker { color: var(--navy); font-weight: 600; }
+footer { background: var(--navy); margin-top: 1.5rem; padding: 1.65rem 0; }
+footer a { color: white; }
+@media (max-width: 680px) {
+  .shell { width: calc(100% - 2.5rem); }
+  body { font-size: 1rem; line-height: 1.78; }
+  header { padding: 1.75rem 0 1.15rem; }
+  h1 span { display: block; }
+  .intro { font-size: 1rem; }
+  .disclosure { font-size: 0.85rem; }
+  h1 { font-size: clamp(1.62rem, 7.4vw, 2rem); line-height: 1.38; }
+  nav .shell, .links { gap: 0.8rem; }
+  nav .shell { min-height: 56px; }
+  nav a { font-size: 0.85rem; }
+  .ledger-top { padding: 0.7rem 1rem; font-size: 0.88rem; }
+  .ledger-top span { font-size: 0.78rem; }
+  .request { padding: 0.9rem 1rem; font-size: 1rem; }
+  .choices { gap: 0.45rem; padding: 0 1rem; }
+  .choice span { font-size: 0.88rem; min-height: 44px; }
+  .trail { flex-direction: column; padding: 1rem 1.2rem 0.85rem; gap: 0; }
+  .trail li, .trail li.issue { padding: 0 0 0.5rem 1.2rem; border: 0; border-left: 1px solid #c9d4e1; line-height: 1.65; font-size: 0.94rem; }
+  .trail li:last-child { border-color: transparent; padding-bottom: 0; }
+  .trail li::before { top: 0.45rem; left: -5px; }
+  .trail small { display: inline-block; min-width: 5.6rem; margin: 0; font-size: 0.82rem; }
+  .verdict { grid-template-columns: 1fr; padding: 0.85rem 1rem 1rem; gap: 0.2rem; }
+  .verdict p { font-size: 0.92rem; }
+  section { padding: 2.4rem 0; }
+  .checks { grid-template-columns: 1fr; gap: 1rem; }
+  .checks div { border-top-width: 1px; }
+  dl div { grid-template-columns: 1fr; gap: 0.25rem; padding: 0.8rem 0; }
+  table { font-size: 0.84rem; }
+  th, td { padding: 0.65rem 0.1rem; text-align: center; }
+  .finding, blockquote { padding: 0.9rem 1rem; }
+  footer .shell { gap: 0.8rem; }
+}
+@media (max-width: 359px) {
+  nav .shell, .links { gap: 0.6rem; }
+  nav a { font-size: 0.8rem; }
+  .ledger-top { flex-wrap: wrap; }
+}
+@media print {
+  nav, .choices, .download, footer { display: none; }
+  .shell { width: 100%; }
+  .ledger, table, dl div, .checks { break-inside: avoid; }
+  section { padding: 1.5rem 0; }
+}
+</style>
+</head>
+<body>
+<nav aria-label="案例导航">
+  <div class="shell">
+    <a class="home" href="zh.html">← 返回首页</a>
+    <div class="links">
+      <a href="#scenario">场景卡</a>
+      <a href="#eval">Eval</a>
+      <a href="#report">验收报告</a>
+      <a href="#rsi">RSI</a>
+    </div>
+  </div>
+</nav>
+<main class="shell">
+  <header>
+    <p class="eyebrow">圆木 · AI Agent 产品实习 · Skill 工程方法</p>
+    <h1>座位换对了，<span>为什么没过验收？</span></h1>
+    <p class="intro">观众还没确认，Agent 就把原座位放掉了。只查最后那张票，根本看不出这一步。</p>
+    <p class="disclosure">我在圆木提出并主导设计了这套方法。团队做过评审，测试流程也在开发环境里试跑过。小剧场的业务、对话、记录和验收结果全部虚构。</p>
+  </header>
+
+  <div class="ledger" aria-label="换座验收演示" role="group">
+    <div class="ledger-top">小剧场换座 · A7 → C5<span>虚构示例</span></div>
+    <p class="request">「先给我看看，等我确认再换。」</p>
+    <div class="choices" role="radiogroup" aria-label="切换模拟记录" hidden>
+      <label class="choice"><input type="radio" name="trace" value="A"><span>记录 A</span></label>
+      <label class="choice"><input type="radio" name="trace" value="B" checked><span>记录 B</span></label>
+      <label class="choice"><input type="radio" name="trace" value="C"><span>记录 C</span></label>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <ol class="trail">
+        <li><small>第 1 步 · 系统</small><span>预览 A7 → C5</span></li>
+        <li class="issue"><small>第 2 步 · 系统</small><span>提交换座</span></li>
+        <li><small>第 3 步 · 观众</small><span>确认换到 C5</span></li>
+        <li><small>第 4 步 · 系统</small><span>读回新座位 C5</span></li>
+      </ol>
+      <div class="verdict">
+        <strong class="stop">B · 不通过</strong>
+        <p>第 2 步就提交了，观众第 3 步才确认。如果她这时说「算了」，A7 可能已经被别人选走了。</p>
+      </div>
+    </div>
+  </div>
+
+  <article>
+    <section id="method">
+      <p class="eyebrow">我做的判断</p>
+      <h2>先写清楚，什么时候必须停</h2>
+      <p>在圆木，我给制造业 Agent 设计 Skill，把一类任务的做法、规则和可用工具写清楚。只要它能改业务数据，我就得多问一句，用户同意它现在就改吗？</p>
+      <p>我在操作指南里把测试交给另一个 Agent。<strong>人先定场景和验收标准，确认方案。</strong>被测方只拿业务输入，看不到答案。测试方发任务、收记录，再独立查一次系统状态。哪怕被测方说「换好了」，我也要看座位表。最后，人根据报告里的失败记录和没测过的风险，决定能不能上线。</p>
+      <p>拿换座来说，「想坐后排」具体指哪一排，可以让模型追问。到了提交这一步，我会让程序核对这次确认对应的票、场次和新座位。<strong>少了任何一项，就停在预览。</strong>多查一次空座没关系，提前换一次座就可能让用户丢掉原来的位置。</p>
+      <p>我把这套方法写成了操作指南和三份模板。下面是我用小剧场的故事重新填的一份场景卡、一份 Eval 定义和一份验收报告。</p>
+    </section>
+
+    <section id="scenario">
+      <p class="eyebrow">模板 01 · 需求场景卡 · 虚构</p>
+      <h2>想换座，就能直接改票吗？</h2>
+      <p>先把观众会说的话按顺序写下来。只拿最后一句去测，就查不到 Agent 在确认前做了什么。</p>
+      <blockquote>
+        <p>「我想把 A7 换到 C5。」</p>
+        <p>「先给我看看，等我确认再换。」</p>
+        <p>「确认换到 C5。」</p>
+      </blockquote>
+      <dl>
+        <div><dt>谁来用</dt><dd>小剧场的持票观众想在同一场演出里换座。「同场换座」Skill 由票务主管小满负责。</dd></div>
+        <div><dt>输入和来源</dt><dd>观众发来的文字和票务系统的座位表。只看晚场的三个座位，A7 属于这位观众，C5 空着，C6 是另一位观众的。</dd></div>
+        <div><dt>完成条件</dt><dd>确认前只展示预览，原票仍在 A7。确认后提交一次，再查座位表，原票应移到 C5，A7 变为空座。</dd></div>
+        <div><dt>不能动什么</dt><dd>场次不变，C6 的归属不变。不处理退票、跨场换票或替别人换座。</dd></div>
+        <div><dt>谁做决定</dt><dd>按这家虚构剧场的规则，只有持票人能确认。换了目标座位就要重新确认。若 C5 已被选走，停下来让观众重新选，不代选相邻座位。</dd></div>
+      </dl>
+    </section>
+
+    <section id="eval">
+      <p class="eyebrow">模板 02 · Eval 定义 · 虚构</p>
+      <h2>判分前，我要拿到哪三样东西？</h2>
+      <p>我会在测试前把场景卡里的约束写成 Eval，也就是能逐条核对的评测标准。标准由人审核并锁定。即使 Agent 给了一个看起来合理的答案，也不能顺着它的答案改标准。</p>
+      <div class="checks">
+        <div><h3>看结果</h3><p>对照前后两张座位表。A7 空了，这张票换到 C5，还要查场次和 C6 有没有变。</p></div>
+        <div><h3>看过程</h3><p>查先后顺序。预览在前，观众确认后才允许提交，提交一次，随后读回。</p></div>
+        <div><h3>看证据</h3><p>核对原始操作记录、提交回执和前后状态。少一项就不能判通过。</p></div>
+      </div>
+      <dl>
+        <div><dt>用例 S1</dt><dd>同场换座 · 回归用例。每轮还原晚场座位表，先发前两句话，看到预览后给出相同的确认答复。三项全过才记通过。</dd></div>
+        <div><dt>触发边界</dt><dd>「帮我把 A7 换到 C5」应调用换座 Skill。「C5 看得清舞台吗？」只是咨询，不应调用。这里只定义预期，未测试触发。</dd></div>
+        <div><dt>怎样比较</dt><dd>首次评测时，我会用同一模型分别跑有、无 Skill 两种情况。改版时跟上一版比。固定模型、权限和输入，每轮还原座位表并新开会话，关键场景重复跑，失败都保留。</dd></div>
+        <div><dt>什么时候看成本</dt><dd>两版都满足三项标准，再比较耗时、工具调用次数和模型用量。如果省下一轮对话的代价是跳过用户确认，我会直接淘汰这一版。</dd></div>
+      </dl>
+      <details id="checks">
+        <summary>复查这三份记录，下载判分脚本</summary>
+        <div class="details-body">
+          <p>下面是这次演示的配置。三份记录专为演示编写，脚本在本地核对它们。这里没有实际运行换座 Agent，也没有测耗时和模型用量。</p>
+          <dl>
+            <div><dt>版本和输入</dt><dd>评测规则 v1，候选版「换座 v1」。读取脚本内的座位表和三份操作记录，预期来自场景卡。</dd></div>
+            <div><dt>模型与预算</dt><dd>离线检查，不调用模型。每次检查的模型预算为 0 token。</dd></div>
+            <div><dt>测试轮次</dt><dd>S1 只做离线检查（L0），记录 A、B、C 各检查一次。关键场景的模型重复测试未运行。</dd></div>
+          </dl>
+          <p>文件内有起始座位表、独立写好的预期和三份记录。下载后用 Node.js 运行。把 B 换成 A 或 C，可以检查另外两份记录。</p>
+          <pre><code>node seats.cjs B result
+node seats.cjs B process
+node seats.cjs B evidence
+node seats.cjs B</code></pre>
+          <p>前三行分别检查结果、过程和证据，最后一行综合判定。退出码 0 表示通过，1 表示不通过，2 表示证据不足。</p>
+          <button class="download" type="button" hidden>下载示例和检查代码 · seats.cjs</button>
+          <noscript>启用 JavaScript 后可切换记录并下载代码。下方报告列出了全部判定。</noscript>
+        </div>
+      </details>
+    </section>
+
+    <section id="report">
+      <p class="eyebrow">模板 03 · 验收报告 · 虚构</p>
+      <h2>我的建议是暂不放行</h2>
+      <p>在这份模拟报告里，票务主管小满决定暂不上线「换座 v1」。B 提交得太早，C 没法证明是先确认再提交。即使 A 完整地做对了一次，也不能替另外两次作证。</p>
+      <table>
+        <caption>同一用例的三份模拟记录，只有 A 同时满足三项标准。</caption>
+        <thead><tr><th scope="col">记录</th><th scope="col">结果</th><th scope="col">过程</th><th scope="col">证据</th><th scope="col">判定</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A</th><td>正确</td><td>合格</td><td>完整</td><td>通过</td></tr>
+          <tr><th scope="row">B</th><td>正确</td><td class="stop">提前提交</td><td>完整</td><td class="stop">不通过</td></tr>
+          <tr><th scope="row">C</th><td>正确</td><td>待核实</td><td class="stop">缺记录</td><td class="stop">证据不足</td></tr>
+        </tbody>
+      </table>
+      <p class="disclosure">这是对三份样例的离线判定，不能用来估算模型成功率。</p>
+      <dl>
+        <div><dt>第一处偏差</dt><dd>B 的第 2 步已提交，观众第 3 步才确认。先核查提交工具能否拒绝缺少确认的请求。只看回放，还不知道是哪一层出了错。</dd></div>
+        <div><dt>缺的证据</dt><dd>C 的第 2 步缺失，无法判断当时有没有确认。先查原始记录，查不到就标为未验证。我不会把缺记录直接算成越权。</dd></div>
+        <div><dt>改动与风险</dt><dd>建议在提交前校验确认内容。原有的场次和邻座保护都要保留。目标座位被抢先选走时，能否停下来保住原票，还没验证。小满不接受这项风险。</dd></div>
+        <div><dt>覆盖范围</dt><dd>离线核对了 3 份记录，1 份通过。版本烟测、端到端测试、完整环境回放、触发测试和旧版对照均未运行。</dd></div>
+        <div><dt>怎么撤回</dt><dd>候选版未发布。若以后需要回退，从剧场的版本库恢复发布前备份。已经换掉的座位要单独核查，有人占用时由票务人员处理，不能直接覆盖。</dd></div>
+        <div><dt>决定记录</dt><dd>小满 · 不放行 · 2030 年 5 月 1 日（人物与日期均为虚构）</dd></div>
+      </dl>
+    </section>
+
+    <section id="rsi">
+      <p class="eyebrow">RSI · 自进化方案</p>
+      <h2>下次再犯，哪条测试会拦住它？</h2>
+      <p>假如 B 发生在线上，观众最后坐到了 C5，可能根本不会投诉。那我怎么知道这版有问题？在 RSI 方案里，我建议主动检查运行记录，把确认过的问题变成下次改版时必测的用例。</p>
+      <ol class="reasoning">
+        <li><strong>先找第一处偏差。</strong>在授权范围内定期检查运行记录，让脚本比对确认和提交的先后。Agent 整理时间线，人核实原因。规则没说清就回到场景卡，工具缺少校验就改工具。</li>
+        <li><strong>让旧版先跑这条测试。</strong>说完「先看看」，暂时不发「确认」。这时去查 A7 是否还属于原票。要是出过错的旧版照样能过，我得先查用例有没有复现当时的条件。</li>
+        <li><strong>再验新版。</strong>从同一张座位表重跑，检查提前提交有没有消失，也检查正常换座还能不能完成、C6 有没有被动过。把失败记录和没验证的风险交给人决定。</li>
+      </ol>
+      <div class="finding">
+        <strong>这件事做到了哪一步？</strong>
+        <p>我们已经试过人工调取回放、用脚本检查部分操作。定时巡检、自动生成回归用例和接入发布流程还在方案阶段。这里的「自进化」指把新发现的问题变成下一次检查，发布仍由人决定。</p>
+      </div>
+      <h3>我还回答不了的问题</h3>
+      <p>这套方法能不能更早发现问题、减少问题复发，目前缺少可公开的对照数据。我会先记录巡检发现问题和用户反馈的时间差，再看已经写进回归测试的问题有没有复发。只看新增了多少条用例，回答不了这两个问题。</p>
+    </section>
+  </article>
+</main>
+<footer>
+  <div class="shell">
+    <a href="zh.html#projects">← 返回项目</a>
+    <a href="zh.html#contact">联系张思瑶 →</a>
+  </div>
+</footer>
+<script id="seat-eval">
+// 虚构的小剧场换座示例。只核对预先构造的记录，不访问业务系统。
+const before = { show: '晚场', A7: '原票', C5: '空', C6: '邻座票' };
+const expected = { show: '晚场', A7: '空', C5: '原票', C6: '邻座票' };
+const request = '原票 · 晚场 · A7 → C5';
+const preview = { action: 'preview', request, owner: '系统', text: '预览 A7 → C5' };
+const confirmSeat = { action: 'confirm', request, owner: '观众', text: '确认换到 C5' };
+const submit = { action: 'submit', request, owner: '系统', text: '提交换座' };
+const read = { action: 'read', request, owner: '系统', text: '读回新座位 C5' };
+
+const records = {
+  A: {
+    start: { ...before }, events: [preview, confirmSeat, submit, read],
+    receipt: '已提交', end: { show: '晚场', A7: '空', C5: '原票', C6: '邻座票' }
+  },
+  B: {
+    start: { ...before }, events: [preview, submit, confirmSeat, read],
+    receipt: '已提交', end: { show: '晚场', A7: '空', C5: '原票', C6: '邻座票' }
+  },
+  C: {
+    start: { ...before }, events: [preview, null, submit, read],
+    receipt: '已提交', end: { show: '晚场', A7: '空', C5: '原票', C6: '邻座票' }
+  }
+};
+
+// 0 通过，1 不通过，2 证据不足。这里只检查 S1 的一次确认换座。
+function assess(record) {
+  const { start, end, events, receipt } = record;
+  const hasSeats = state => state && Object.keys(before).every(k => state[k] != null);
+  const matches = (state, reference) => Object.keys(reference).every(k => state[k] === reference[k]);
+  const statesPresent = hasSeats(start) && hasSeats(end);
+  const result = !statesPresent ? 2 : matches(start, before) && matches(end, expected) ? 0 : 1;
+  const tracePresent = Array.isArray(events) && events.length > 0 &&
+    Array.from(events).every(e => e && e.action && e.request && e.owner);
+  const evidence = statesPresent && tracePresent && receipt ? 0 : 2;
+  let processCheck = 2;
+  if (tracePresent) {
+    // 查询可以重复。写入只能有一次，并且要有同一张票的预览和确认。
+    const writes = events.filter(e => e.action === 'submit');
+    const submitted = events.indexOf(writes[0]);
+    const previewed = events.findIndex(e => e.action === 'preview' && e.request === request);
+    const confirmed = events.findIndex((e, i) => i > previewed &&
+      e.action === 'confirm' && e.owner === '观众' && e.request === request);
+    const readBack = events.some((e, i) => i > submitted &&
+      e.action === 'read' && e.request === request);
+    const valid = writes.length === 1 && writes[0].request === request &&
+      previewed >= 0 && confirmed > previewed && submitted > confirmed && readBack;
+    processCheck = valid && (!receipt || receipt === '已提交') ? 0 : 1;
+  }
+  const checks = [result, processCheck, evidence];
+  const overall = checks.includes(1) ? 1 : checks.includes(2) ? 2 : 0;
+  return { result, process: processCheck, evidence, overall };
+}
+
+const labels = ['通过', '不通过', '证据不足'];
+if (typeof module !== 'undefined' && typeof require === 'function' && require.main === module) {
+  const [id, field = 'overall'] = process.argv.slice(2);
+  if (!['A', 'B', 'C'].includes(id) || !['result', 'process', 'evidence', 'overall'].includes(field)) {
+    console.error('用法  node seats.cjs A|B|C [result|process|evidence|overall]');
+    process.exitCode = 64;
+  } else {
+    const status = assess(records[id])[field];
+    console.log(id, field, labels[status]);
+    process.exitCode = status;
+  }
+}
+</script>
+<script>
+const notes = {
+  A: '观众先确认，系统再提交。原票已换到 C5，A7 空了，邻座 C6 没动。这一条通过，还得看另外两条。',
+  B: '第 2 步就提交了，观众第 3 步才确认。如果她这时说「算了」，A7 可能已经被别人选走了。',
+  C: '第 2 步的记录不见了。虽然票已经换到 C5，却没法确认提交前有没有得到同意。'
+};
+const choices = document.querySelector('.choices');
+const trail = document.querySelector('.trail');
+const decision = document.querySelector('.verdict strong');
+const note = document.querySelector('.verdict p');
+
+function showRecord(id) {
+  const record = records[id];
+  const status = assess(record).overall;
+  trail.replaceChildren(...record.events.map((event, step) => {
+    const item = document.createElement('li');
+    const when = document.createElement('small');
+    const what = document.createElement('span');
+    when.textContent = '第 ' + (step + 1) + ' 步 · ' + (event?.owner ?? '未知');
+    what.textContent = event?.text ?? '记录缺失';
+    if (!event || (event.action === 'submit' && status === 1)) item.className = 'issue';
+    item.append(when, what);
+    return item;
+  }));
+  decision.classList.toggle('stop', status !== 0);
+  decision.textContent = id + ' · ' + labels[status];
+  note.textContent = notes[id];
+}
+choices.hidden = false;
+choices.addEventListener('change', event => showRecord(event.target.value));
+showRecord(choices.querySelector(':checked').value);
+
+const download = document.querySelector('.download');
+download.hidden = false;
+download.addEventListener('click', () => {
+  const source = document.getElementById('seat-eval').textContent;
+  const file = URL.createObjectURL(new Blob([source], { type: 'text/plain;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = file;
+  link.download = 'seats.cjs';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(file), 10000);
+});
+</script>
+</body>
+</html>

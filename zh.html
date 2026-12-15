@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>张思瑶 — 工业 AI · AI Agent 与评测</title>
-<meta name="description" content="张思瑶，做制造业的 AI Agent，以及判断它们是否真的变好的评测。2027 年毕业。">
+<meta name="description" content="张思瑶，2027 年毕业。我在圆木提出并主导设计了 Skill 工程方法。用一个虚构的换座例子，讲清楚我怎样定义评测标准、验收和追踪失败。">
 <meta property="og:title" content="张思瑶 — 工业 AI · AI Agent 与评测">
-<meta property="og:description" content="张思瑶，做制造业的 AI Agent，以及判断它们是否真的变好的评测。2027 年毕业。">
+<meta property="og:description" content="张思瑶，2027 年毕业。我在圆木提出并主导设计了 Skill 工程方法。用一个虚构的换座例子，讲清楚我怎样定义评测标准、验收和追踪失败。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://siyaozhang.com/zh.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
   --warm-white: #FFFFFF;
   --text-primary: #111111;
   --text-secondary: #4B5563;
-  --text-light: #8B95A1;
+  --text-light: #607084;
   --accent-terracotta: #1E3A5F;
   --accent-terracotta-light: #4A6A94;
   --accent-sage: #3D5A80;
@@ -45,6 +45,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -56,7 +57,6 @@ body {
   background: var(--cream);
   line-height: 1.7;
   font-weight: 400;
-  overflow-x: hidden;
 }
 
 ::selection {
@@ -164,196 +164,114 @@ nav .nav-links a:hover::after { width: 100%; }
 
 /* ========== HERO ========== */
 .hero {
-  min-height: 100vh;
-  display: flex;
+  padding: clamp(8.5rem, 14vw, 12rem) 0 clamp(5rem, 10vw, 9rem);
+  background: radial-gradient(ellipse at 85% 35%, #f1f5fa, transparent 53%);
+}
+
+.hero-layout, .project-card.skill-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1.37fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
-  position: relative;
-  overflow: hidden;
-  padding-top: 64px;
 }
 
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -20%;
-  right: -10%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(30,58,95,0.07) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  bottom: -10%;
-  left: -5%;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(30,58,95,0.06) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
+.hero-greeting, .hero-availability {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
 }
 
 .hero-greeting {
-  font-size: 1.05rem;
-  color: var(--text-light);
-  font-weight: 400;
-  margin-bottom: 0.75rem;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 0.2s forwards;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.85rem;
+}
+
+.hero-greeting strong {
+  color: var(--text-primary);
+  font-size: 1.1rem;
 }
 
 .hero h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2.8rem, 6vw, 4.2rem);
-  line-height: 1.15;
-  color: var(--text-primary);
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.02em;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 0.4s forwards;
+  font-size: clamp(2.2rem, 4vw, 3.12rem);
+  line-height: 1.32;
+  margin: 1.1rem 0 1.35rem;
 }
 
-.hero h1 .accent {
-  color: var(--accent-terracotta);
-  font-style: italic;
-}
-
+.hero h1 .accent { color: var(--accent-terracotta); }
 .hero-description {
-  font-size: 1.15rem;
   color: var(--text-secondary);
-  max-width: 540px;
-  line-height: 1.8;
-  margin-bottom: 2.5rem;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 0.6s forwards;
+  font-size: 1.08rem;
+  line-height: 1.86;
+  max-width: 30em;
+  text-wrap: pretty;
 }
 
-.hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 0.8s forwards;
-}
-
-.hero-tag {
-  font-size: 0.82rem;
-  font-weight: 500;
-  padding: 0.4rem 1rem;
-  border-radius: 100px;
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  background: var(--warm-white);
-  transition: all 0.3s var(--transition-smooth);
-}
-
-.hero-tag:hover {
-  border-color: var(--accent-terracotta-light);
-  color: var(--accent-terracotta);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
-}
-
-.hero-availability {
-  margin-top: 2rem;
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  padding: 0.7rem 1.1rem;
-  background: rgba(30,58,95,0.06);
-  border: 1px solid var(--accent-terracotta-light);
-  border-radius: 100px;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 1s forwards;
-}
-
-.hero-availability strong {
-  color: var(--accent-terracotta);
-  font-weight: 600;
-}
-
-.availability-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+.hero-description strong { color: var(--text-primary); font-weight: 600; }
+.hero-description .method-name { white-space: nowrap; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.65rem; margin: 1.8rem 0 1.2rem; }
+.hero-actions a { display: inline-flex; align-items: center; min-height: 46px; font-weight: 600; }
+.hero-actions .primary {
   background: var(--accent-terracotta);
-  box-shadow: 0 0 0 0 var(--accent-terracotta);
-  animation: pulse-dot 2s infinite;
-  flex-shrink: 0;
+  color: white;
+  padding: 0.68rem 1.2rem;
+  gap: 1rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
 }
+.hero-actions .primary:hover { background: var(--accent-sage); }
+.hero-actions .secondary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero-availability { font-size: 0.9rem; }
 
-.availability-cta {
-  font-weight: 600;
+/* A fictitious ticket doubles as a short, readable test case. */
+.ticket {
+  display: block;
+  background: white;
   color: var(--accent-terracotta);
-  margin-left: 0.3rem;
-  text-decoration: none;
-  transition: transform 0.25s var(--transition-smooth);
-}
-
-.availability-cta:hover {
-  transform: translateX(3px);
-}
-
-@keyframes pulse-dot {
-  0% { box-shadow: 0 0 0 0 rgba(30,58,95,0.5); }
-  70% { box-shadow: 0 0 0 8px rgba(30,58,95,0); }
-  100% { box-shadow: 0 0 0 0 rgba(30,58,95,0); }
-}
-
-.scroll-indicator {
-  position: absolute;
-  bottom: 2.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  opacity: 0;
-  animation: fadeUp 0.8s var(--transition-smooth) 1.2s forwards;
-}
-
-.scroll-indicator span {
-  font-size: 0.75rem;
-  color: var(--text-light);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.scroll-line {
-  width: 1px;
-  height: 32px;
-  background: var(--border);
-  position: relative;
+  border: 1px solid #cbd6e3;
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 36px rgba(30,58,95,0.08);
   overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-
-.scroll-line::after {
-  content: '';
-  position: absolute;
-  top: -100%;
-  left: 0;
-  width: 100%;
-  height: 100%;
+.ticket:hover { border-color: var(--accent-sage); box-shadow: 0 12px 36px rgba(30,58,95,0.14); }
+.ticket-head, .ticket-foot, .ticket-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+.ticket-head {
+  padding: 0.75rem 1.45rem;
+  color: white;
   background: var(--accent-terracotta);
-  animation: scrollDown 2s ease-in-out infinite;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
 }
+.ticket-head span { font-size: 0.75rem; letter-spacing: 0.06em; }
+.ticket-body { padding: 1.5rem 1.45rem 1.2rem; }
+.ticket-seat {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font: 400 2.65rem/1.15 var(--font-serif);
+}
+.ticket-seat svg { width: 46px; height: 16px; flex-shrink: 0; }
+.ticket-ask { margin: 0.65rem 0 1.25rem; color: var(--text-primary); font-size: 0.98rem; }
+.ticket-row { font-size: 0.95rem; padding: 0.62rem 0; border-top: 1px solid var(--border); }
+.ticket-row b { font: 400 1.2rem/1.2 var(--font-serif); }
+.ticket-row .steps { flex: 1; margin-left: 0.35rem; color: var(--text-secondary); }
+.ticket-row strong { font-size: 0.86rem; font-weight: 600; }
+.ticket-row .stop { color: #923e26; }
+.ticket-foot {
+  padding: 1rem 1.45rem;
+  background: #f5f8fb;
+  border-top: 1px dashed #b3bfd0;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.ticket-foot span { font-size: 1.2rem; line-height: 1; }
 
 /* ========== ABOUT ========== */
 .about {
@@ -560,6 +478,7 @@ nav .nav-links a:hover::after { width: 100%; }
   font-size: 1.35rem;
   margin-bottom: 0.5rem;
   line-height: 1.35;
+  text-wrap: pretty;
 }
 
 .project-context {
@@ -683,6 +602,26 @@ nav .nav-links a:hover::after { width: 100%; }
   overflow: hidden;
 }
 
+/* First case: a preview of the filled acceptance report */
+.skill-case { --card-accent: var(--accent-terracotta); }
+.skill-case .project-type, #experience .project-type { text-transform: none; }
+.skill-case h3 { font-size: clamp(1.35rem, 2.2vw, 1.65rem); line-height: 1.45; }
+.case-preview {
+  border-radius: var(--radius-sm);
+  background: #f3f6fa;
+  padding: 1.3rem;
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+.case-preview > span { display: flex; justify-content: space-between; gap: 0.5rem; }
+.case-preview > span + span { margin-top: 0.55rem; border-top: 1px solid #d4deea; padding-top: 0.55rem; }
+.case-preview strong { color: var(--accent-terracotta); font-weight: 600; }
+.case-preview .stop { color: #923e26; }
+.case-preview:hover { background: #eaf0f7; }
+.project-link.case-link { min-height: 44px; font-weight: 600; font-size: 0.98rem; }
+.project-link.case-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
 /* Project visual with embedded image */
 .project-visual a {
   display: block;
@@ -749,7 +688,7 @@ nav .nav-links a:hover::after { width: 100%; }
 
 .project-visual-inline img {
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
   object-position: top;
   max-height: 240px;
@@ -1016,78 +955,63 @@ footer p {
   color: rgba(255,255,255,0.3);
 }
 
-/* ========== ANIMATIONS ========== */
-@keyframes fadeUp {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes scrollDown {
-  0% { top: -100%; }
-  50% { top: 100%; }
-  100% { top: 100%; }
-}
-
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s var(--transition-smooth), transform 0.7s var(--transition-smooth);
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-
 /* ========== RESPONSIVE ========== */
 @media (max-width: 900px) {
   .about-content { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-layout, .project-card.skill-case { grid-template-columns: minmax(0, 1fr); gap: 1.85rem; }
+  .ticket { width: 100%; max-width: 32rem; }
   .skills-grid { grid-template-columns: 1fr 1fr; }
   .project-card.featured { grid-template-columns: 1fr; }
   .project-card.featured .project-visual { min-height: 160px; }
-}
-
-@media (max-width: 640px) {
-  section { padding: 3.5rem 0; }
-  .container { padding: 0 1.25rem; }
 
   nav .nav-links { display: none; }
   nav .nav-links.open {
     display: flex;
     flex-direction: column;
     position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    background: rgba(255,255,255,0.97);
-    backdrop-filter: blur(20px);
-    padding: 1.5rem 2rem;
-    gap: 1.25rem;
+    inset: 64px 0 auto;
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    background: var(--warm-white);
+    padding: 0.5rem 1.25rem 1.25rem;
+    gap: 0.25rem;
     border-bottom: 1px solid var(--border);
-    animation: fadeUp 0.3s ease forwards;
+    box-shadow: var(--shadow-md);
   }
-  .mobile-toggle { display: block; }
+  nav .nav-links a { display: flex; align-items: center; min-height: 44px; }
+  nav .lang-switch a { justify-content: center; min-width: 44px; }
+  .mobile-toggle { display: block; width: 44px; height: 44px; padding: 0 11px; }
+  .mobile-toggle:focus-visible { outline: 2px solid var(--accent-terracotta); }
+  .mobile-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+  .mobile-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .mobile-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+}
+
+@media (max-width: 640px) {
+  section { padding: 3.5rem 0; }
+  .container { padding: 0 1.25rem; }
 
   .skills-grid { grid-template-columns: 1fr; }
 
   .project-card { padding: 1.75rem; }
   .project-card.featured { padding: 1.75rem; }
 
-  .hero { min-height: auto; align-items: flex-start; overflow: visible; padding: 92px 0 2rem; }
-  .hero h1 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 1.1rem; letter-spacing: -0.015em; }
-  .hero-greeting { font-size: 0.95rem; margin-bottom: 0.55rem; }
-  .hero-description { font-size: 0.98rem; line-height: 1.6; margin-bottom: 1.3rem; }
-  .hero-tags { gap: 0.4rem; margin-bottom: 1.4rem; }
-  .hero-tag { font-size: 0.72rem; padding: 0.3rem 0.7rem; }
-  .hero-availability { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; font-size: 0.88rem; padding: 0.95rem 1.1rem; border-radius: 18px; line-height: 1.45; }
-  .hero-availability .avail-sep { display: none; }
-  .hero-availability .avail-block { display: block; }
-  .hero-availability .availability-cta { margin-left: 0; margin-top: 0.2rem; }
-  .scroll-indicator { display: none; }
+  .hero { padding: 6rem 0 2.7rem; }
+  .hero-greeting { gap: 0.05rem 0.5rem; font-size: 0.84rem; }
+  .hero-greeting strong { font-size: 1rem; }
+  .hero h1 { font-size: clamp(1.5rem, 7.6vw, 2.4rem); margin: 0.9rem 0 1rem; }
+  .hero-description { font-size: 1rem; line-height: 1.75; }
+  .skill-case h3 span { display: block; }
+  .hero-actions { gap: 0.35rem 1.1rem; margin: 1.1rem 0 0.7rem; font-size: 0.94rem; }
+  .hero-actions .primary { gap: 0.5rem; padding: 0.6rem 0.95rem; }
+  .hero-availability { font-size: 0.83rem; }
+  .ticket-head, .ticket-foot { padding: 0.65rem 1.1rem; }
+  .ticket-body { padding: 1rem 1.1rem 0.65rem; }
+  .ticket-ask { font-size: 0.92rem; margin: 0.5rem 0 0.8rem; }
+  .ticket-seat { font-size: 2rem; }
+  .ticket-row { font-size: 0.88rem; padding: 0.5rem 0; }
+  .project-card.skill-case { padding: 1.35rem; gap: 1.25rem; }
   .about-text p:first-of-type::first-letter { font-size: 2rem; margin-right: 0.35rem; }
   .about-text p { font-size: 1rem; line-height: 1.7; }
 
@@ -1108,7 +1032,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 :root{--font-serif:'DM Serif Display','Noto Serif SC','Songti SC',serif;--font-sans:'Source Sans 3','PingFang SC','Noto Sans SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
 body{font-family:var(--font-sans);line-height:1.85;letter-spacing:.01em}
 h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter-spacing:.02em}
-.hero h1 .accent,.project-context,em,i{font-style:normal}
+.project-context,em,i{font-style:normal}
 .project-description,.project-finding,.about-text p{text-align:justify;text-justify:inter-ideograph}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -1121,6 +1045,9 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
 <nav id="nav">
   <div class="container">
     <a href="#" class="logo">S. Zhang</a>
+    <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="导航菜单" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
     <ul class="nav-links" id="navLinks">
   <li><a href="#about">关于我</a></li>
   <li><a href="#experience">经历</a></li>
@@ -1130,41 +1057,35 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
   <li><a href="#contact">联系</a></li>
   <li class="lang-switch"><div style="display:flex;align-items:center;gap:0.25rem;background:var(--warm-white);border:1px solid var(--border);border-radius:6px;padding:0.2rem;"><a href="index.html" style="font-size:0.72rem;font-weight:500;padding:0.2rem 0.5rem;border-radius:4px;color:var(--text-light);text-decoration:none;">EN</a><a href="zh.html" style="font-size:0.72rem;font-weight:600;padding:0.2rem 0.5rem;border-radius:4px;background:var(--accent-terracotta);color:var(--warm-white);text-decoration:none;">中</a><a href="fr.html" style="font-size:0.72rem;font-weight:500;padding:0.2rem 0.5rem;border-radius:4px;color:var(--text-light);text-decoration:none;">FR</a></div></li>
 </ul>
-    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
   </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="container">
-    <div class="hero-content">
-      <p class="hero-greeting">你好，我是张思瑶</p>
-      <h1>工业 AI &mdash;<br><span class="accent">我做 AI Agent，也做评测，判断它到底有没有变好。</span></h1>
-      <p class="hero-description">
-        我在北京一家工业 AI 创业公司做制造业的 AI Agent。这段时间学到最多的，是一个 Agent 从“看起来没问题”到“真的敢用”，中间还差着哪些东西。
-      </p>
-      <div class="hero-tags">
-        <span class="hero-tag">AI Agent</span>
-        <span class="hero-tag">大模型评测</span>
-        <span class="hero-tag">中文 · 英语 · 日语 · 法语</span>
-        <span class="hero-tag">工业 AI</span>
+  <div class="container hero-layout">
+    <div>
+      <p class="hero-greeting"><strong>你好，我是张思瑶</strong>AI Agent 产品实习 · 北京</p>
+      <h1>我做制造业 AI Agent，<br><span class="accent">也设计它的验收标准。</span></h1>
+      <p class="hero-description">在圆木，我<strong>提出并主导设计了<span class="method-name"> Skill 工程方法</span></strong>。人定标准，一个 Agent 测另一个。被测方看不到答案，测试方要交出证据。上线由人拍板。</p>
+      <div class="hero-actions">
+        <a class="primary" href="skill-engineering-zh.html">看我怎么验收一个 Skill <span aria-hidden="true">→</span></a>
+        <a class="secondary" href="#contact">联系我</a>
       </div>
-      <p class="hero-availability">
-        <span class="availability-dot"></span>
-        <span class="avail-block"><strong>2027 年毕业</strong></span>
-        <span class="avail-sep">&middot;</span>
-        <span class="avail-block">北京</span>
-        <span class="avail-sep">&middot;</span>
-        <span class="avail-block">在找 AI 产品和工程方向的工作</span>
-        <a href="#contact" class="availability-cta">联系我 &rarr;</a>
-      </p>
+      <p class="hero-availability">2027 年 1 月起可实习 · 6 月毕业 · AI 产品与工程</p>
     </div>
-  </div>
-  <div class="scroll-indicator">
-    <span>向下滚动</span>
-    <div class="scroll-line"></div>
+    <a class="ticket" href="skill-engineering-zh.html">
+      <div class="ticket-head">小剧场换座<span>虚构示例</span></div>
+      <div class="ticket-body">
+        <div class="ticket-seat">A7
+          <svg aria-label="换到" role="img" viewBox="0 0 48 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h45m-7-7 7 7-7 7"/></svg>
+          C5
+        </div>
+        <p class="ticket-ask">「先给我看看，等我确认再换。」</p>
+        <div class="ticket-row"><b>A</b><span class="steps">预览 → 确认 → 换座</span><strong>通过</strong></div>
+        <div class="ticket-row"><b>B</b><span class="steps">预览 → 换座 → 确认</span><strong class="stop">不通过</strong></div>
+      </div>
+      <div class="ticket-foot">结果一样，为什么 B 没过？<span aria-hidden="true">→</span></div>
+    </a>
   </div>
 </section>
 
@@ -1172,25 +1093,25 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
 <section class="about" id="about">
   <div class="container">
     <div class="about-content">
-      <div class="about-text reveal">
+      <div class="about-text">
         <div class="section-label">关于我</div>
-        <p>我做制造业的 AI Agent，也做评测：每次改动之后，判断 Agent 到底有没有变好。</p>
-        <p>现在在北京的工业 AI 创业公司圆木。我主要负责排产 Agent 的 Skill：从客户沟通中找到真实需求，设计、测试、上线，再快速迭代。我还搭了团队用来横向对比各家模型的评测工具。最近加入了一个从 0 到 1 的新产品，是给制造业工程师用的 AI 工作台，能从客户图纸一路做到工艺方案和报价。这个项目让我开始关心更底层的问题：Agent 的工具、记忆和检查机制该怎么设计，AI 产品的决策又该怎么做。</p>
+        <p>写 Skill 之前，我会先问一句「哪些东西它绝对不能动？」</p>
+        <p>想改什么，用户通常会说。哪些东西得原样留着，大家往往觉得理所当然。我会把这些也写进验收标准，再对照系统里前后的状态，逐项检查。</p>
         <p>更早之前，我在北京读经济和日语，去东京交换了一年，后来拿国家留学基金委的奖学金在巴黎读了两年硕士。2026 年开始用 Claude Code 做东西，这个网站也是一个边做边改的原型。</p>
         <p>工作之外，我会拍一些学 AI、聊科技的短视频，有空就出去旅行。</p>
       </div>
-      <div class="about-details reveal reveal-delay-2">
+      <div class="about-details">
         <div class="detail-group">
           <h3>毕业时间</h3>
           <p><strong style="color: var(--accent-terracotta);">2027 年 6 月</strong><br>2027 年 1 月起可实习 · 7 月起可全职<br>北京 · 上海 · 深圳 · 远程</p>
         </div>
         <div class="detail-group">
           <h3>方向</h3>
-          <p><strong>AI Agent：</strong>Skill 设计、测试与上线<br><strong>评测：</strong>测试集搭建、LLM 裁判、模型对比</p>
+          <p>制造业 AI Agent · Skill 设计与上线<br>模型评测 · 测试集设计 · 回归测试</p>
         </div>
         <div class="detail-group">
-          <h3>现在</h3>
-          <p>AI Agent 产品实习生 · 圆木（北京）<br>对外经济贸易大学 · 金融硕士在读</p>
+          <h3>近期经历</h3>
+          <p>圆木 · AI Agent 产品实习生（北京）<br>对外经济贸易大学 · 金融硕士在读</p>
         </div>
         <div class="detail-group">
           <h3>国际经历</h3>
@@ -1208,29 +1129,30 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
 <!-- EXPERIENCE -->
 <section class="projects-section" id="experience">
   <div class="container">
-    <div class="reveal" style="margin: 2rem 0 1.25rem;">
+    <div style="margin: 2rem 0 1.25rem;">
       <div class="section-label" style="font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-terracotta);">— 工作与社团经历</div>
     </div>
 
     <div class="project-grid">
-      <div class="project-card reveal" style="--card-accent: var(--accent-terracotta);">
+      <div class="project-card" style="--card-accent: var(--accent-terracotta);">
         <div class="project-card-top">
           <span class="project-type">工业 AI &middot; AI Agent 产品实习生</span>
-          <span class="project-year">2026 &ndash; 至今</span>
+          <span class="project-year">2026</span>
         </div>
-        <h3>圆木 &mdash; 面向制造业的 AI Agent</h3>
-        <p class="project-context">北京 &middot; 2026 年 9 月 &ndash; 至今</p>
+        <h3>圆木 · 制造业 AI Agent</h3>
+        <p class="project-context">北京 &middot; 2026 年 9 月至 12 月</p>
         <p class="project-description">
-          上线了两个 Agent Skill：一个是计划迁移，客户上线第一天就能把工厂现有的生产计划导入排产系统；另一个是系统对接，让 Agent 接入客户自己的软件。我还搭建了团队对比国内外模型的评测流程，并参与客户需求沟通，把客户的原话整理成产品需求。
+          我参与了制造业 Agent 的需求沟通、Skill 设计、测试和上线。写验收标准时，我会区分哪些是已经确认的业务规则，哪些是我们自己的假设。
         </p>
-        <div class="project-tech">
-          <span class="tech-tag">AI Agent</span>
-          <span class="tech-tag">大模型评测</span>
-          <span class="tech-tag">工业 AI</span>
-          <span class="tech-tag">客户需求</span>
-        </div>
+        <p class="project-description">
+          我提出并主导设计了 Skill 工程方法，团队做过评审。我们在开发环境里试跑了测试流程，生成过验收报告。
+        </p>
+        <p class="project-description">
+          用户没来报错，怎么知道 Agent 做错了？在 RSI 自进化方案里，我建议主动查运行记录，把核实过的问题写进回归测试。
+        </p>
+        <a href="skill-engineering-zh.html" class="project-link case-link">看方法和三份填好的模板 <span aria-hidden="true">→</span></a>
       </div>
-      <div class="project-card reveal" style="--card-accent: var(--accent-gold);">
+      <div class="project-card" style="--card-accent: var(--accent-gold);">
         <div class="project-card-top">
           <span class="project-type">学生组织 &middot; 团长、公众号创始人</span>
           <span class="project-year">2021 &ndash; 2023</span>
@@ -1257,25 +1179,45 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
 <!-- PROJECTS -->
 <section class="projects-section" id="projects">
   <div class="container">
-    <div class="section-header reveal">
+    <div class="section-header">
       <div class="section-label">精选项目</div>
-      <h2>我做过的东西</h2>
-      <p>多数项目都源于我自己遇到的问题，有的到现在还在用。</p>
+      <h2>从实习到个人项目</h2>
     </div>
 
-    <div class="reveal" style="margin: 2rem 0 1.25rem;">
-      <div class="section-label" style="font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-terracotta);">— 产品与 Demo</div>
+    <div class="project-grid">
+      <div class="project-card skill-case" id="skill-engineering">
+        <div>
+          <div class="project-card-top">
+            <span class="project-type">圆木 · Skill 工程方法与 RSI</span>
+            <span class="project-year">2026</span>
+          </div>
+          <h3>座位换对了，<span>为什么没过验收？</span></h3>
+          <p class="project-description">一张票，三份操作记录，最后都换到了 C5。你会让哪一次通过？用这个虚构的小剧场案例，看看我怎么定标准、查记录，再把失败写成下一版的测试。</p>
+          <a href="skill-engineering-zh.html" class="project-link case-link">看三份模板和判分演示 <span aria-hidden="true">→</span></a>
+        </div>
+        <a class="case-preview" href="skill-engineering-zh.html#report">
+          <span><strong>验收报告 · 记录 B</strong>虚构示例</span>
+          <span>结果<strong>A7 换到 C5</strong></span>
+          <span>过程<strong class="stop">确认前就换了座</strong></span>
+          <span>证据<strong>操作记录与座位表齐全</strong></span>
+          <span>我的建议<strong class="stop">不放行 →</strong></span>
+        </a>
+      </div>
+    </div>
+
+    <div style="margin: 3rem 0 1.25rem;">
+      <div class="section-label" style="font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-terracotta);">— 个人项目与 Demo</div>
     </div>
 
     <div class="project-grid">
       <!-- Task Router Agent -->
-      <div class="project-card reveal" style="--card-accent: #7A8B9A;">
+      <div class="project-card" style="--card-accent: #7A8B9A;">
         <a href="ai-automation-zh.html" class="project-visual" style="display: block; text-decoration: none;">
           <div class="proj-thumb proj-thumb-router">
             <div class="flow-box">
               <div class="flow-row"><div class="flow-node flow-trigger"><code>task-board.md</code> <span class="flow-meta">· 文件改动</span></div></div>
               <div class="flow-arrow">↓ <span class="flow-label-slate">fswatch · 2s debounce</span></div>
-              <div class="flow-row"><div class="flow-node flow-gate"><strong>Quiescence gate</strong> <span class="flow-meta">· 静默 30 秒后执行</span></div></div>
+              <div class="flow-row"><div class="flow-node flow-gate"><strong>Quiescence gate</strong> <span class="flow-meta">· 设定静默期 30 秒</span></div></div>
               <div class="flow-arrow">↓</div>
               <div class="flow-row"><div class="flow-node flow-llm"><strong>LLM 决策层</strong> <span class="flow-meta">· 解析状态机</span></div></div>
               <div class="flow-split-labels">
@@ -1284,11 +1226,11 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
               <div class="flow-split">
                 <div class="flow-split-ok">并行执行</div>
                 <div class="flow-split-skip">跳过</div>
-                <div class="flow-split-heal">死锁检测</div>
+                <div class="flow-split-heal">超时检查</div>
               </div>
             </div>
             <div class="proj-thumb-cta">
-              <span class="proj-thumb-caption">状态机路由 · 卡住自动恢复 · 人工把关</span>
+              <span class="proj-thumb-caption">状态机路由 · 超时重置 · 人工把关</span>
               <span class="proj-thumb-link">阅读案例 &rarr;</span>
             </div>
           </div>
@@ -1299,9 +1241,9 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
             <span class="project-year">2026</span>
           </div>
           <h3>Task Router — 用一个 Markdown 文件调度 Agent</h3>
-          <p class="project-context">2026 年 4 月搭建 · 这份看板至今还是我和 AI 每天协作的地方</p>
+          <p class="project-context">2026 年 4 月搭建 · 9 月后台运行器停用，看板仍在使用</p>
           <p class="project-description">
-            一个由大模型驱动的任务运行时，一份 Markdown 文件就是它的控制台。<strong>类型化状态机 + 只由主 Agent 写回状态（避免并发冲突）+ 任务卡住时自动恢复。</strong>做下来最大的体会是：想让 Agent 少出低级错误，与其继续调 prompt，不如先把<strong>状态怎么表达</strong>设计清楚。
+            我把任务和依赖关系写在一份 Markdown 看板里。几个 Agent 可以同时做事，统一由主 Agent 写回状态。有一次，它发现我还在等一项已经完成的任务，反过来问我，下一步是不是可以开工了。我没有做对照实验，还不知道换成自由文本，它能不能发现同样的问题。
           </p>
           <div class="project-tech">
             <span class="tech-tag">Agent 编排</span>
@@ -1324,7 +1266,7 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
       </div>
 
       <!-- AI Content Workflow System -->
-      <div class="project-card reveal" style="--card-accent: var(--accent-terracotta);">
+      <div class="project-card" style="--card-accent: var(--accent-terracotta);">
         <div class="project-visual" style="display: block;">
           <div class="proj-thumb proj-thumb-pipeline">
             <svg class="pipe-svg" viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
@@ -1397,7 +1339,7 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
       
 
       <!-- Rooted -->
-      <div class="project-card reveal" style="--card-accent: var(--accent-sage);">
+      <div class="project-card" style="--card-accent: var(--accent-sage);">
         <a href="https://rooted-azure.vercel.app" target="_blank" rel="noopener" class="project-visual" style="display: block; text-decoration: none;">
           <div style="background: linear-gradient(135deg, #F4F1EA 0%, #EAE3D3 100%); border-radius: var(--radius-md); padding: 2.2rem 1.8rem; position: relative; overflow: hidden; transition: transform 0.35s ease, box-shadow 0.35s ease; cursor: pointer; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; min-height: 260px;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 30px rgba(44,40,37,0.12)';this.querySelector('.vd').style.color='#8FA88A'" onmouseout="this.style.transform='';this.style.boxShadow='';this.querySelector('.vd').style.color=''">
             <div style="display: flex; flex-direction: column; align-items: center; gap: 1.4rem; flex: 1; justify-content: center;">
@@ -1472,7 +1414,7 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
       </div>
 
       <!-- Function Calling Demo -->
-      <div class="project-card reveal" style="--card-accent: #7A8B9A;">
+      <div class="project-card" style="--card-accent: #7A8B9A;">
         <div>
           <div class="project-card-top">
             <span class="project-type">技术 Demo &middot; 开源</span>
@@ -1504,16 +1446,16 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
 
     </div>
 
-    <div class="reveal" style="margin: 4rem 0 1.25rem;">
+    <div style="margin: 4rem 0 1.25rem;">
       <div class="section-label" style="font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-terracotta);">— 研究与建模</div>
     </div>
 
     <div class="project-grid">
       <!-- Deloitte Energy Study -->
-      <div class="project-card reveal" style="--card-accent: var(--accent-terracotta);">
+      <div class="project-card" style="--card-accent: var(--accent-terracotta);">
         <div class="project-visual-inline">
           <a href="deloitte-energy-case-study.pdf" download>
-            <img src="deloitte-chart.png" alt="Demand Forecast Comparison" loading="lazy">
+            <img src="deloitte-chart.png" width="1388" height="590" alt="Demand Forecast Comparison" loading="lazy">
             <span class="download-hint">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
               下载完整展示
@@ -1551,7 +1493,7 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
       </div>
 
       <!-- Robotics Exposure -->
-      <div class="project-card reveal" style="--card-accent: var(--accent-sage);">
+      <div class="project-card" style="--card-accent: var(--accent-sage);">
         <div class="project-card-top">
           <span class="project-type">研究 · NLP</span>
           <span class="project-year">2025</span>
@@ -1560,7 +1502,7 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
         <p class="project-context">巴黎一大「发展大数据」课程 · 小组研究</p>
         <div class="project-visual-inline">
           <a href="robotics-exposure-poster.pdf" download>
-            <img src="img/embed-66354d22b0.jpg" alt="Research poster — Robotics Exposure in European Labour Markets" loading="lazy">
+            <img src="img/embed-66354d22b0.jpg" width="1400" height="1049" alt="Research poster — Robotics Exposure in European Labour Markets" loading="lazy">
             <span class="download-hint">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
               下载海报
@@ -1599,18 +1541,18 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
 <!-- SKILLS -->
 <section class="skills-section" id="skills">
   <div class="container">
-    <div class="section-header reveal">
+    <div class="section-header">
       <div class="section-label">工具箱</div>
       <h2>我常用的方法和工具</h2>
     </div>
 
     <div class="skills-grid">
-      <div class="skill-group reveal">
+      <div class="skill-group">
         <div class="skill-icon" style="background: rgba(30,58,95,0.08); color: var(--accent-terracotta);">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
         </div>
         <h3>AI 系统设计</h3>
-        <p>设计、测试和评测 AI Agent：从它运行的 Skill，到判断它有没有变好的检查。</p>
+        <p>把用户想做的事写成 Skill，再把成功标准写成能反复跑的测试。</p>
         <div class="skill-items">
           <span class="skill-item">AI 辅助编程</span>
           <span class="skill-item">Agent Workflow Design</span>
@@ -1620,12 +1562,12 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
         </div>
       </div>
 
-      <div class="skill-group reveal reveal-delay-1">
+      <div class="skill-group">
         <div class="skill-icon" style="background: rgba(30,58,95,0.08); color: var(--accent-sage);">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
         </div>
         <h3>数据与工程</h3>
-        <p>判断一个 AI 系统是否真的有效，我更相信数据。结论尽量用数字说话，而不是凭感觉。</p>
+        <p>比较两个版本时，我会先固定输入和起始状态，再看结果、耗时和用量。</p>
         <div class="skill-items">
           <span class="skill-item">Python</span>
           <span class="skill-item">Machine Learning</span>
@@ -1636,7 +1578,7 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
         </div>
       </div>
 
-      <div class="skill-group reveal reveal-delay-2">
+      <div class="skill-group">
         <div class="skill-icon" style="background: rgba(30,58,95,0.08); color: var(--accent-gold);">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
         </div>
@@ -1656,12 +1598,12 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
 <!-- EDUCATION -->
 <section class="education-section" id="education">
   <div class="container">
-    <div class="section-header reveal">
+    <div class="section-header">
       <div class="section-label">教育背景</div>
       <h2>求学经历</h2>
     </div>
 
-    <div class="timeline reveal">
+    <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-year">2026 – 2027</div>
         <h3>硕士 — 金融（专业学位）</h3>
@@ -1742,42 +1684,26 @@ window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 20);
 });
 
-// Mobile menu toggle
+// Mobile menu
 const mobileToggle = document.getElementById('mobileToggle');
 const navLinks = document.getElementById('navLinks');
-mobileToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
+
+function setMenuOpen(open) {
+  mobileToggle.setAttribute('aria-expanded', String(open));
+  navLinks.classList.toggle('open', open);
+}
+mobileToggle.addEventListener('click', () => setMenuOpen(!navLinks.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (navLinks.classList.contains('open') && !mobileToggle.contains(event.target)) setMenuOpen(false);
 });
-
-// Close mobile menu on link click
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => navLinks.classList.remove('open'));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+    setMenuOpen(false);
+    mobileToggle.focus();
+  }
 });
+window.matchMedia('(max-width: 900px)').addEventListener('change', () => setMenuOpen(false));
 
-// Scroll reveal
-const revealElements = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-revealElements.forEach(el => observer.observe(el));
-
-// Smooth scroll for nav links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      const offset = 80;
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  });
-});
 </script>
 
 </body>

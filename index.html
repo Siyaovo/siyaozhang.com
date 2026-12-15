@@ -45,6 +45,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -56,7 +57,6 @@ body {
   background: var(--cream);
   line-height: 1.7;
   font-weight: 400;
-  overflow-x: hidden;
 }
 
 ::selection {
@@ -782,7 +782,7 @@ nav .nav-links a:hover::after { width: 100%; }
 
 .project-visual-inline img {
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
   object-position: top;
   max-height: 240px;
@@ -1113,28 +1113,34 @@ footer p {
   .skills-grid { grid-template-columns: 1fr 1fr; }
   .project-card.featured { grid-template-columns: 1fr; }
   .project-card.featured .project-visual { min-height: 160px; }
-}
-
-@media (max-width: 640px) {
-  section { padding: 3.5rem 0; }
-  .container { padding: 0 1.25rem; }
 
   nav .nav-links { display: none; }
   nav .nav-links.open {
     display: flex;
     flex-direction: column;
     position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    background: rgba(255,255,255,0.97);
-    backdrop-filter: blur(20px);
-    padding: 1.5rem 2rem;
-    gap: 1.25rem;
+    inset: 64px 0 auto;
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    background: var(--warm-white);
+    padding: 0.5rem 1.25rem 1.25rem;
+    gap: 0.25rem;
     border-bottom: 1px solid var(--border);
-    animation: fadeUp 0.3s ease forwards;
+    box-shadow: var(--shadow-md);
   }
-  .mobile-toggle { display: block; }
+  nav .nav-links a { display: flex; align-items: center; min-height: 44px; }
+  nav .lang-switch a { justify-content: center; min-width: 44px; }
+  .mobile-toggle { display: block; width: 44px; height: 44px; padding: 0 11px; }
+  .mobile-toggle:focus-visible { outline: 2px solid var(--accent-terracotta); }
+  .mobile-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+  .mobile-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .mobile-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+}
+
+@media (max-width: 640px) {
+  section { padding: 3.5rem 0; }
+  .container { padding: 0 1.25rem; }
 
   .skills-grid { grid-template-columns: 1fr; }
 
@@ -1145,7 +1151,6 @@ footer p {
   .hero {
     min-height: auto;
     align-items: flex-start;
-    overflow: visible;
     padding: 92px 0 2rem;
   }
   .hero h1 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 1.1rem; letter-spacing: -0.015em; }
@@ -1179,6 +1184,7 @@ footer p {
   }
   .about-text p { font-size: 1rem; line-height: 1.7; }
 
+  .contact-meta-item { flex-wrap: wrap; white-space: normal; }
   .contact-links { flex-direction: column; align-items: center; }
   .contact-btn { width: 100%; max-width: 280px; justify-content: center; }
 }
@@ -1203,6 +1209,9 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <nav id="nav">
   <div class="container">
     <a href="#" class="logo">S. Zhang</a>
+    <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -1212,9 +1221,6 @@ nav .logo,nav .nav-links a{white-space:nowrap}
       <li><a href="#contact">Contact</a></li>
       <li class="lang-switch"><div style="display:flex;align-items:center;gap:0.25rem;background:var(--warm-white);border:1px solid var(--border);border-radius:6px;padding:0.2rem;"><a href="index.html" style="font-size:0.72rem;font-weight:600;padding:0.2rem 0.5rem;border-radius:4px;background:var(--accent-terracotta);color:var(--warm-white);text-decoration:none;">EN</a><a href="zh.html" style="font-size:0.72rem;font-weight:500;padding:0.2rem 0.5rem;border-radius:4px;color:var(--text-light);text-decoration:none;">中</a><a href="fr.html" style="font-size:0.72rem;font-weight:500;padding:0.2rem 0.5rem;border-radius:4px;color:var(--text-light);text-decoration:none;">FR</a></div></li>
     </ul>
-    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
   </div>
 </nav>
 
@@ -1342,7 +1348,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
     <div class="section-header reveal">
       <div class="section-label">Selected Projects</div>
       <h2>Things I've built</h2>
-      <p style="white-space: nowrap;">Most of these started with a problem I had myself. Some I still use.</p>
+      <p>Most of these started with a problem I had myself. Some I still use.</p>
     </div>
 
     <div class="reveal" style="margin: 2rem 0 1.25rem;">
@@ -1606,7 +1612,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
       <div class="project-card reveal" style="--card-accent: var(--accent-terracotta);">
         <div class="project-visual-inline">
           <a href="deloitte-energy-case-study.pdf" download>
-            <img src="deloitte-chart.png" alt="Demand Forecast Comparison" loading="lazy">
+            <img src="deloitte-chart.png" width="1388" height="590" alt="Demand Forecast Comparison" loading="lazy">
             <span class="download-hint">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
               Download full presentation
@@ -1655,7 +1661,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
         <p class="project-context">Big Data for Development — Group research, Panthéon-Sorbonne</p>
         <div class="project-visual-inline">
           <a href="robotics-exposure-poster.pdf" download>
-            <img src="img/embed-66354d22b0.jpg" alt="Research poster — Robotics Exposure in European Labour Markets" loading="lazy">
+            <img src="img/embed-66354d22b0.jpg" width="1400" height="1049" alt="Research poster — Robotics Exposure in European Labour Markets" loading="lazy">
             <span class="download-hint">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
               Download poster
@@ -1842,17 +1848,25 @@ window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 20);
 });
 
-// Mobile menu toggle
+// Mobile menu
 const mobileToggle = document.getElementById('mobileToggle');
 const navLinks = document.getElementById('navLinks');
-mobileToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-});
 
-// Close mobile menu on link click
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => navLinks.classList.remove('open'));
+function setMenuOpen(open) {
+  mobileToggle.setAttribute('aria-expanded', String(open));
+  navLinks.classList.toggle('open', open);
+}
+mobileToggle.addEventListener('click', () => setMenuOpen(!navLinks.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (navLinks.classList.contains('open') && !mobileToggle.contains(event.target)) setMenuOpen(false);
 });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+    setMenuOpen(false);
+    mobileToggle.focus();
+  }
+});
+window.matchMedia('(max-width: 900px)').addEventListener('change', () => setMenuOpen(false));
 
 // Scroll reveal
 const revealElements = document.querySelectorAll('.reveal');
@@ -1865,19 +1879,6 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
 revealElements.forEach(el => observer.observe(el));
-
-// Smooth scroll for nav links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      const offset = 80;
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  });
-});
 </script>
 
 </body>
