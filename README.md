@@ -18,3 +18,5 @@ Every published version has a git tag, so any of them can be restored with `git 
 - `v2026-11-08-review`: practitioner review fixes, rewritten Chinese page, Experience before Projects, images as files, favicon and share image
 - `v2026-11-08-harness`: adds the Mini Agent Harness evaluation card
 - `v2026-11-08-no-harness`: removes that card again
+- `v2026-12-15-redesign`: Agent case study first, with a fictional seat example; English and French localised
+- `v2026-12-15-harness`: seat example removed; agent harness and evaluation method with flow and RSI diagrams; personal summary in the hero; one Yuanmu card; leadership after projects
