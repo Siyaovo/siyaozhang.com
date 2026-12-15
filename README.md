@@ -23,3 +23,4 @@ Every published version has a git tag, so any of them can be restored with `git 
 - `v2026-12-15-own-method`: method described as my own way of working; economics and finance background
 - `v2026-12-15-eval-practice`: mini flow card in the hero, new About text, pass^k, judge calibration and constraint-based process checks
 - `v2026-12-15-about`: About text without projects; UIBE master dated 2024–2027; solid-line steps described as ones I ran
+- `v2026-12-15-about-hiring`: About rewritten around production work, hands-on testing and languages
