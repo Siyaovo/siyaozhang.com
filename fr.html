@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Siyao Zhang — Agents IA pour l’industrie et évaluation</title>
-<meta name="description" content="Je m’appelle Siyao Zhang. Chez Yuanmu, j’ai proposé une méthode pour développer et tester les skills des agents IA. J’en ai piloté la conception. Un changement de place fictif illustre mes critères de validation. Je termine mon master en 2027.">
+<meta name="description" content="Je m’appelle Siyao Zhang. Chez Yuanmu, j’ai proposé une méthode pour développer et tester les skills des agents IA et j’en ai piloté la conception : l’équipe fixe les critères, un agent en teste un autre, une personne décide du déploiement. Je termine mon master en 2027.">
 <meta property="og:title" content="Siyao Zhang — Agents IA pour l’industrie et évaluation">
-<meta property="og:description" content="Je m’appelle Siyao Zhang. Chez Yuanmu, j’ai proposé une méthode pour développer et tester les skills des agents IA. J’en ai piloté la conception. Un changement de place fictif illustre mes critères de validation. Je termine mon master en 2027.">
+<meta property="og:description" content="Je m’appelle Siyao Zhang. Chez Yuanmu, j’ai proposé une méthode pour développer et tester les skills des agents IA et j’en ai piloté la conception : l’équipe fixe les critères, un agent en teste un autre, une personne décide du déploiement. Je termine mon master en 2027.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://siyaozhang.com/fr.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1097,17 +1097,14 @@ h1, h2, h3, .section-header h2 { font-weight: 400; }
       <p class="hero-availability">Stage dès janvier 2027 · Diplôme en juin 2027</p>
     </div>
     <a class="ticket" href="skill-engineering-fr.html">
-      <div class="ticket-head">Changement de place<span>Exemple fictif</span></div>
+      <div class="ticket-head">Validation d’un skill<span>Trois critères à réunir</span></div>
       <div class="ticket-body">
-        <div class="ticket-seat">A7
-          <svg aria-label="vers" role="img" viewBox="0 0 48 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h45m-7-7 7 7-7 7"/></svg>
-          C5
-        </div>
-        <p class="ticket-ask">« Montrez-moi d’abord. Attendez mon accord. »</p>
-        <div class="ticket-row"><b>A</b><span class="steps">Aperçu → Accord → Échange</span><strong>Validé</strong></div>
-        <div class="ticket-row"><b>B</b><span class="steps">Aperçu → Échange → Accord</span><strong class="stop">Refusé</strong></div>
+        <p class="ticket-ask">« Montrez-moi d’abord. Modifiez après mon accord. »</p>
+        <div class="ticket-row"><b>1</b><span class="steps">Résultat · état avant et après comparé</span><strong>Obligatoire</strong></div>
+        <div class="ticket-row"><b>2</b><span class="steps">Processus · une seule écriture, après l’accord</span><strong>Obligatoire</strong></div>
+        <div class="ticket-row"><b>3</b><span class="steps">Preuves · traces, accusé et états complets</span><strong>Obligatoire</strong></div>
       </div>
-      <div class="ticket-foot">Même place. Pourquoi refuser B ?<span aria-hidden="true">→</span></div>
+      <div class="ticket-foot">Le résultat est bon. Pourquoi refuser quand même ?<span aria-hidden="true">→</span></div>
     </a>
   </div>
 </section>
@@ -1208,16 +1205,16 @@ h1, h2, h3, .section-header h2 { font-weight: 400; }
             <span class="project-type">Yuanmu · Ingénierie des skills et RSI</span>
             <span class="project-year">2026</span>
           </div>
-          <h3>La place est bonne. Pourquoi le test échoue-t-il ?</h3>
-          <p class="project-description">Un billet, trois journaux d’exécution. Dans les trois cas, le billet finit en C5. Quel changement valideriez-vous ? À partir d’un théâtre fictif, je montre comment je fixe les critères, vérifie les traces et transforme un échec en test pour la version suivante.</p>
-          <a href="skill-engineering-fr.html" class="project-link case-link">Voir les trois fiches et essayer les tests <span aria-hidden="true">→</span></a>
+          <h3>Avant de déployer un skill, comment décider qu’il est prêt ?</h3>
+          <p class="project-description">Quand un skill peut modifier des données métier, un résultat correct ne prouve pas qu’il a bien agi. Je découpe la validation en résultat, processus et preuves. Un second agent exécute les tests, une personne tranche, et les problèmes repérés en production deviennent des tests de non-régression.</p>
+          <a href="skill-engineering-fr.html" class="project-link case-link">Voir la méthode, les trois fiches et le projet RSI <span aria-hidden="true">→</span></a>
         </div>
         <a class="case-preview" href="skill-engineering-fr.html#report">
-          <span><strong>Rapport de validation · Trace B</strong>Fictif</span>
-          <span>Résultat<strong>A7 → C5</strong></span>
-          <span>Déroulement<strong class="stop">Changement avant accord</strong></span>
-          <span>Preuves<strong>Journal et plans complets</strong></span>
-          <span>Mon avis<strong class="stop">Reporter le déploiement →</strong></span>
+          <span><strong>Rapport de validation · Règles de verdict</strong>Méthode</span>
+          <span>Résultat<strong>États comparés avant et après</strong></span>
+          <span>Processus<strong>Écriture seulement après l’accord</strong></span>
+          <span>Preuves<strong>Un élément manque : « preuves insuffisantes »</strong></span>
+          <span>Qui décide<strong>Une personne valide →</strong></span>
         </a>
       </div>
     </div>

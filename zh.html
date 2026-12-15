@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>张思瑶 — 工业 AI · AI Agent 与评测</title>
-<meta name="description" content="张思瑶，2027 年毕业。我在圆木提出并主导设计了 Skill 工程方法。用一个虚构的换座例子，讲清楚我怎样定义评测标准、验收和追踪失败。">
+<meta name="description" content="张思瑶，2027 年毕业。我在圆木提出并主导设计了 Skill 工程方法：人定验收标准，一个 Agent 测另一个，上线由人拍板。">
 <meta property="og:title" content="张思瑶 — 工业 AI · AI Agent 与评测">
-<meta property="og:description" content="张思瑶，2027 年毕业。我在圆木提出并主导设计了 Skill 工程方法。用一个虚构的换座例子，讲清楚我怎样定义评测标准、验收和追踪失败。">
+<meta property="og:description" content="张思瑶，2027 年毕业。我在圆木提出并主导设计了 Skill 工程方法：人定验收标准，一个 Agent 测另一个，上线由人拍板。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://siyaozhang.com/zh.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1074,17 +1074,14 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
       <p class="hero-availability">2027 年 1 月起可实习 · 6 月毕业 · AI 产品与工程</p>
     </div>
     <a class="ticket" href="skill-engineering-zh.html">
-      <div class="ticket-head">小剧场换座<span>虚构示例</span></div>
+      <div class="ticket-head">Skill 验收<span>三项都过才放行</span></div>
       <div class="ticket-body">
-        <div class="ticket-seat">A7
-          <svg aria-label="换到" role="img" viewBox="0 0 48 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h45m-7-7 7 7-7 7"/></svg>
-          C5
-        </div>
-        <p class="ticket-ask">「先给我看看，等我确认再换。」</p>
-        <div class="ticket-row"><b>A</b><span class="steps">预览 → 确认 → 换座</span><strong>通过</strong></div>
-        <div class="ticket-row"><b>B</b><span class="steps">预览 → 换座 → 确认</span><strong class="stop">不通过</strong></div>
+        <p class="ticket-ask">「先给我看看，确认了再改。」</p>
+        <div class="ticket-row"><b>1</b><span class="steps">结果 · 前后状态逐项对照</span><strong>必查</strong></div>
+        <div class="ticket-row"><b>2</b><span class="steps">过程 · 确认后才写入，只写一次</span><strong>必查</strong></div>
+        <div class="ticket-row"><b>3</b><span class="steps">证据 · 记录、回执、前后状态齐全</span><strong>必查</strong></div>
       </div>
-      <div class="ticket-foot">结果一样，为什么 B 没过？<span aria-hidden="true">→</span></div>
+      <div class="ticket-foot">结果对了，为什么还可能不放行？<span aria-hidden="true">→</span></div>
     </a>
   </div>
 </section>
@@ -1150,7 +1147,7 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
         <p class="project-description">
           用户没来报错，怎么知道 Agent 做错了？在 RSI 自进化方案里，我建议主动查运行记录，把核实过的问题写进回归测试。
         </p>
-        <a href="skill-engineering-zh.html" class="project-link case-link">看方法和三份填好的模板 <span aria-hidden="true">→</span></a>
+        <a href="skill-engineering-zh.html" class="project-link case-link">看方法和三份模板 <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-card" style="--card-accent: var(--accent-gold);">
         <div class="project-card-top">
@@ -1191,16 +1188,16 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
             <span class="project-type">圆木 · Skill 工程方法与 RSI</span>
             <span class="project-year">2026</span>
           </div>
-          <h3>座位换对了，<span>为什么没过验收？</span></h3>
-          <p class="project-description">一张票，三份操作记录，最后都换到了 C5。你会让哪一次通过？用这个虚构的小剧场案例，看看我怎么定标准、查记录，再把失败写成下一版的测试。</p>
-          <a href="skill-engineering-zh.html" class="project-link case-link">看三份模板和判分演示 <span aria-hidden="true">→</span></a>
+          <h3>Skill 上线前，<span>怎么判断能不能放行？</span></h3>
+          <p class="project-description">会改业务数据的 Skill，结果对了不等于做对了。我把验收拆成结果、过程、证据三项，由另一个 Agent 测试、人来拍板，再把线上发现的问题写成下一版的回归测试。</p>
+          <a href="skill-engineering-zh.html" class="project-link case-link">看方法、三份模板和 RSI 方案 <span aria-hidden="true">→</span></a>
         </div>
         <a class="case-preview" href="skill-engineering-zh.html#report">
-          <span><strong>验收报告 · 记录 B</strong>虚构示例</span>
-          <span>结果<strong>A7 换到 C5</strong></span>
-          <span>过程<strong class="stop">确认前就换了座</strong></span>
-          <span>证据<strong>操作记录与座位表齐全</strong></span>
-          <span>我的建议<strong class="stop">不放行 →</strong></span>
+          <span><strong>验收报告 · 判定规则</strong>方法</span>
+          <span>结果<strong>前后状态逐项对照</strong></span>
+          <span>过程<strong>确认后才写入</strong></span>
+          <span>证据<strong>缺一项判「证据不足」</strong></span>
+          <span>谁决定<strong>人签字放行 →</strong></span>
         </a>
       </div>
     </div>

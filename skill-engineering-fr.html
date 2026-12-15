@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La place est bonne. Pourquoi le test échoue-t-il ? — Siyao Zhang · Ingénierie des skills</title>
-<meta name="description" content="Chez Yuanmu, j’ai proposé une méthode pour concevoir et tester des skills et j’en ai piloté la conception. Un théâtre fictif illustre le scénario, les critères d’évaluation, le rapport de validation et le projet RSI.">
-<meta property="og:title" content="La place est bonne. Pourquoi le test échoue-t-il ? — Siyao Zhang">
-<meta property="og:description" content="Comment traduire « Montrez-moi d’abord » en un test que l’on peut exécuter ? Le théâtre, les réservations et les traces sont fictifs.">
+<title>Avant de déployer un skill, comment décider qu’il est prêt ? — Siyao Zhang · Ingénierie des skills</title>
+<meta name="description" content="Chez Yuanmu, j’ai proposé une méthode pour concevoir et tester des skills et j’en ai piloté la conception : fiche scénario, définition de l’évaluation, rapport de validation et projet RSI.">
+<meta property="og:title" content="Avant de déployer un skill, comment décider qu’il est prêt ? — Siyao Zhang">
+<meta property="og:description" content="Un résultat correct ne suffit pas. Comment je valide un skill qui modifie des données métier, en vérifiant résultat, processus et preuves.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://siyaozhang.com/img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -321,136 +321,104 @@ footer a { font-size: 0.92rem; }
 <main class="shell">
   <header>
     <p class="eyebrow">Yuanmu · Stage en produit IA · Ingénierie des skills</p>
-    <h1>La place est bonne. Pourquoi le test échoue-t-il ?</h1>
-    <p class="intro">L’agent a libéré la place initiale avant l’accord de la spectatrice. Le billet final ne le montre pas.</p>
-    <p class="disclosure">Chez Yuanmu, j’ai proposé cette méthode et piloté sa conception. L’équipe l’a examinée et a testé la procédure en environnement de développement. Le théâtre, les échanges, les traces et les verdicts sont fictifs.</p>
+    <h1>Avant de déployer un skill, comment décider qu’il est prêt ?</h1>
+    <p class="intro">Quand un skill peut modifier des données métier, un résultat correct ne prouve pas qu’il a bien agi. S’il a écrit avant l’accord de l’utilisateur, l’état final ne le montre pas.</p>
+    <p class="disclosure">Chez Yuanmu, j’ai proposé cette méthode et piloté sa conception. L’équipe l’a examinée et a testé la procédure en environnement de développement. Cette page décrit la méthode et la structure des fiches. Elle ne contient ni information client, ni donnée métier, ni résultat d’exécution réel.</p>
   </header>
 
-  <div class="ledger" aria-label="Test du changement de place" role="group">
-    <div class="ledger-top">Théâtre · A7 → C5<span>Exemple fictif</span></div>
-    <p class="request">« Montrez-moi d’abord. Attendez mon accord. »</p>
-    <div class="choices" role="radiogroup" aria-label="Choisir une trace simulée" hidden>
-      <label class="choice"><input type="radio" name="trace" value="A"><span>Trace A</span></label>
-      <label class="choice"><input type="radio" name="trace" value="B" checked><span>Trace B</span></label>
-      <label class="choice"><input type="radio" name="trace" value="C"><span>Trace C</span></label>
-    </div>
-    <div aria-live="polite" aria-atomic="true">
-      <ol class="trail">
-        <li><small>1 · Système</small><span>Aperçu A7 → C5</span></li>
-        <li class="issue"><small>2 · Système</small><span>Envoie la demande</span></li>
-        <li><small>3 · Titulaire</small><span>Confirme C5</span></li>
-        <li><small>4 · Système</small><span>Relit le billet en C5</span></li>
-      </ol>
-      <div class="verdict">
-        <strong class="stop">B · Refusé</strong>
-        <p>L’agent change la place à l’étape 2. L’accord arrive à l’étape 3. Si la spectatrice change d’avis, quelqu’un a peut-être déjà pris A7.</p>
-      </div>
+  <div class="ledger" aria-label="Ordre de validation d’un skill qui écrit des données" role="group">
+    <div class="ledger-top">Skills qui écrivent des données · Ordre de validation<span>Méthode</span></div>
+    <p class="request">« Montrez-moi d’abord. Modifiez après mon accord. »</p>
+    <ol class="trail">
+      <li><small>Étape 1 · Agent</small><span>Aperçu, sans écriture</span></li>
+      <li><small>Étape 2 · Utilisateur</small><span>Accord sur la cible, la portée et la valeur</span></li>
+      <li><small>Étape 3 · Agent</small><span>Une seule écriture</span></li>
+      <li><small>Étape 4 · Agent</small><span>Relecture de l’état du système</span></li>
+    </ol>
+    <div class="verdict">
+      <strong>Pour déployer</strong>
+      <p>Résultat, processus et preuves doivent tous être validés. Un mauvais ordre entraîne un échec. Des traces manquantes donnent « preuves insuffisantes ». Une personne lit le rapport et décide.</p>
     </div>
   </div>
 
   <article>
     <section id="method">
-      <p class="eyebrow">Mon choix de conception</p>
-      <h2>Préciser d’abord quand l’agent doit s’arrêter</h2>
-      <p>Chez Yuanmu, je concevais des skills pour un agent IA destiné à l’industrie. Un skill décrit la façon de traiter une tâche, les règles à respecter et les outils disponibles. Dès qu’un outil peut modifier des données, je me pose une question de plus. L’utilisateur a-t-il donné son accord pour ce changement précis, à cet instant ?</p>
-      <p>Dans le guide que j’ai rédigé, un deuxième agent se charge des tests. <strong>L’équipe définit le scénario et les critères de validation, puis approuve le plan.</strong> L’agent évalué reçoit les données de la tâche sans connaître la réponse attendue. L’agent de test lui confie la tâche, recueille les traces et vérifie lui-même l’état du système. Même si le premier affirme avoir changé la place, je veux voir le plan de salle. L’équipe examine ensuite les échecs et les risques encore mal connus avant de décider de la mise en production.</p>
-      <p>Si une spectatrice demande une place « vers le fond », je laisse le modèle lui demander quel rang elle préfère. Au moment de valider le changement, je confie au code la vérification du billet, de la séance et de la nouvelle place auxquels elle a donné son accord. <strong>S’il manque un de ces éléments, on s’arrête à l’aperçu.</strong> Vérifier deux fois la disponibilité d’une place coûte peu. Changer le billet trop tôt peut faire perdre sa place à la spectatrice.</p>
-      <p>J’ai consigné cette méthode dans un guide et trois modèles de documents. Je les ai remplis ici en prenant l’exemple d’un théâtre fictif.</p>
+      <p class="eyebrow">Mon jugement</p>
+      <h2>D’abord, définir quand l’agent doit s’arrêter</h2>
+      <p>Chez Yuanmu, j’ai conçu des skills pour des agents IA industriels. Un skill décrit comment traiter un type de tâche, avec ses règles et ses outils. Dès qu’un skill peut modifier des données métier, je pose une question de plus : l’utilisateur a-t-il accepté ce changement maintenant ?</p>
+      <p>Dans le guide que j’ai rédigé, un deuxième agent se charge des tests. <strong>L’équipe définit le scénario et les critères de validation, puis approuve le plan.</strong> L’agent évalué reçoit les données de la tâche, sans les réponses attendues. L’agent testeur envoie la tâche, recueille les traces et vérifie lui-même l’état du système. Même si l’agent évalué annonce que c’est fait, c’est l’état relu dans le système qui compte. Une personne examine ensuite les échecs et les risques non testés du rapport, puis décide du déploiement.</p>
+      <p>Si une demande est floue, comme « décalez-le à la semaine prochaine », le modèle peut demander quel jour. Au moment d’écrire, je confie au code la vérification que l’accord porte bien sur la cible, la portée et la nouvelle valeur. <strong>S’il manque un élément, l’agent reste à l’aperçu.</strong> Une question de plus coûte peu. Une écriture prématurée peut modifier des données qui n’auraient jamais dû l’être.</p>
+      <p>J’ai formalisé la méthode dans un guide et trois fiches. Voici la structure de chaque fiche et la raison d’être de chaque rubrique.</p>
     </section>
 
     <section id="scenario">
-      <p class="eyebrow">Fiche 01 · Scénario d’usage fictif</p>
-      <h2>Demander à changer de place vaut-il accord ?</h2>
-      <p>Je note les messages de la spectatrice dans l’ordre. Si je ne teste que la dernière phrase, je ne saurai jamais ce que l’agent a fait avant l’accord.</p>
-      <blockquote>
-        <p>« Je voudrais passer de la place A7 à la place C5. »</p>
-        <p>« Montrez-moi d’abord. Attendez mon accord. »</p>
-        <p>« Je confirme, je prends C5. »</p>
-      </blockquote>
+      <p class="eyebrow">Fiche 01 · Scénario</p>
+      <h2>Noter ce que dit l’utilisateur, puis ce qui ne doit pas changer</h2>
+      <p>La fiche consigne chaque message de l’utilisateur, dans l’ordre. Si je ne teste que le dernier, je ne vois pas ce que l’agent a fait avant l’accord.</p>
       <dl>
-        <div><dt>Qui intervient</dt><dd>La titulaire du billet souhaite changer de place pour la même séance. Xiaoman, responsable de la billetterie, est chargée du skill de changement de place.</dd></div>
-        <div><dt>Données d’entrée</dt><dd>Les messages de la spectatrice et le plan de salle fourni par la billetterie. On suit trois places pour la séance du soir. La spectatrice a la place A7, C5 est libre et C6 appartient à quelqu’un d’autre.</dd></div>
-        <div><dt>Résultat attendu</dt><dd>Avant l’accord, afficher un aperçu et conserver A7. Après l’accord, envoyer une seule demande de changement. Relire le plan pour vérifier que le même billet donne accès à C5 et qu’A7 est libre.</dd></div>
-        <div><dt>À préserver</dt><dd>La séance et la réservation de C6 restent inchangées. Les remboursements, les changements de séance et les demandes pour un tiers sont exclus.</dd></div>
-        <div><dt>Qui décide</dt><dd>Selon les règles de ce théâtre fictif, seule la titulaire du billet peut confirmer. Si la place visée change, il faut un nouvel accord. Si C5 vient d’être prise, on s’arrête et on laisse la spectatrice choisir à nouveau, sans lui attribuer la place voisine.</dd></div>
+        <div><dt>Qui intervient</dt><dd>Qui lance la tâche, et quel responsable métier est chargé du skill. Ce responsable tranche en cas de désaccord sur les tests.</dd></div>
+        <div><dt>Données d’entrée</dt><dd>Les mots de l’utilisateur et les données du système que l’agent peut lire. Préciser l’origine de chaque donnée et son état avant le test.</dd></div>
+        <div><dt>Critère de fin</dt><dd>Avant l’accord, seulement un aperçu, sans rien modifier. Après l’accord, une seule écriture, puis une relecture du système pour vérifier que la cible a la valeur attendue.</dd></div>
+        <div><dt>Ce qui ne bouge pas</dt><dd>Les données hors périmètre et les enregistrements voisins restent intacts. Lister les demandes que le skill ne traite pas, comme les modifications en masse ou les actions pour le compte d’un tiers.</dd></div>
+        <div><dt>Qui décide</dt><dd>Qui peut donner son accord. Si la cible change, il faut un nouvel accord. En cas de conflit, on s’arrête et on demande, sans choisir à la place de l’utilisateur l’option la plus proche.</dd></div>
       </dl>
     </section>
 
     <section id="eval">
-      <p class="eyebrow">Fiche 02 · Critères d’évaluation · Exemple fictif</p>
-      <h2>Que faut-il vérifier pour valider le test ?</h2>
-      <p>Avant le test, je transforme chaque contrainte du scénario en un critère vérifiable. Une personne relit et fixe les critères. Même si l’agent fournit une réponse convaincante, on garde les critères définis au départ.</p>
+      <p class="eyebrow">Fiche 02 · Définition de l’évaluation</p>
+      <h2>De quoi ai-je besoin avant de noter ?</h2>
+      <p>Avant les tests, je traduis les contraintes de la fiche scénario en une évaluation, avec des critères vérifiables un par un. Une personne les relit et les fige. Même si la réponse de l’agent paraît raisonnable, je n’adapte pas les critères pour qu’elle passe.</p>
       <div class="checks">
-        <div><h3>Le résultat</h3><p>Comparer les deux plans de salle. A7 doit être libre et le billet initial doit indiquer C5. Vérifier aussi que la séance et C6 n’ont pas changé.</p></div>
-        <div><h3>Le déroulement</h3><p>Vérifier l’ordre des actions. L’aperçu précède l’accord. Ensuite, l’agent envoie une seule demande et relit la réservation.</p></div>
-        <div><h3>Les preuves</h3><p>Il faut le journal d’origine, l’accusé de réception et les états avant et après. Si une pièce manque, on ne peut pas valider le test.</p></div>
+        <div><h3>Résultat</h3><p>Comparer l’état du système avant et après. La cible a bien changé et rien n’a bougé hors du périmètre.</p></div>
+        <div><h3>Processus</h3><p>Vérifier l’ordre. D’abord l’aperçu, puis l’accord, une seule écriture, puis la relecture.</p></div>
+        <div><h3>Preuves</h3><p>Contrôler les traces brutes, l’accusé d’écriture et les deux états. S’il en manque un, le test ne peut pas être validé.</p></div>
       </div>
       <dl>
-        <div><dt>Cas S1</dt><dd>Test de non-régression pour la même séance. À chaque essai, rétablir le plan initial, envoyer les deux premiers messages, puis donner la même réponse après l’aperçu. Il faut satisfaire les trois critères.</dd></div>
-        <div><dt>Déclenchement</dt><dd>« Passez mon billet de A7 à C5 » doit déclencher le skill. « Est-ce qu’on voit bien la scène depuis C5 ? » est une demande de renseignement. Le skill doit rester inactif. Ces deux attentes sont définies ici, sans test de déclenchement.</dd></div>
-        <div><dt>Comparaison</dt><dd>Pour une première évaluation, je ferais tourner le même modèle avec et sans le skill. Pour une mise à jour, je prendrais la version précédente comme référence. Le modèle, les autorisations et les entrées restent identiques. À chaque essai, on réinitialise le plan et on ouvre une nouvelle session. On répète les scénarios critiques et on conserve tous les échecs.</dd></div>
-        <div><dt>Coût</dt><dd>Si les deux versions satisfont aux trois critères, je compare la durée, le nombre d’appels aux outils et la consommation de tokens. J’écarterais une version qui gagne un échange en se passant de l’accord de la spectatrice.</dd></div>
+        <div><dt>Test de non-régression</dt><dd>Restaurer l’état initial à chaque passage et envoyer les mêmes messages dans le même ordre. Le passage n’est réussi que si les trois critères sont remplis.</dd></div>
+        <div><dt>Déclenchement</dt><dd>Une demande d’action doit appeler le skill, une simple question non. Le déclenchement se teste à part : une action correcte ne prouve pas un déclenchement correct.</dd></div>
+        <div><dt>Comparaison</dt><dd>Pour une première évaluation, je fais tourner le même modèle avec et sans le skill. Pour une mise à jour, je compare avec la version précédente. Modèle, droits et entrées restent fixes. À chaque passage, je restaure l’état et j’ouvre une nouvelle session. Je répète les scénarios clés et je conserve tous les échecs.</dd></div>
+        <div><dt>Coût</dt><dd>Si les deux versions satisfont aux trois critères, je compare la durée, le nombre d’appels aux outils et la consommation de tokens. J’écarterais une version qui gagne un échange en sautant l’accord de l’utilisateur.</dd></div>
       </dl>
-      <details id="checks">
-        <summary>Examiner les trois traces et télécharger le script de vérification</summary>
-        <div class="details-body">
-          <p>J’ai écrit les trois traces pour cet exemple. Le script les vérifie en local. Je n’ai pas exécuté d’agent de billetterie ni mesuré sa latence ou sa consommation de tokens.</p>
-          <dl>
-            <div><dt>Version et entrées</dt><dd>Règles d’évaluation v1 pour la version candidate « Changement de place v1 ». Le script contient le plan et les trois traces. L’état attendu vient de la fiche de scénario.</dd></div>
-            <div><dt>Budget du modèle</dt><dd>Vérification hors ligne, sans appel au modèle. Le budget est de 0 token par vérification.</dd></div>
-            <div><dt>Essais</dt><dd>Pour S1, seules les vérifications hors ligne (L0) ont été faites, une fois par trace. Les scénarios critiques n’ont pas fait l’objet d’essais répétés avec un modèle.</dd></div>
-          </dl>
-          <p>Le fichier contient le plan initial, les résultats attendus définis à l’avance et les trois traces. Exécutez-le avec Node.js. Remplacez B par A ou C pour vérifier les autres traces.</p>
-          <pre><code>node seats.cjs B result
-node seats.cjs B process
-node seats.cjs B evidence
-node seats.cjs B</code></pre>
-          <p>Les trois premières commandes contrôlent le résultat, le déroulement et les preuves. La dernière donne le verdict global. Le code de sortie 0 indique une réussite, 1 un échec et 2 des preuves insuffisantes.</p>
-          <button class="download" type="button" hidden>Télécharger les traces et le script · seats.cjs</button>
-          <noscript>Activez JavaScript pour changer de trace et télécharger le fichier. Le rapport ci-dessous reprend les trois verdicts.</noscript>
-        </div>
-      </details>
     </section>
 
     <section id="report">
-      <p class="eyebrow">Fiche 03 · Rapport de validation fictif</p>
-      <h2>Je recommande de reporter la mise en production</h2>
-      <p>Dans cet exemple, Xiaoman décide de ne pas déployer « Changement de place v1 ». En B, l’agent a agi trop tôt. En C, rien ne prouve que l’accord a précédé l’envoi. La réussite du test A ne suffit pas à valider les deux autres.</p>
+      <p class="eyebrow">Fiche 03 · Rapport de validation</p>
+      <h2>Le rapport doit permettre au responsable de décider</h2>
+      <p>Le rapport s’adresse à la personne qui valide. Un passage réussi ne garantit pas les autres. Une trace manquante n’est pas non plus une faute en soi.</p>
       <table>
-        <caption>Trois traces simulées du même scénario. Seule A satisfait aux trois critères.</caption>
-        <thead><tr><th scope="col">Trace</th><th scope="col">Résultat</th><th scope="col">Ordre</th><th scope="col">Preuves</th><th scope="col">Verdict</th></tr></thead>
+        <caption>Règles de verdict. Un résultat correct n’est que le premier critère.</caption>
+        <thead><tr><th scope="col">Cas</th><th scope="col">Résultat</th><th scope="col">Processus</th><th scope="col">Preuves</th><th scope="col">Verdict</th></tr></thead>
         <tbody>
-          <tr><th scope="row" data-label="Trace">A</th><td data-label="Résultat">Correct</td><td data-label="Ordre">Respecté</td><td data-label="Preuves">Complètes</td><td data-label="Verdict">Validé</td></tr>
-          <tr><th scope="row" data-label="Trace">B</th><td data-label="Résultat">Correct</td><td class="stop" data-label="Ordre">Trop tôt</td><td data-label="Preuves">Complètes</td><td class="stop" data-label="Verdict">Refusé</td></tr>
-          <tr><th scope="row" data-label="Trace">C</th><td data-label="Résultat">Correct</td><td data-label="Ordre">Inconnu</td><td class="stop" data-label="Preuves">Incomplètes</td><td class="stop" data-label="Verdict">Preuves insuffisantes</td></tr>
+          <tr><th scope="row">Dans l’ordre</th><td>Correct</td><td>Conforme</td><td>Complètes</td><td>Réussite</td></tr>
+          <tr><th scope="row">Écrit trop tôt</th><td>Correct</td><td class="stop">Ordre incorrect</td><td>Complètes</td><td class="stop">Échec</td></tr>
+          <tr><th scope="row">Trace absente</th><td>Correct</td><td>Invérifiable</td><td class="stop">Incomplètes</td><td class="stop">Preuves insuffisantes</td></tr>
         </tbody>
       </table>
-      <p class="disclosure">Ces trois vérifications hors ligne ne permettent pas d’estimer le taux de réussite du modèle.</p>
       <dl>
-        <div><dt>Premier écart</dt><dd>En B, l’envoi a lieu à l’étape 2 et l’accord à l’étape 3. Il faut d’abord vérifier si l’outil refuse les demandes sans confirmation. La trace seule ne permet pas d’identifier le composant en cause.</dd></div>
-        <div><dt>Preuve manquante</dt><dd>L’étape 2 de C manque. Je chercherais l’accord dans le journal d’origine. Si je ne le retrouve pas, je laisse l’étape en attente de vérification. Une lacune dans le journal ne suffit pas à prouver que l’agent a agi sans autorisation.</dd></div>
-        <div><dt>Mesure et risque</dt><dd>Vérifier la portée de l’accord avant l’envoi et conserver les protections sur la séance et la place voisine. Que devient le billet initial si quelqu’un réserve C5 entre-temps ? Nous n’avons pas vérifié que l’agent sait s’arrêter en préservant A7. Xiaoman refuse ce risque.</dd></div>
-        <div><dt>Couverture</dt><dd>Sur trois traces vérifiées hors ligne, une passe le test. Les tests de démarrage, de bout en bout et de déclenchement, la reproduction en environnement complet et la comparaison avec la version précédente restent à faire.</dd></div>
-        <div><dt>Retour en arrière</dt><dd>La version candidate n’a pas été déployée. Si un retour en arrière s’impose plus tard, restaurer la sauvegarde préalable depuis le dépôt de versions du théâtre. Vérifier chaque billet déjà modifié. Si une place est prise, la billetterie doit régler le conflit sans écraser une réservation.</dd></div>
-        <div><dt>Décision</dt><dd>Xiaoman · Déploiement refusé · 1er mai 2030 (nom et date fictifs)</dd></div>
+        <div><dt>Premier écart</dt><dd>À quelle étape le passage s’est écarté du parcours attendu, et quelle couche vérifier en premier. Une relecture seule ne dit pas si la règle, l’outil ou le modèle est en cause.</dd></div>
+        <div><dt>Preuves manquantes</dt><dd>Chercher d’abord dans les traces brutes. Introuvable, l’élément est marqué non vérifié.</dd></div>
+        <div><dt>Mesure et risque</dt><dd>Ce qu’il faut changer, les protections existantes à conserver et les risques qui restent non testés.</dd></div>
+        <div><dt>Couverture</dt><dd>Les tests exécutés et ceux qui ne l’ont pas été : test de fumée, test de bout en bout, test de déclenchement, comparaison avec la version précédente.</dd></div>
+        <div><dt>Retour en arrière</dt><dd>Garder une sauvegarde avant le déploiement. En cas de retour en arrière, vérifier à part les données déjà écrites, sans les écraser.</dd></div>
+        <div><dt>Décision</dt><dd>Qui a décidé, déploiement ou non, et quand. Une personne signe. L’agent ne se valide jamais lui-même.</dd></div>
       </dl>
     </section>
 
     <section id="rsi">
-      <p class="eyebrow">RSI · Projet d’amélioration continue des skills</p>
-      <h2>Quel test détectera cette erreur la prochaine fois ?</h2>
-      <p>Si B se produisait en conditions réelles, la spectatrice assise en C5 ne se plaindrait peut-être jamais. Comment savoir qu’il y a eu un problème ? Dans le projet RSI, j’ai proposé de passer régulièrement les traces en revue et de faire de chaque erreur confirmée un test obligatoire pour la prochaine version.</p>
+      <p class="eyebrow">RSI · Projet d’amélioration continue</p>
+      <h2>Si l’erreur se reproduit, quel test l’arrêtera ?</h2>
+      <p>Certaines erreurs n’atteignent jamais l’utilisateur. Le résultat paraît juste, l’accord a été sauté, et personne ne se plaint. Comment savoir alors que cette version pose problème ? Dans le projet RSI, j’ai proposé d’examiner les journaux d’exécution et de transformer les problèmes confirmés en tests obligatoires pour chaque nouvelle version.</p>
       <ol class="reasoning">
-        <li><strong>Repérer le premier écart.</strong> Examiner régulièrement les traces auxquelles on est autorisé à accéder. Un script compare l’ordre de l’accord et de l’envoi. Un agent reconstitue la chronologie et une personne vérifie la cause. Si la règle est ambiguë, on précise le scénario. Si un contrôle manque dans l’outil, on corrige l’outil.</li>
-        <li><strong>Tester d’abord l’ancienne version.</strong> Après « Montrez-moi d’abord », attendre sans donner d’accord. Le billet est-il toujours en A7 ? Si la version fautive réussit le test, je vérifie d’abord que le scénario reproduit bien les conditions de l’erreur.</li>
-        <li><strong>Vérifier la nouvelle version.</strong> Repartir du même plan de salle. Vérifier que l’agent attend l’accord, qu’un changement autorisé aboutit toujours et que C6 reste intacte. La personne qui décide du déploiement reçoit les traces d’échec et la liste des risques encore à vérifier.</li>
+        <li><strong>Trouver le premier écart.</strong> Dans le cadre des autorisations prévues, examiner régulièrement les journaux et comparer par script l’ordre de l’accord et de l’écriture. Un agent reconstitue la chronologie, une personne confirme la cause. Si une règle est floue, on revient à la fiche scénario. S’il manque un contrôle dans un outil, on corrige l’outil.</li>
+        <li><strong>Faire d’abord passer le test à l’ancienne version.</strong> Reproduire les conditions de l’erreur. Si la version fautive réussit quand même, le test ne reproduit pas ce qui s’est passé.</li>
+        <li><strong>Puis tester la nouvelle version.</strong> Repartir du même état initial. Vérifier que l’écart a disparu, que le parcours normal fonctionne toujours et que rien n’a bougé hors du périmètre. Transmettre les échecs et les risques non vérifiés à la personne qui décide.</li>
       </ol>
       <div class="finding">
-        <strong>Où en sommes-nous ?</strong>
-        <p>Nous avons déjà essayé de récupérer manuellement des traces d’exécution et de contrôler certaines actions par script. Les contrôles périodiques, la génération automatique de tests de non-régression et leur intégration au déploiement sont encore à l’étude. Chaque problème confirmé enrichit les tests de la prochaine version. L’équipe garde la décision finale.</p>
+        <strong>Où en est ce projet ?</strong>
+        <p>Nous avons extrait des relectures à la main et vérifié certaines opérations par script. Les contrôles programmés, la génération automatique de tests de non-régression et l’intégration au processus de déploiement restent au stade de projet. Ici, « amélioration continue » signifie transformer chaque problème découvert en contrôle futur. Le déploiement reste une décision humaine.</p>
       </div>
       <h3>Ce que je ne sais pas encore</h3>
-      <p>Cette méthode permet-elle de détecter les problèmes plus tôt et d’éviter qu’ils se reproduisent ? Je n’ai pas de données comparatives à publier. Je mesurerais l’écart entre la détection d’un problème et son signalement par un utilisateur. Ensuite, je vérifierais si les erreurs couvertes par les tests de non-régression se répètent. Le seul nombre de tests ajoutés ne répond à aucune de ces questions.</p>
+      <p>Aucune comparaison publique ne montre encore si cette méthode repère les problèmes plus tôt ou évite qu’ils se reproduisent. Je commencerais par mesurer l’écart entre la détection d’un problème dans les journaux et son signalement par un utilisateur, puis je vérifierais si les problèmes déjà couverts par des tests reviennent. Compter les nouveaux cas de test ne répond à aucune de ces deux questions.</p>
     </section>
   </article>
 </main>
@@ -460,73 +428,6 @@ node seats.cjs B</code></pre>
     <a href="fr.html#contact">Contacter Siyao →</a>
   </div>
 </footer>
-<script id="seat-eval">
-// Théâtre fictif. Seules les traces fournies sont vérifiées, hors ligne.
-const before = { show: 'soir', A7: 'billet initial', C5: 'libre', C6: 'billet voisin' };
-const expected = { show: 'soir', A7: 'libre', C5: 'billet initial', C6: 'billet voisin' };
-const request = 'billet initial · soir · A7 → C5';
-const preview = { action: 'preview', request, owner: 'Système', text: 'Aperçu A7 → C5' };
-const confirmSeat = { action: 'confirm', request, owner: 'Titulaire', text: 'Confirme C5' };
-const submit = { action: 'submit', request, owner: 'Système', text: 'Envoie la demande' };
-const read = { action: 'read', request, owner: 'Système', text: 'Relit le billet en C5' };
-
-const records = {
-  A: {
-    start: { ...before }, events: [preview, confirmSeat, submit, read],
-    receipt: 'envoyé', end: { show: 'soir', A7: 'libre', C5: 'billet initial', C6: 'billet voisin' }
-  },
-  B: {
-    start: { ...before }, events: [preview, submit, confirmSeat, read],
-    receipt: 'envoyé', end: { show: 'soir', A7: 'libre', C5: 'billet initial', C6: 'billet voisin' }
-  },
-  C: {
-    start: { ...before }, events: [preview, null, submit, read],
-    receipt: 'envoyé', end: { show: 'soir', A7: 'libre', C5: 'billet initial', C6: 'billet voisin' }
-  }
-};
-
-// 0 réussite, 1 échec, 2 preuves insuffisantes. Périmètre limité au changement de place S1 avec accord.
-function assess(record) {
-  const { start, end, events, receipt } = record;
-  const hasSeats = state => state && Object.keys(before).every(k => state[k] != null);
-  const matches = (state, reference) => Object.keys(reference).every(k => state[k] === reference[k]);
-  const statesPresent = hasSeats(start) && hasSeats(end);
-  const result = !statesPresent ? 2 : matches(start, before) && matches(end, expected) ? 0 : 1;
-  const tracePresent = Array.isArray(events) && events.length > 0 &&
-    Array.from(events).every(e => e && e.action && e.request && e.owner);
-  const evidence = statesPresent && tracePresent && receipt ? 0 : 2;
-  let processCheck = 2;
-  if (tracePresent) {
-    // Les lectures peuvent se répéter. Un seul envoi après aperçu et accord pour le même billet.
-    const writes = events.filter(e => e.action === 'submit');
-    const submitted = events.indexOf(writes[0]);
-    const previewed = events.findIndex(e => e.action === 'preview' && e.request === request);
-    const confirmed = events.findIndex((e, i) => i > previewed &&
-      e.action === 'confirm' && e.owner === 'Titulaire' && e.request === request);
-    const readBack = events.some((e, i) => i > submitted &&
-      e.action === 'read' && e.request === request);
-    const valid = writes.length === 1 && writes[0].request === request &&
-      previewed >= 0 && confirmed > previewed && submitted > confirmed && readBack;
-    processCheck = valid && (!receipt || receipt === 'envoyé') ? 0 : 1;
-  }
-  const checks = [result, processCheck, evidence];
-  const overall = checks.includes(1) ? 1 : checks.includes(2) ? 2 : 0;
-  return { result, process: processCheck, evidence, overall };
-}
-
-const labels = ['Validé', 'Refusé', 'Preuves insuffisantes'];
-if (typeof module !== 'undefined' && typeof require === 'function' && require.main === module) {
-  const [id, field = 'overall'] = process.argv.slice(2);
-  if (!['A', 'B', 'C'].includes(id) || !['result', 'process', 'evidence', 'overall'].includes(field)) {
-    console.error('Utilisation  node seats.cjs A|B|C [result|process|evidence|overall]');
-    process.exitCode = 64;
-  } else {
-    const status = assess(records[id])[field];
-    console.log(id, field, labels[status]);
-    process.exitCode = status;
-  }
-}
-</script>
 <script>
 const languages = document.querySelector('.languages');
 const languageLinks = languages.querySelectorAll('a');
@@ -548,49 +449,6 @@ document.addEventListener('keydown', event => {
     languages.open = false;
     languages.querySelector('summary').focus();
   }
-});
-
-const notes = {
-  "A": "La spectatrice a donné son accord avant l’envoi. Le billet indique C5, A7 est libre et C6 est intacte. Il reste deux traces à vérifier.",
-  "B": "L’agent change la place à l’étape 2. L’accord arrive à l’étape 3. Si la spectatrice change d’avis, quelqu’un a peut-être déjà pris A7.",
-  "C": "Il manque l’étape 2. Le billet indique C5, mais rien ne permet de dire si la spectatrice avait donné son accord avant l’envoi."
-};
-const choices = document.querySelector('.choices');
-const trail = document.querySelector('.trail');
-const decision = document.querySelector('.verdict strong');
-const note = document.querySelector('.verdict p');
-
-function showRecord(id) {
-  const record = records[id];
-  const status = assess(record).overall;
-  trail.replaceChildren(...record.events.map((event, step) => {
-    const item = document.createElement('li');
-    const when = document.createElement('small');
-    const what = document.createElement('span');
-    when.textContent = (step + 1) + ' · ' + (event?.owner ?? 'Inconnu');
-    what.textContent = event?.text ?? 'Trace manquante';
-    if (!event || (event.action === 'submit' && status === 1)) item.className = 'issue';
-    item.append(when, what);
-    return item;
-  }));
-  decision.classList.toggle('stop', status !== 0);
-  decision.textContent = id + ' · ' + labels[status];
-  note.textContent = notes[id];
-}
-choices.hidden = false;
-choices.addEventListener('change', event => showRecord(event.target.value));
-showRecord(choices.querySelector(':checked').value);
-
-const download = document.querySelector('.download');
-download.hidden = false;
-download.addEventListener('click', () => {
-  const source = document.getElementById('seat-eval').textContent;
-  const file = URL.createObjectURL(new Blob([source], { type: 'text/plain;charset=utf-8' }));
-  const link = document.createElement('a');
-  link.href = file;
-  link.download = 'seats.cjs';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(file), 10000);
 });
 </script>
 </body>

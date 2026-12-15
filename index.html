@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Siyao Zhang — Industrial AI · Agent design and evaluation</title>
-<meta name="description" content="I’m Siyao Zhang. At Yuanmu, I proposed and led the design of a method for building and testing agent skills. A fictional seat change shows how I decide when a skill is ready to ship. I graduate in 2027.">
+<meta name="description" content="I’m Siyao Zhang. At Yuanmu, I proposed and led the design of a method for building and testing agent skills: people set the acceptance criteria, one agent tests another, and a person decides what ships. I graduate in 2027.">
 <meta property="og:title" content="Siyao Zhang — Industrial AI · Agent design and evaluation">
-<meta property="og:description" content="I’m Siyao Zhang. At Yuanmu, I proposed and led the design of a method for building and testing agent skills. A fictional seat change shows how I decide when a skill is ready to ship. I graduate in 2027.">
+<meta property="og:description" content="I’m Siyao Zhang. At Yuanmu, I proposed and led the design of a method for building and testing agent skills: people set the acceptance criteria, one agent tests another, and a person decides what ships. I graduate in 2027.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://siyaozhang.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1097,17 +1097,14 @@ h1, h2, h3, .section-header h2 { font-weight: 400; }
       <p class="hero-availability">Internship from January 2027 · Graduating in June 2027</p>
     </div>
     <a class="ticket" href="skill-engineering.html">
-      <div class="ticket-head">Theatre seat change<span>Fictional example</span></div>
+      <div class="ticket-head">Skill acceptance<span>All three must pass</span></div>
       <div class="ticket-body">
-        <div class="ticket-seat">A7
-          <svg aria-label="to" role="img" viewBox="0 0 48 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h45m-7-7 7 7-7 7"/></svg>
-          C5
-        </div>
-        <p class="ticket-ask">“Show me first. Wait for my OK to switch.”</p>
-        <div class="ticket-row"><b>A</b><span class="steps">Preview → Confirm → Switch</span><strong>Pass</strong></div>
-        <div class="ticket-row"><b>B</b><span class="steps">Preview → Switch → Confirm</span><strong class="stop">Fail</strong></div>
+        <p class="ticket-ask">“Show me first. Change it once I confirm.”</p>
+        <div class="ticket-row"><b>1</b><span class="steps">Result · compare state before and after</span><strong>Required</strong></div>
+        <div class="ticket-row"><b>2</b><span class="steps">Process · write once, only after confirmation</span><strong>Required</strong></div>
+        <div class="ticket-row"><b>3</b><span class="steps">Evidence · logs, receipt and states complete</span><strong>Required</strong></div>
       </div>
-      <div class="ticket-foot">Same seat. Why did B fail?<span aria-hidden="true">→</span></div>
+      <div class="ticket-foot">Right result. Why might it still fail?<span aria-hidden="true">→</span></div>
     </a>
   </div>
 </section>
@@ -1167,7 +1164,7 @@ h1, h2, h3, .section-header h2 { font-weight: 400; }
         <p class="project-description">I helped gather requirements for a manufacturing agent and design, test and ship its skills. When I wrote the acceptance criteria, I separated the rules users had confirmed from our own assumptions.</p>
         <p class="project-description">I proposed and led the design of our method for building and testing skills. The team reviewed it. We tried the test process in a development environment and produced an acceptance report.</p>
         <p class="project-description">How do we spot a mistake if nobody reports it? In my proposal for improving skills over time (RSI), I suggested reviewing run logs and turning confirmed issues into regression tests.</p>
-        <a href="skill-engineering.html" class="project-link case-link">See all three completed templates <span aria-hidden="true">→</span></a>
+        <a href="skill-engineering.html" class="project-link case-link">See the method and the three templates <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-card" style="--card-accent: var(--accent-gold);">
         <div class="project-card-top">
@@ -1208,16 +1205,16 @@ h1, h2, h3, .section-header h2 { font-weight: 400; }
             <span class="project-type">Yuanmu · Skill engineering and RSI</span>
             <span class="project-year">2026</span>
           </div>
-          <h3>The seat was right. Why did the agent fail?</h3>
-          <p class="project-description">One ticket, three logs. All three end with the same seat, C5. Which would you approve? I use a fictional theatre to show how I set criteria, check the evidence and turn a failure into a test for the next version.</p>
-          <a href="skill-engineering.html" class="project-link case-link">See the templates and try the checks <span aria-hidden="true">→</span></a>
+          <h3>Before a skill ships, how do I decide it’s ready?</h3>
+          <p class="project-description">When a skill can change business data, a correct result doesn’t prove it did the right thing. I split acceptance into result, process and evidence. A second agent runs the tests, a person makes the call, and issues found in production become regression tests for the next version.</p>
+          <a href="skill-engineering.html" class="project-link case-link">See the method, three templates and the RSI proposal <span aria-hidden="true">→</span></a>
         </div>
         <a class="case-preview" href="skill-engineering.html#report">
-          <span><strong>Acceptance report · Log B</strong>Fictional</span>
-          <span>Result<strong>A7 → C5</strong></span>
-          <span>Process<strong class="stop">Switched before confirmation</strong></span>
-          <span>Evidence<strong>Log and seat maps complete</strong></span>
-          <span>My call<strong class="stop">Hold the release →</strong></span>
+          <span><strong>Acceptance report · Verdict rules</strong>Method</span>
+          <span>Result<strong>State compared before and after</strong></span>
+          <span>Process<strong>Write only after confirmation</strong></span>
+          <span>Evidence<strong>Anything missing means “insufficient”</strong></span>
+          <span>Who decides<strong>A person signs off →</strong></span>
         </a>
       </div>
     </div>
