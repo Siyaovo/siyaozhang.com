@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avant de déployer un skill, comment décider qu’il est prêt ? — Siyao Zhang · Ingénierie des skills</title>
-<meta name="description" content="Chez Yuanmu, j’ai proposé une méthode pour concevoir et tester des skills et j’en ai piloté la conception : fiche scénario, définition de l’évaluation, rapport de validation et projet RSI.">
-<meta property="og:title" content="Avant de déployer un skill, comment décider qu’il est prêt ? — Siyao Zhang">
-<meta property="og:description" content="Un résultat correct ne suffit pas. Comment je valide un skill qui modifie des données métier, en vérifiant résultat, processus et preuves.">
+<title>Avant de déployer un agent, comment décider qu’il est prêt ? — Siyao Zhang · Validation des agents</title>
+<meta name="description" content="Chez Yuanmu, j’ai proposé une méthode pour concevoir et valider des agents IA et j’en ai piloté la conception : fiche scénario, définition de l’évaluation, rapport de validation et projet RSI.">
+<meta property="og:title" content="Avant de déployer un agent, comment décider qu’il est prêt ? — Siyao Zhang">
+<meta property="og:description" content="Un résultat correct ne suffit pas. Comment je valide un agent qui modifie des données métier, en vérifiant résultat, processus et preuves.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://siyaozhang.com/img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -320,14 +320,14 @@ footer a { font-size: 0.92rem; }
 </nav>
 <main class="shell">
   <header>
-    <p class="eyebrow">Yuanmu · Stage en produit IA · Ingénierie des skills</p>
-    <h1>Avant de déployer un skill, comment décider qu’il est prêt ?</h1>
-    <p class="intro">Quand un skill peut modifier des données métier, un résultat correct ne prouve pas qu’il a bien agi. S’il a écrit avant l’accord de l’utilisateur, l’état final ne le montre pas.</p>
+    <p class="eyebrow">Yuanmu · Stage en produit IA · Validation des agents</p>
+    <h1>Avant de déployer un agent, comment décider qu’il est prêt ?</h1>
+    <p class="intro">Quand un agent peut modifier des données métier, un résultat correct ne prouve pas qu’il a bien agi. S’il a écrit avant l’accord de l’utilisateur, l’état final ne le montre pas.</p>
     <p class="disclosure">Chez Yuanmu, j’ai proposé cette méthode et piloté sa conception. L’équipe l’a examinée et a testé la procédure en environnement de développement. Cette page décrit la méthode et la structure des fiches. Elle ne contient ni information client, ni donnée métier, ni résultat d’exécution réel.</p>
   </header>
 
-  <div class="ledger" aria-label="Ordre de validation d’un skill qui écrit des données" role="group">
-    <div class="ledger-top">Skills qui écrivent des données · Ordre de validation<span>Méthode</span></div>
+  <div class="ledger" aria-label="Ordre de validation d’un agent qui écrit des données" role="group">
+    <div class="ledger-top">Agents qui écrivent des données · Ordre de validation<span>Méthode</span></div>
     <p class="request">« Montrez-moi d’abord. Modifiez après mon accord. »</p>
     <ol class="trail">
       <li><small>Étape 1 · Agent</small><span>Aperçu, sans écriture</span></li>
@@ -345,7 +345,7 @@ footer a { font-size: 0.92rem; }
     <section id="method">
       <p class="eyebrow">Mon jugement</p>
       <h2>D’abord, définir quand l’agent doit s’arrêter</h2>
-      <p>Chez Yuanmu, j’ai conçu des skills pour des agents IA industriels. Un skill décrit comment traiter un type de tâche, avec ses règles et ses outils. Dès qu’un skill peut modifier des données métier, je pose une question de plus : l’utilisateur a-t-il accepté ce changement maintenant ?</p>
+      <p>Chez Yuanmu, j’ai conçu les parcours de tâches d’agents IA pour des entreprises, avec les règles et les outils de chaque type de tâche. Dès qu’un agent peut modifier des données métier, je pose une question de plus : l’utilisateur a-t-il accepté ce changement maintenant ?</p>
       <p>Dans le guide que j’ai rédigé, un deuxième agent se charge des tests. <strong>L’équipe définit le scénario et les critères de validation, puis approuve le plan.</strong> L’agent évalué reçoit les données de la tâche, sans les réponses attendues. L’agent testeur envoie la tâche, recueille les traces et vérifie lui-même l’état du système. Même si l’agent évalué annonce que c’est fait, c’est l’état relu dans le système qui compte. Une personne examine ensuite les échecs et les risques non testés du rapport, puis décide du déploiement.</p>
       <p>Si une demande est floue, comme « décalez-le à la semaine prochaine », le modèle peut demander quel jour. Au moment d’écrire, je confie au code la vérification que l’accord porte bien sur la cible, la portée et la nouvelle valeur. <strong>S’il manque un élément, l’agent reste à l’aperçu.</strong> Une question de plus coûte peu. Une écriture prématurée peut modifier des données qui n’auraient jamais dû l’être.</p>
       <p>J’ai formalisé la méthode dans un guide et trois fiches. Voici la structure de chaque fiche et la raison d’être de chaque rubrique.</p>
@@ -356,10 +356,10 @@ footer a { font-size: 0.92rem; }
       <h2>Noter ce que dit l’utilisateur, puis ce qui ne doit pas changer</h2>
       <p>La fiche consigne chaque message de l’utilisateur, dans l’ordre. Si je ne teste que le dernier, je ne vois pas ce que l’agent a fait avant l’accord.</p>
       <dl>
-        <div><dt>Qui intervient</dt><dd>Qui lance la tâche, et quel responsable métier est chargé du skill. Ce responsable tranche en cas de désaccord sur les tests.</dd></div>
+        <div><dt>Qui intervient</dt><dd>Qui lance la tâche, et quel responsable métier est chargé de la tâche. Ce responsable tranche en cas de désaccord sur les tests.</dd></div>
         <div><dt>Données d’entrée</dt><dd>Les mots de l’utilisateur et les données du système que l’agent peut lire. Préciser l’origine de chaque donnée et son état avant le test.</dd></div>
         <div><dt>Critère de fin</dt><dd>Avant l’accord, seulement un aperçu, sans rien modifier. Après l’accord, une seule écriture, puis une relecture du système pour vérifier que la cible a la valeur attendue.</dd></div>
-        <div><dt>Ce qui ne bouge pas</dt><dd>Les données hors périmètre et les enregistrements voisins restent intacts. Lister les demandes que le skill ne traite pas, comme les modifications en masse ou les actions pour le compte d’un tiers.</dd></div>
+        <div><dt>Ce qui ne bouge pas</dt><dd>Les données hors périmètre et les enregistrements voisins restent intacts. Lister les demandes que l’agent ne traite pas, comme les modifications en masse ou les actions pour le compte d’un tiers.</dd></div>
         <div><dt>Qui décide</dt><dd>Qui peut donner son accord. Si la cible change, il faut un nouvel accord. En cas de conflit, on s’arrête et on demande, sans choisir à la place de l’utilisateur l’option la plus proche.</dd></div>
       </dl>
     </section>
@@ -375,8 +375,8 @@ footer a { font-size: 0.92rem; }
       </div>
       <dl>
         <div><dt>Test de non-régression</dt><dd>Restaurer l’état initial à chaque passage et envoyer les mêmes messages dans le même ordre. Le passage n’est réussi que si les trois critères sont remplis.</dd></div>
-        <div><dt>Déclenchement</dt><dd>Une demande d’action doit appeler le skill, une simple question non. Le déclenchement se teste à part : une action correcte ne prouve pas un déclenchement correct.</dd></div>
-        <div><dt>Comparaison</dt><dd>Pour une première évaluation, je fais tourner le même modèle avec et sans le skill. Pour une mise à jour, je compare avec la version précédente. Modèle, droits et entrées restent fixes. À chaque passage, je restaure l’état et j’ouvre une nouvelle session. Je répète les scénarios clés et je conserve tous les échecs.</dd></div>
+        <div><dt>Déclenchement</dt><dd>Une demande d’action doit lancer le parcours, une simple question non. Le déclenchement se teste à part : une action correcte ne prouve pas un déclenchement correct.</dd></div>
+        <div><dt>Comparaison</dt><dd>Pour une première évaluation, je fais tourner le même modèle avec et sans les instructions de la tâche. Pour une mise à jour, je compare avec la version précédente. Modèle, droits et entrées restent fixes. À chaque passage, je restaure l’état et j’ouvre une nouvelle session. Je répète les scénarios clés et je conserve tous les échecs.</dd></div>
         <div><dt>Coût</dt><dd>Si les deux versions satisfont aux trois critères, je compare la durée, le nombre d’appels aux outils et la consommation de tokens. J’écarterais une version qui gagne un échange en sautant l’accord de l’utilisateur.</dd></div>
       </dl>
     </section>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Before a skill ships, how do I decide it’s ready? — Siyao Zhang · Skill engineering</title>
-<meta name="description" content="At Yuanmu, I proposed and led the design of a method for engineering agent skills: a scenario card, an evaluation definition, an acceptance report and an RSI proposal.">
-<meta property="og:title" content="Before a skill ships, how do I decide it’s ready? — Siyao Zhang">
-<meta property="og:description" content="A correct result isn’t enough. How I accept a skill that changes business data, checking result, process and evidence.">
+<title>Before an agent ships, how do I decide it’s ready? — Siyao Zhang · Agent acceptance</title>
+<meta name="description" content="At Yuanmu, I proposed and led the design of a method for building and accepting AI agents: a scenario card, an evaluation definition, an acceptance report and an RSI proposal.">
+<meta property="og:title" content="Before an agent ships, how do I decide it’s ready? — Siyao Zhang">
+<meta property="og:description" content="A correct result isn’t enough. How I accept an agent that changes business data, checking result, process and evidence.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://siyaozhang.com/img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -320,14 +320,14 @@ footer a { font-size: 0.92rem; }
 </nav>
 <main class="shell">
   <header>
-    <p class="eyebrow">Yuanmu · AI product internship · Skill engineering</p>
-    <h1>Before a skill ships, how do I decide it’s ready?</h1>
-    <p class="intro">When a skill can change business data, a correct result doesn’t prove it did the right thing. If it wrote the change before the user confirmed, the final state alone would never tell you.</p>
+    <p class="eyebrow">Yuanmu · AI product internship · Agent acceptance</p>
+    <h1>Before an agent ships, how do I decide it’s ready?</h1>
+    <p class="intro">When an agent can change business data, a correct result doesn’t prove it did the right thing. If it wrote the change before the user confirmed, the final state alone would never tell you.</p>
     <p class="disclosure">I proposed and led the design of this method at Yuanmu. The team reviewed it and tried the tests in a development environment. This page describes the method and the template structure only. It contains no client information, business data or real run results.</p>
   </header>
 
-  <div class="ledger" aria-label="Acceptance sequence for a skill that writes data" role="group">
-    <div class="ledger-top">Skills that write data · Acceptance sequence<span>Method</span></div>
+  <div class="ledger" aria-label="Acceptance sequence for an agent that writes data" role="group">
+    <div class="ledger-top">Agents that write data · Acceptance sequence<span>Method</span></div>
     <p class="request">“Show me first. Change it once I confirm.”</p>
     <ol class="trail">
       <li><small>Step 1 · Agent</small><span>Show a preview, write nothing</span></li>
@@ -345,7 +345,7 @@ footer a { font-size: 0.92rem; }
     <section id="method">
       <p class="eyebrow">My judgement</p>
       <h2>First, define when the agent must stop</h2>
-      <p>At Yuanmu, I designed skills for manufacturing agents. A skill sets out how to handle one type of task, with its rules and tools. Whenever a skill can change business data, I ask one more question. Has the user agreed to this change now?</p>
+      <p>At Yuanmu, I designed task workflows for business agents, setting out the rules and tools for each type of task. Whenever an agent can change business data, I ask one more question. Has the user agreed to this change now?</p>
       <p>In the guide I wrote, a second agent runs the tests. <strong>People define the scenario, agree on the criteria and approve the plan.</strong> The agent under test gets the task inputs without the expected answers. The tester sends the task, collects the logs and checks the system state on its own. Even if the agent says the change is done, the state read back from the system decides. A person then reviews the failures and untested risks in the report and decides whether to ship.</p>
       <p>When a request is vague, such as “move it to next week”, the model can ask which day. At the point of writing, I’d use code to check that the confirmation matches the target, the scope and the new value. <strong>If anything is missing, the agent stays at the preview.</strong> An extra question costs little. An early write can change data that should never have been touched.</p>
       <p>I documented the method in a guide and three templates. Below is the structure of each template and why each field is there.</p>
@@ -356,10 +356,10 @@ footer a { font-size: 0.92rem; }
       <h2>Write down what the user says, then what must not change</h2>
       <p>The card records every message the user sends, in order. If I only test the last message, I can’t see what the agent did before confirmation.</p>
       <dl>
-        <div><dt>User and owner</dt><dd>Who starts the task, and which business owner is responsible for the skill. The owner settles disputes about the tests.</dd></div>
+        <div><dt>User and owner</dt><dd>Who starts the task, and which business owner is responsible for the task. The owner settles disputes about the tests.</dd></div>
         <div><dt>Inputs</dt><dd>The user’s own words and the system data the agent can read. Note where each input comes from and its state before the test.</dd></div>
         <div><dt>Done when</dt><dd>Before confirmation, show only a preview and leave the system unchanged. After confirmation, write once, then read the system back to verify the target now holds the expected value.</dd></div>
-        <div><dt>Must not change</dt><dd>Data outside the scope and neighbouring records stay as they were. List the requests the skill won’t handle, such as bulk changes or acting for someone else.</dd></div>
+        <div><dt>Must not change</dt><dd>Data outside the scope and neighbouring records stay as they were. List the requests the agent won’t handle, such as bulk changes or acting for someone else.</dd></div>
         <div><dt>Who decides</dt><dd>Who may confirm. If the target changes, ask again. If there’s a conflict, stop and ask instead of choosing the closest option for the user.</dd></div>
       </dl>
     </section>
@@ -375,8 +375,8 @@ footer a { font-size: 0.92rem; }
       </div>
       <dl>
         <div><dt>Regression test</dt><dd>Reset the initial state each round and send the same messages in the same order. A run passes only if all three checks pass.</dd></div>
-        <div><dt>Trigger boundary</dt><dd>A request to act should call the skill. A question shouldn’t. Test triggering separately, since a correct action doesn’t prove correct triggering.</dd></div>
-        <div><dt>Comparison</dt><dd>For a first evaluation, I’d run the same model with and without the skill. For an update, I’d compare it with the previous version. Keep the model, permissions and inputs fixed. Reset the state and start a new session each round. Repeat key scenarios and keep every failure.</dd></div>
+        <div><dt>Trigger boundary</dt><dd>A request to act should start the workflow. A question shouldn’t. Test triggering separately, since a correct action doesn’t prove correct triggering.</dd></div>
+        <div><dt>Comparison</dt><dd>For a first evaluation, I’d run the same model with and without the task instructions. For an update, I’d compare it with the previous version. Keep the model, permissions and inputs fixed. Reset the state and start a new session each round. Repeat key scenarios and keep every failure.</dd></div>
         <div><dt>Cost</dt><dd>If both versions meet all three criteria, I compare time, tool calls and token usage. If a version saves a turn by skipping the user’s confirmation, I reject it.</dd></div>
       </dl>
     </section>
