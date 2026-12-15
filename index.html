@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Siyao Zhang — Industrial AI · AI Agents & Evals</title>
-<meta name="description" content="Siyao Zhang works on AI agents for manufacturing, and on the evals that tell us whether they actually got better. Graduating 2027.">
-<meta property="og:title" content="Siyao Zhang — Industrial AI · AI Agents &amp; Evals">
-<meta property="og:description" content="Siyao Zhang works on AI agents for manufacturing, and on the evals that tell us whether they actually got better. Graduating 2027.">
+<title>Siyao Zhang — Industrial AI · Agent design and evaluation</title>
+<meta name="description" content="I’m Siyao Zhang. At Yuanmu, I proposed and led the design of a method for building and testing agent skills. A fictional seat change shows how I decide when a skill is ready to ship. I graduate in 2027.">
+<meta property="og:title" content="Siyao Zhang — Industrial AI · Agent design and evaluation">
+<meta property="og:description" content="I’m Siyao Zhang. At Yuanmu, I proposed and led the design of a method for building and testing agent skills. A fictional seat change shows how I decide when a skill is ready to ship. I graduate in 2027.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://siyaozhang.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
   --warm-white: #FFFFFF;
   --text-primary: #111111;
   --text-secondary: #4B5563;
-  --text-light: #8B95A1;
+  --text-light: #607084;
   --accent-terracotta: #1E3A5F;
   --accent-terracotta-light: #4A6A94;
   --accent-sage: #3D5A80;
@@ -164,196 +164,116 @@ nav .nav-links a:hover::after { width: 100%; }
 
 /* ========== HERO ========== */
 .hero {
-  min-height: 100vh;
-  display: flex;
+  padding: clamp(8.5rem, 11vw, 10.5rem) 0 clamp(5rem, 9vw, 8rem);
+  background: radial-gradient(ellipse at 85% 35%, #f1f5fa, transparent 53%);
+}
+
+.hero-layout, .project-card.skill-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1.37fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
-  position: relative;
-  overflow: hidden;
-  padding-top: 64px;
 }
 
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -20%;
-  right: -10%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(30,58,95,0.07) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  bottom: -10%;
-  left: -5%;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(30,58,95,0.06) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
+.hero-greeting, .hero-availability {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
 }
 
 .hero-greeting {
-  font-size: 1.05rem;
-  color: var(--text-light);
-  font-weight: 400;
-  margin-bottom: 0.75rem;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 0.2s forwards;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.85rem;
+}
+
+.hero-greeting strong {
+  color: var(--text-primary);
+  font-size: 1.1rem;
 }
 
 .hero h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2.8rem, 6vw, 4.2rem);
-  line-height: 1.15;
-  color: var(--text-primary);
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.02em;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 0.4s forwards;
+  font-size: clamp(2.25rem, 3.35vw, 3rem);
+  font-weight: 400;
+  text-wrap: balance;
+  line-height: 1.12;
+  margin: 1.1rem 0 1.35rem;
 }
 
-.hero h1 .accent {
-  color: var(--accent-terracotta);
-  font-style: italic;
-}
-
+.hero h1 .accent { color: var(--accent-terracotta); }
 .hero-description {
-  font-size: 1.1rem;
   color: var(--text-secondary);
-  max-width: 560px;
-  line-height: 1.7;
-  margin-bottom: 2rem;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 0.6s forwards;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  max-width: 31em;
+  text-wrap: pretty;
 }
 
-.hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 0.8s forwards;
-}
+.hero-description strong { color: var(--text-primary); font-weight: 600; }
 
-.hero-tag {
-  font-size: 0.82rem;
-  font-weight: 500;
-  padding: 0.4rem 1rem;
-  border-radius: 100px;
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  background: var(--warm-white);
-  transition: all 0.3s var(--transition-smooth);
-}
-
-.hero-tag:hover {
-  border-color: var(--accent-terracotta-light);
-  color: var(--accent-terracotta);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
-}
-
-.hero-availability {
-  margin-top: 2rem;
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  padding: 0.7rem 1.1rem;
-  background: rgba(30,58,95,0.06);
-  border: 1px solid var(--accent-terracotta-light);
-  border-radius: 100px;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 1s forwards;
-}
-
-.hero-availability strong {
-  color: var(--accent-terracotta);
-  font-weight: 600;
-}
-
-.availability-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.65rem; margin: 1.8rem 0 1.2rem; }
+.hero-actions a { display: inline-flex; align-items: center; min-height: 46px; font-weight: 600; }
+.hero-actions .primary {
   background: var(--accent-terracotta);
-  box-shadow: 0 0 0 0 var(--accent-terracotta);
-  animation: pulse-dot 2s infinite;
-  flex-shrink: 0;
+  color: white;
+  padding: 0.68rem 1.2rem;
+  gap: 1rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
 }
+.hero-actions .primary:hover { background: var(--accent-sage); }
+.hero-actions .secondary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero-availability { font-size: 0.9rem; }
 
-.availability-cta {
-  font-weight: 600;
+/* A fictitious ticket doubles as a short, readable test case. */
+.ticket {
+  display: block;
+  background: white;
   color: var(--accent-terracotta);
-  margin-left: 0.3rem;
-  text-decoration: none;
-  transition: transform 0.25s var(--transition-smooth);
-}
-
-.availability-cta:hover {
-  transform: translateX(3px);
-}
-
-@keyframes pulse-dot {
-  0% { box-shadow: 0 0 0 0 rgba(30,58,95,0.5); }
-  70% { box-shadow: 0 0 0 8px rgba(30,58,95,0); }
-  100% { box-shadow: 0 0 0 0 rgba(30,58,95,0); }
-}
-
-.scroll-indicator {
-  position: absolute;
-  bottom: 2.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  opacity: 0;
-  animation: fadeUp 0.8s var(--transition-smooth) 1.2s forwards;
-}
-
-.scroll-indicator span {
-  font-size: 0.75rem;
-  color: var(--text-light);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.scroll-line {
-  width: 1px;
-  height: 32px;
-  background: var(--border);
-  position: relative;
+  border: 1px solid #cbd6e3;
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 36px rgba(30,58,95,0.08);
   overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-
-.scroll-line::after {
-  content: '';
-  position: absolute;
-  top: -100%;
-  left: 0;
-  width: 100%;
-  height: 100%;
+.ticket:hover { border-color: var(--accent-sage); box-shadow: 0 12px 36px rgba(30,58,95,0.14); }
+.ticket-head, .ticket-foot, .ticket-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+.ticket-head {
+  padding: 0.75rem 1.45rem;
+  color: white;
   background: var(--accent-terracotta);
-  animation: scrollDown 2s ease-in-out infinite;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
 }
+.ticket-head span { font-size: 0.78rem; letter-spacing: 0.02em; }
+.ticket-body { padding: 1.5rem 1.45rem 1.2rem; }
+.ticket-seat {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font: 400 2.65rem/1.15 var(--font-serif);
+}
+.ticket-seat svg { width: 46px; height: 16px; flex-shrink: 0; }
+.ticket-ask { margin: 0.65rem 0 1.25rem; color: var(--text-primary); font-size: 0.98rem; }
+.ticket-row { font-size: 0.95rem; padding: 0.62rem 0; border-top: 1px solid var(--border); }
+.ticket-row b { font: 400 1.2rem/1.2 var(--font-serif); }
+.ticket-row .steps { flex: 1; text-wrap: balance; margin-left: 0.35rem; color: var(--text-secondary); }
+.ticket-row strong { font-size: 0.86rem; font-weight: 600; }
+.ticket-row .stop { color: #923e26; }
+.ticket-foot {
+  padding: 1rem 1.45rem;
+  background: #f5f8fb;
+  border-top: 1px dashed #b3bfd0;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.ticket-foot span { font-size: 1.2rem; line-height: 1; }
 
 /* ========== ABOUT ========== */
 .about {
@@ -461,27 +381,8 @@ nav .nav-links a:hover::after { width: 100%; }
 }
 
 /* ========== PROJECT THUMBNAIL SYSTEM ========== */
-.proj-thumb {
-  background: linear-gradient(135deg, #FFF8F3 0%, #F0E5D8 100%);
-  border-radius: var(--radius-md);
-  padding: 1.6rem 1.4rem;
-  min-height: 260px;
-  border: 1px solid var(--border);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  cursor: pointer;
-  overflow: hidden;
-}
-.proj-thumb-router { }
-.proj-thumb-pipeline {
-  background: #FFFDF9;
-  justify-content: space-between;
-  padding: 1.2rem 1.2rem 1rem;
-}
-
-/* Task Router flow */
+.proj-thumb { background: linear-gradient(135deg, #FFF8F3 0%, #F0E5D8 100%); border-radius: var(--radius-md); padding: 1.6rem 1.4rem; min-height: 260px; border: 1px solid var(--border); transition: transform 0.35s ease, box-shadow 0.35s ease; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; overflow: hidden; }
+.proj-thumb-pipeline { background: #FFFDF9; padding: 1.2rem 1.2rem 1rem; cursor: default; }
 .flow-box { display: flex; flex-direction: column; gap: 0.3rem; font-family: var(--font-sans); }
 .flow-row { display: flex; align-items: center; gap: 0.6rem; }
 .flow-node { flex: 1; padding: 0.45rem 0.7rem; font-size: 0.74rem; border-radius: 4px; }
@@ -500,24 +401,10 @@ nav .nav-links a:hover::after { width: 100%; }
 .flow-split-ok { background: rgba(30,58,95,0.1); border: 1px solid rgba(30,58,95,0.25); color: var(--text-primary); }
 .flow-split-skip { background: rgba(155,149,146,0.08); border: 1px dashed rgba(155,149,146,0.35); color: #9B9592; }
 .flow-split-heal { background: rgba(30,58,95,0.08); border: 1px solid rgba(30,58,95,0.3); color: var(--text-primary); }
-
-/* Pipeline SVG */
 .pipe-svg { width: 100%; height: auto; max-height: 230px; display: block; }
-
-/* Shared CTA bar at the bottom of both thumbnails */
-.proj-thumb-cta {
-  margin-top: 0.6rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid rgba(0,0,0,0.06);
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.6rem;
-}
+.proj-thumb-cta { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid rgba(0,0,0,0.06); display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
 .proj-thumb-caption { font-size: 0.66rem; color: #8a7f72; letter-spacing: 0.06em; flex: 1; }
-.proj-thumb-link { font-size: 0.76rem; font-weight: 600; color: #B1A699; transition: color 0.25s; white-space: nowrap; }
-
-/* Mobile responsiveness */
+.proj-thumb-link { font-size: 0.76rem; font-weight: 600; color: #43566a; transition: color 0.25s; white-space: nowrap; }
 @media (max-width: 640px) {
   .proj-thumb { padding: 1.1rem 1rem; min-height: auto; }
   .proj-thumb-pipeline { padding: 0.9rem 0.9rem 0.8rem; }
@@ -593,6 +480,7 @@ nav .nav-links a:hover::after { width: 100%; }
   font-size: 1.35rem;
   margin-bottom: 0.5rem;
   line-height: 1.35;
+  text-wrap: pretty;
 }
 
 .project-context {
@@ -715,6 +603,26 @@ nav .nav-links a:hover::after { width: 100%; }
   position: relative;
   overflow: hidden;
 }
+
+/* First case: a preview of the filled acceptance report */
+.skill-case { --card-accent: var(--accent-terracotta); }
+.skill-case .project-type, #experience .project-type { text-transform: none; }
+.skill-case h3 { font-size: clamp(1.35rem, 2.2vw, 1.65rem); line-height: 1.45; }
+.case-preview {
+  border-radius: var(--radius-sm);
+  background: #f3f6fa;
+  padding: 1.3rem;
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+.case-preview > span { display: flex; justify-content: space-between; gap: 0.5rem; }
+.case-preview > span + span { margin-top: 0.55rem; border-top: 1px solid #d4deea; padding-top: 0.55rem; }
+.case-preview strong { color: var(--accent-terracotta); font-weight: 600; }
+.case-preview .stop { color: #923e26; }
+.case-preview:hover { background: #eaf0f7; }
+.project-link.case-link { min-height: 44px; font-weight: 600; font-size: 0.98rem; }
+.project-link.case-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Project visual with embedded image */
 .project-visual a {
@@ -984,40 +892,9 @@ nav .nav-links a:hover::after { width: 100%; }
   color: var(--cream-dark);
   font-size: 1.05rem;
   margin-bottom: 2.5rem;
-  max-width: 560px;
+  max-width: 440px;
   margin-left: auto;
   margin-right: auto;
-}
-
-.contact-meta {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-  margin: 0 auto 0;
-  max-width: 720px;
-}
-
-.contact-meta-item {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  white-space: nowrap;
-}
-
-.contact-meta-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--cream-dark);
-  opacity: 0.55;
-  font-weight: 500;
-}
-
-.contact-meta-value {
-  font-size: 1rem;
-  color: var(--cream);
-  font-weight: 600;
 }
 
 .contact-links {
@@ -1077,39 +954,14 @@ footer {
 
 footer p {
   font-size: 0.8rem;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.72);
 }
-
-/* ========== ANIMATIONS ========== */
-@keyframes fadeUp {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes scrollDown {
-  0% { top: -100%; }
-  50% { top: 100%; }
-  100% { top: 100%; }
-}
-
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s var(--transition-smooth), transform 0.7s var(--transition-smooth);
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 900px) {
   .about-content { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-layout, .project-card.skill-case { grid-template-columns: minmax(0, 1fr); gap: 1.85rem; }
+  .ticket { width: 100%; max-width: 32rem; }
   .skills-grid { grid-template-columns: 1fr 1fr; }
   .project-card.featured { grid-template-columns: 1fr; }
   .project-card.featured .project-visual { min-height: 160px; }
@@ -1144,47 +996,27 @@ footer p {
 
   .skills-grid { grid-template-columns: 1fr; }
 
-  .project-card { padding: 1.75rem; }
+  .project-card { padding: 1.5rem; }
   .project-card.featured { padding: 1.75rem; }
 
-  /* Hero: drop vertical centering so long h1 doesn't clip the top */
-  .hero {
-    min-height: auto;
-    align-items: flex-start;
-    padding: 92px 0 2rem;
-  }
-  .hero h1 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 1.1rem; letter-spacing: -0.015em; }
-  .hero-greeting { font-size: 0.95rem; margin-bottom: 0.55rem; }
-  .hero-description { font-size: 0.98rem; line-height: 1.6; margin-bottom: 1.3rem; }
-  .hero-tags { gap: 0.4rem; margin-bottom: 1.4rem; }
-  .hero-tag { font-size: 0.72rem; padding: 0.3rem 0.7rem; }
-
-  /* Availability: stack each piece on its own line, hide inline middots */
-  .hero-availability {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.35rem;
-    font-size: 0.88rem;
-    padding: 0.95rem 1.1rem;
-    border-radius: 18px;
-    line-height: 1.45;
-  }
-  .hero-availability .avail-sep { display: none; }
-  .hero-availability .avail-block { display: block; }
-  .hero-availability .availability-cta { margin-left: 0; margin-top: 0.2rem; }
-
-  /* Hide scroll indicator on mobile — it collides with availability CTA */
-  .scroll-indicator { display: none; }
-
-  /* Drop cap too dominant on narrow screens; scale it down */
-  .about-text p:first-of-type::first-letter {
-    font-size: 2rem;
-    margin-right: 0.35rem;
-  }
+  .hero { padding: 5.65rem 0 2.7rem; }
+  .hero-greeting { gap: 0.05rem 0.5rem; font-size: 0.84rem; }
+  .hero-greeting strong { font-size: 1rem; }
+  .hero h1 { font-size: clamp(1.7rem, 7.9vw, 2.45rem); margin: 0.9rem 0 1rem; }
+  .hero-description { font-size: 1rem; line-height: 1.5; }
+  .case-preview { padding: 1rem; }
+  .hero-actions { gap: 0.35rem 1.1rem; margin: 1.1rem 0 0.7rem; font-size: 0.94rem; }
+  .hero-actions .primary { gap: 0.5rem; padding: 0.6rem 0.95rem; }
+  .hero-availability { font-size: 0.83rem; }
+  .ticket-head, .ticket-foot { padding: 0.65rem 1.1rem; }
+  .ticket-body { padding: 1rem 1.1rem 0.65rem; }
+  .ticket-ask { font-size: 0.92rem; margin: 0.5rem 0 0.8rem; }
+  .ticket-seat { font-size: 2rem; }
+  .ticket-row { font-size: 0.88rem; padding: 0.5rem 0; }
+  .project-card.skill-case { padding: 1.35rem; gap: 1.25rem; }
+  .about-text p:first-of-type::first-letter { font-size: 2rem; margin-right: 0.35rem; }
   .about-text p { font-size: 1rem; line-height: 1.7; }
 
-  .contact-meta-item { flex-wrap: wrap; white-space: normal; }
   .contact-links { flex-direction: column; align-items: center; }
   .contact-btn { width: 100%; max-width: 280px; justify-content: center; }
 }
@@ -1198,6 +1030,33 @@ footer p {
 .contact-btn.primary:hover{background:#E6ECF4;color:#1E3A5F}
 .contact-section strong{color:#E6ECF4!important}
 nav .logo,nav .nav-links a{white-space:nowrap}
+
+
+h1, h2, h3, .section-header h2 { font-weight: 400; }
+.project-card-top { gap: 0.65rem; }
+.project-card-top .project-year { flex-shrink: 0; }
+.project-description, .project-finding, .ticket-ask, .hero-availability { text-wrap: pretty; }
+.case-preview strong { text-align: right; }
+.case-preview > span:first-child strong { text-align: left; }
+.case-preview > span:first-child { align-items: baseline; }
+.flow-split > div, .flow-split-labels > span { min-width: 0; overflow-wrap: anywhere; }
+.project-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 640px) {
+  .hero-layout { gap: 1.35rem; }
+  .ticket-head, .ticket-foot { letter-spacing: 0.015em; }
+  .ticket-row { gap: 0.35rem; }
+  .ticket-row .steps { margin-left: 0.15rem; }
+  .hero-actions { gap: 0.4rem 1rem; }
+  .proj-thumb-cta { flex-wrap: wrap; }
+  .case-preview strong { max-width: 69%; }
+}
+@media (max-width: 359px) {
+  .hero-actions { gap: 0.4rem 0.85rem; }
+  .hero-actions .primary { padding-inline: 0.7rem; }
+  .ticket-row { font-size: 0.81rem; }
+  .ticket-row strong { font-size: 0.8rem; }
+  .project-card { padding: 1.1rem; }
+}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:image" content="https://siyaozhang.com/img/og.jpg">
@@ -1226,33 +1085,30 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 
 <!-- HERO -->
 <section class="hero">
-  <div class="container">
-    <div class="hero-content">
-      <p class="hero-greeting">Hi, I'm Siyao Zhang</p>
-      <h1>Industrial AI —<br><span class="accent">I build AI agents, and the evals that tell us if they got better.</span></h1>
-      <p class="hero-description">
-        I work on AI agents for manufacturing at an industrial-AI startup in Beijing. Most of what I&rsquo;ve learned comes from the gap between an agent that looks right and one people can trust.
-      </p>
-      <div class="hero-tags">
-        <span class="hero-tag">AI Agents</span>
-        <span class="hero-tag">LLM Evaluation</span>
-        <span class="hero-tag">International &middot; CN &middot; EN &middot; JP &middot; FR</span>
-        <span class="hero-tag">Industrial AI</span>
+  <div class="container hero-layout">
+    <div>
+      <p class="hero-greeting"><strong>Hi, I’m Siyao Zhang</strong>AI Product Intern · Beijing</p>
+      <h1>I build AI agents for manufacturing. <span class="accent">I design the tests they have to pass.</span></h1>
+      <p class="hero-description">At Yuanmu, I <strong>proposed and led the design of our skill engineering method</strong>. We set the criteria. One agent tests another without sharing the answers, then brings us the evidence. We decide whether to ship.</p>
+      <div class="hero-actions">
+        <a class="primary" href="skill-engineering.html">See how I test a skill <span aria-hidden="true">→</span></a>
+        <a class="secondary" href="#contact">Get in touch</a>
       </div>
-      <p class="hero-availability">
-        <span class="availability-dot"></span>
-        <span class="avail-block"><strong>Graduating 2027</strong></span>
-        <span class="avail-sep">&middot;</span>
-        <span class="avail-block">Beijing</span>
-        <span class="avail-sep">&middot;</span>
-        <span class="avail-block">open to AI product and engineering roles</span>
-        <a href="#contact" class="availability-cta">Get in touch &rarr;</a>
-      </p>
+      <p class="hero-availability">Internship from January 2027 · Graduating in June 2027</p>
     </div>
-  </div>
-  <div class="scroll-indicator">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
+    <a class="ticket" href="skill-engineering.html">
+      <div class="ticket-head">Theatre seat change<span>Fictional example</span></div>
+      <div class="ticket-body">
+        <div class="ticket-seat">A7
+          <svg aria-label="to" role="img" viewBox="0 0 48 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h45m-7-7 7 7-7 7"/></svg>
+          C5
+        </div>
+        <p class="ticket-ask">“Show me first. Wait for my OK to switch.”</p>
+        <div class="ticket-row"><b>A</b><span class="steps">Preview → Confirm → Switch</span><strong>Pass</strong></div>
+        <div class="ticket-row"><b>B</b><span class="steps">Preview → Switch → Confirm</span><strong class="stop">Fail</strong></div>
+      </div>
+      <div class="ticket-foot">Same seat. Why did B fail?<span aria-hidden="true">→</span></div>
+    </a>
   </div>
 </section>
 
@@ -1260,32 +1116,32 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <section class="about" id="about">
   <div class="container">
     <div class="about-content">
-      <div class="about-text reveal">
+      <div class="about-text">
         <div class="section-label">About me</div>
-        <p>I work on AI agents for manufacturing, and on the evals that tell us whether they actually got better.</p>
-        <p>Right now I&rsquo;m at Yuanmu, an industrial-AI startup in Beijing. I&rsquo;ve designed, tested and shipped skills for our production-scheduling agent, starting from real needs that came up in customer conversations and iterating quickly. I also built the evaluation tools we use to compare models. Lately I&rsquo;ve been working with our 0-to-1 product team on an AI workbench that helps manufacturing engineers go from a customer&rsquo;s drawing to a process plan and a quote. It has pulled me into the layer underneath: how agents get their tools, memory and checks, and how to make product decisions for AI.</p>
-        <p>Before that, I studied economics and Japanese in Beijing, spent a year in Tokyo, and did a two-year master&rsquo;s in Paris on a CSC scholarship. I started building with Claude Code in 2026, and this is my prototype site.</p>
-        <p>Outside of work, I make short videos about learning AI and tech, and travel around the world.</p>
+        <p>Before I write a skill, I ask, “What must the agent leave alone?”</p>
+        <p>People usually tell me what they want to change. They tend to take the rest for granted. I spell out what must stay unchanged in the acceptance criteria, then compare the system before and after the task, one field at a time.</p>
+        <p>I studied economics and Japanese in Beijing, spent a year on exchange in Tokyo and did a two-year master’s in Paris on a China Scholarship Council scholarship. I started building things with Claude Code in 2026. This site is one prototype I keep revisiting.</p>
+        <p>Outside work, I make short videos about what I’m learning in AI and tech. I travel whenever I can.</p>
       </div>
-      <div class="about-details reveal reveal-delay-2">
+      <div class="about-details">
         <div class="detail-group">
           <h3>Graduating</h3>
           <p><strong style="color: var(--accent-terracotta);">June 2027</strong><br>Internships from Jan 2027 · Full-time from Jul 2027<br>Beijing · Shanghai · Shenzhen · Remote</p>
         </div>
         <div class="detail-group">
-          <h3>What I Do</h3>
-          <p><strong>AI agents:</strong> skill design, testing and release<br><strong>Evaluation:</strong> test sets, LLM judges, model comparison</p>
+          <h3>What I work on</h3>
+          <p>AI agents for manufacturing · Skill design and release<br>Model evaluation · Test sets · Regression testing</p>
         </div>
         <div class="detail-group">
-          <h3>Currently</h3>
-          <p>AI Agent Product Intern, Yuanmu (Beijing)<br>MSc Finance, UIBE</p>
+          <h3>Recent experience</h3>
+          <p>AI Product Intern at Yuanmu, Beijing<br>MSc in Finance, UIBE · In progress</p>
         </div>
         <div class="detail-group">
           <h3>International</h3>
           <div class="language-pills">
             <span class="language-pill">Beijing · undergrad</span>
             <span class="language-pill">Tokyo · exchange year</span>
-            <span class="language-pill">Paris · Masters</span>
+            <span class="language-pill">Paris · master’s degree</span>
           </div>
         </div>
       </div>
@@ -1296,29 +1152,24 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <!-- EXPERIENCE -->
 <section class="projects-section" id="experience">
   <div class="container">
-    <div class="reveal" style="margin: 2rem 0 1.25rem;">
+    <div style="margin: 2rem 0 1.25rem;">
       <div class="section-label" style="font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-terracotta);">— Work &amp; Leadership</div>
     </div>
 
     <div class="project-grid">
-      <div class="project-card reveal" style="--card-accent: var(--accent-terracotta);">
+      <div class="project-card" style="--card-accent: var(--accent-terracotta);">
         <div class="project-card-top">
-          <span class="project-type">Industrial AI &middot; AI Agent Product Intern</span>
-          <span class="project-year">2026 &ndash; now</span>
+          <span class="project-type">Industrial AI · AI Product Intern</span>
+          <span class="project-year">2026</span>
         </div>
-        <h3>Yuanmu &mdash; AI agents for manufacturers</h3>
-        <p class="project-context">Beijing &middot; Sep 2026 &ndash; Present</p>
-        <p class="project-description">
-          Shipped two agent skills to production: plan migration, which moves a factory&rsquo;s existing production plans into our scheduling system on day one, and system integration, which connects the agent to the customer&rsquo;s own software. Built the evaluation pipeline we use to compare Chinese and international models, and joined customer discovery calls to turn what manufacturers said into requirements.
-        </p>
-        <div class="project-tech">
-          <span class="tech-tag">AI Agents</span>
-          <span class="tech-tag">LLM Evaluation</span>
-          <span class="tech-tag">Industrial AI</span>
-          <span class="tech-tag">Customer Discovery</span>
-        </div>
+        <h3>Yuanmu · AI agents for manufacturing</h3>
+        <p class="project-context">Beijing · September–December 2026</p>
+        <p class="project-description">I helped gather requirements for a manufacturing agent and design, test and ship its skills. When I wrote the acceptance criteria, I separated the rules users had confirmed from our own assumptions.</p>
+        <p class="project-description">I proposed and led the design of our method for building and testing skills. The team reviewed it. We tried the test process in a development environment and produced an acceptance report.</p>
+        <p class="project-description">How do we spot a mistake if nobody reports it? In my proposal for improving skills over time (RSI), I suggested reviewing run logs and turning confirmed issues into regression tests.</p>
+        <a href="skill-engineering.html" class="project-link case-link">See all three completed templates <span aria-hidden="true">→</span></a>
       </div>
-      <div class="project-card reveal" style="--card-accent: var(--accent-gold);">
+      <div class="project-card" style="--card-accent: var(--accent-gold);">
         <div class="project-card-top">
           <span class="project-type">Student Organisation &middot; Director &amp; Founder</span>
           <span class="project-year">2021 &ndash; 2023</span>
@@ -1345,52 +1196,70 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <!-- PROJECTS -->
 <section class="projects-section" id="projects">
   <div class="container">
-    <div class="section-header reveal">
-      <div class="section-label">Selected Projects</div>
-      <h2>Things I've built</h2>
-      <p>Most of these started with a problem I had myself. Some I still use.</p>
+    <div class="section-header">
+      <div class="section-label">Selected projects</div>
+      <h2>From my internship to my own projects</h2>
     </div>
 
-    <div class="reveal" style="margin: 2rem 0 1.25rem;">
-      <div class="section-label" style="font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-terracotta);">— Products &amp; Demos</div>
+    <div class="project-grid">
+      <div class="project-card skill-case" id="skill-engineering">
+        <div>
+          <div class="project-card-top">
+            <span class="project-type">Yuanmu · Skill engineering and RSI</span>
+            <span class="project-year">2026</span>
+          </div>
+          <h3>The seat was right. Why did the agent fail?</h3>
+          <p class="project-description">One ticket, three logs. All three end with the same seat, C5. Which would you approve? I use a fictional theatre to show how I set criteria, check the evidence and turn a failure into a test for the next version.</p>
+          <a href="skill-engineering.html" class="project-link case-link">See the templates and try the checks <span aria-hidden="true">→</span></a>
+        </div>
+        <a class="case-preview" href="skill-engineering.html#report">
+          <span><strong>Acceptance report · Log B</strong>Fictional</span>
+          <span>Result<strong>A7 → C5</strong></span>
+          <span>Process<strong class="stop">Switched before confirmation</strong></span>
+          <span>Evidence<strong>Log and seat maps complete</strong></span>
+          <span>My call<strong class="stop">Hold the release →</strong></span>
+        </a>
+      </div>
+    </div>
+
+    <div style="margin: 3rem 0 1.25rem;">
+      <div class="section-label" style="font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-terracotta);">— Personal projects and demos</div>
     </div>
 
     <div class="project-grid">
       <!-- Task Router Agent -->
-      <div class="project-card reveal" style="--card-accent: #7A8B9A;">
+      <div class="project-card" style="--card-accent: #7A8B9A;">
         <a href="ai-automation.html" class="project-visual" style="display: block; text-decoration: none;">
-          <div class="proj-thumb proj-thumb-router" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 30px rgba(44,40,37,0.12)';this.querySelector('.vd-auto').style.color='#5A6B7A'" onmouseout="this.style.transform='';this.style.boxShadow='';this.querySelector('.vd-auto').style.color=''">
+          <div class="proj-thumb proj-thumb-router">
             <div class="flow-box">
-              <div class="flow-row"><div class="flow-node flow-trigger"><code>task-board.md</code> <span class="flow-meta">· edited</span></div></div>
+              <div class="flow-row"><div class="flow-node flow-trigger"><code>task-board.md</code> <span class="flow-meta">· file edited</span></div></div>
               <div class="flow-arrow">↓ <span class="flow-label-slate">fswatch · 2s debounce</span></div>
-              <div class="flow-row"><div class="flow-node flow-gate"><strong>Quiescence gate</strong> <span class="flow-meta">· 30s idle required</span></div></div>
+              <div class="flow-row"><div class="flow-node flow-gate"><strong>Idle period</strong> <span class="flow-meta">· set to 30 seconds</span></div></div>
               <div class="flow-arrow">↓</div>
-              <div class="flow-row"><div class="flow-node flow-llm"><strong>LLM decision layer</strong> <span class="flow-meta">· parse state machine</span></div></div>
+              <div class="flow-row"><div class="flow-node flow-llm"><strong>LLM</strong> <span class="flow-meta">· read task states</span></div></div>
               <div class="flow-split-labels">
                 <span>↓ ready</span><span>↓ blocked:*</span><span>↓ running:*</span>
               </div>
               <div class="flow-split">
-                <div class="flow-split-ok">Parallel exec</div>
+                <div class="flow-split-ok">Run in parallel</div>
                 <div class="flow-split-skip">Skip</div>
-                <div class="flow-split-heal">Dead-lock check</div>
+                <div class="flow-split-heal">Check timeout</div>
               </div>
             </div>
             <div class="proj-thumb-cta">
-              <span class="proj-thumb-caption">State-machine routing &middot; Stuck-task recovery &middot; Human-in-the-loop</span>
-              <span class="vd-auto proj-thumb-link">Read the case &rarr;</span>
+              <span class="proj-thumb-caption">Task states · Timeout resets · Human review</span>
+              <span class="proj-thumb-link">Read the case &rarr;</span>
             </div>
           </div>
         </a>
         <div>
           <div class="project-card-top">
-            <span class="project-type">Agent Orchestration &middot; System Design</span>
+            <span class="project-type">Agent orchestration · System design</span>
             <span class="project-year">2026</span>
           </div>
-          <h3>Task Router Agent &mdash; State-machine orchestration on a Markdown file</h3>
-          <p class="project-context">Built April 2026 &middot; The board is still my daily working surface with AI</p>
-          <p class="project-description">
-            An LLM-powered task runtime where a single Markdown file is the control plane. Typed state machine + single-writer protocol + recovery when a task gets stuck. <strong>What I took away: before tuning prompts further, it often pays to design how state is represented.</strong>
-          </p>
+          <h3>Task Router — Coordinating agents with one Markdown file</h3>
+          <p class="project-context">Built in April 2026 · The runner stopped in September. I still use the board.</p>
+          <p class="project-description">I keep tasks and their dependencies on a Markdown board. Several agents can work in parallel, but only the main agent updates the board. Once it asked why I was still waiting for a task I’d already finished. I haven’t tested whether it would have spotted the same thing in free-form notes.</p>
           <div class="project-tech">
             <span class="tech-tag">Agent Orchestration</span>
             <span class="tech-tag">State Machine</span>
@@ -1412,9 +1281,9 @@ nav .logo,nav .nav-links a{white-space:nowrap}
       </div>
 
       <!-- AI Content Workflow System -->
-      <div class="project-card reveal" style="--card-accent: var(--accent-terracotta);">
+      <div class="project-card" style="--card-accent: var(--accent-terracotta);">
         <div class="project-visual" style="display: block;">
-          <div class="proj-thumb proj-thumb-pipeline" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 30px rgba(44,40,37,0.12)';this.querySelector('.vd').style.color='#C4735B'" onmouseout="this.style.transform='';this.style.boxShadow='';this.querySelector('.vd').style.color=''">
+          <div class="proj-thumb proj-thumb-pipeline">
             <svg class="pipe-svg" viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
               <defs>
                 <marker id="a-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4735B"/></marker>
@@ -1474,10 +1343,10 @@ nav .logo,nav .nav-links a{white-space:nowrap}
           <h3>AI Content Workflow</h3>
           <p class="project-context">Built April 2026 &middot; One agent, eight skills, one shared methodology file</p>
           <p class="project-description">
-            One agent with eight skills for my short-video work: topic filter, script, hook, title, AI-writing check, benchmarking and data review. After each publish, the review skill writes what the data showed back into a shared methodology file, and the topic filter reads it next time.
+            I use one agent with eight skills for my short videos. They help me filter topics, write scripts, hooks and titles, spot generic AI phrasing, compare similar videos and review the results. After each post, the review skill updates a shared file with what the data showed. The topic filter reads it before the next round.
           </p>
           <div class="project-finding">
-            <strong>What changed:</strong> the methodology file has retired <strong>4 content types</strong> based on performance data, not intuition.
+            The filter now rules out <strong>4 types of content</strong> based on how they performed.
           </div>
           <div class="project-tech">
             <span class="tech-tag">Prompt Engineering</span>
@@ -1489,7 +1358,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
       </div>
 
       <!-- Rooted -->
-      <div class="project-card reveal" style="--card-accent: var(--accent-sage);">
+      <div class="project-card" style="--card-accent: var(--accent-sage);">
         <a href="https://rooted-azure.vercel.app" target="_blank" rel="noopener" class="project-visual" style="display: block; text-decoration: none;">
           <div style="background: linear-gradient(135deg, #F4F1EA 0%, #EAE3D3 100%); border-radius: var(--radius-md); padding: 2.2rem 1.8rem; position: relative; overflow: hidden; transition: transform 0.35s ease, box-shadow 0.35s ease; cursor: pointer; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; min-height: 260px;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 30px rgba(44,40,37,0.12)';this.querySelector('.vd').style.color='#8FA88A'" onmouseout="this.style.transform='';this.style.boxShadow='';this.querySelector('.vd').style.color=''">
             <!-- Two characters, two theses -->
@@ -1571,7 +1440,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
       </div>
 
       <!-- Function Calling Demo -->
-      <div class="project-card reveal" style="--card-accent: #7A8B9A;">
+      <div class="project-card" style="--card-accent: #7A8B9A;">
         <div>
           <div class="project-card-top">
             <span class="project-type">Technical Demo &middot; Open Source</span>
@@ -1603,13 +1472,13 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 
     </div>
 
-    <div class="reveal" style="margin: 4rem 0 1.25rem;">
+    <div style="margin: 4rem 0 1.25rem;">
       <div class="section-label" style="font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-terracotta);">— Research &amp; Modeling</div>
     </div>
 
     <div class="project-grid">
       <!-- Deloitte Energy Study -->
-      <div class="project-card reveal" style="--card-accent: var(--accent-terracotta);">
+      <div class="project-card" style="--card-accent: var(--accent-terracotta);">
         <div class="project-visual-inline">
           <a href="deloitte-energy-case-study.pdf" download>
             <img src="deloitte-chart.png" width="1388" height="590" alt="Demand Forecast Comparison" loading="lazy">
@@ -1652,7 +1521,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
       </div>
 
       <!-- Robotics Exposure -->
-      <div class="project-card reveal" style="--card-accent: var(--accent-sage);">
+      <div class="project-card" style="--card-accent: var(--accent-sage);">
         <div class="project-card-top">
           <span class="project-type">Research · NLP</span>
           <span class="project-year">2025</span>
@@ -1699,18 +1568,18 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <!-- SKILLS -->
 <section class="skills-section" id="skills">
   <div class="container">
-    <div class="section-header reveal">
+    <div class="section-header">
       <div class="section-label">Toolkit</div>
-      <h2>What I work with</h2>
+      <h2>My methods and tools</h2>
     </div>
 
     <div class="skills-grid">
-      <div class="skill-group reveal">
+      <div class="skill-group">
         <div class="skill-icon" style="background: rgba(30,58,95,0.08); color: var(--accent-terracotta);">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
         </div>
-        <h3>AI Systems & Tools</h3>
-        <p>I design, test and evaluate AI agents, from the skills they run to the checks that decide whether they got better.</p>
+        <h3>AI system design</h3>
+        <p>I turn what a user wants to do into an agent skill, then turn the acceptance criteria into tests I can run again.</p>
         <div class="skill-items">
           <span class="skill-item">AI-Augmented Engineering</span>
           <span class="skill-item">Agent Workflow Design</span>
@@ -1720,12 +1589,12 @@ nav .logo,nav .nav-links a{white-space:nowrap}
         </div>
       </div>
 
-      <div class="skill-group reveal reveal-delay-1">
+      <div class="skill-group">
         <div class="skill-icon" style="background: rgba(30,58,95,0.08); color: var(--accent-sage);">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
         </div>
         <h3>Data & Engineering</h3>
-        <p>Data is how I verify that AI systems actually work. Every experiment needs numbers instead of intuition.</p>
+        <p>When I compare versions, I keep the inputs and starting state fixed, then look at results, time and model usage.</p>
         <div class="skill-items">
           <span class="skill-item">Python</span>
           <span class="skill-item">Machine Learning</span>
@@ -1736,15 +1605,15 @@ nav .logo,nav .nav-links a{white-space:nowrap}
         </div>
       </div>
 
-      <div class="skill-group reveal reveal-delay-2">
+      <div class="skill-group">
         <div class="skill-icon" style="background: rgba(30,58,95,0.08); color: var(--accent-gold);">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
         </div>
         <h3>Cross-Cultural</h3>
-        <p>Studied and worked across Beijing, Tokyo and Paris &mdash; comfortable operating between Chinese and international product contexts.</p>
+        <p>I’ve lived and studied in Beijing, Tokyo and Paris. I speak Chinese, English, Japanese and some French. That helps me understand what people mean when we work across languages.</p>
         <div class="skill-items">
-          <span class="skill-item">Beijing · Tokyo · Paris</span>
-          <span class="skill-item">Localisation</span>
+          <span class="skill-item">CN · EN · JP · FR</span>
+          <span class="skill-item">Build in Public</span>
           <span class="skill-item">International Research</span>
           <span class="skill-item">Content Strategy</span>
         </div>
@@ -1756,12 +1625,12 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <!-- EDUCATION -->
 <section class="education-section" id="education">
   <div class="container">
-    <div class="section-header reveal">
+    <div class="section-header">
       <div class="section-label">Education</div>
       <h2>Where I've studied</h2>
     </div>
 
-    <div class="timeline reveal">
+    <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-year">2026 – 2027</div>
         <h3>MSc — Finance (Professional Master)</h3>
@@ -1810,13 +1679,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
   <div class="container">
     <div class="section-label">Get in touch</div>
     <h2>Let's connect</h2>
-    <p style="margin-bottom: 1.2rem;"><strong style="color: var(--accent-terracotta-light);">Graduating in 2027 and open to AI product and engineering roles.</strong></p>
-    <div class="contact-meta">
-      <div class="contact-meta-item"><span class="contact-meta-label">Start</span><span class="contact-meta-value">Internships Jan 2027 · Full-time Jul 2027</span></div>
-      <div class="contact-meta-item"><span class="contact-meta-label">Location</span><span class="contact-meta-value">Beijing · Shanghai · Shenzhen · Remote</span></div>
-      <div class="contact-meta-item"><span class="contact-meta-label">Languages</span><span class="contact-meta-value">CN · EN · JP · FR</span></div>
-    </div>
-    <p style="font-size: 1rem; opacity: 0.8; max-width: 560px; margin: 1rem auto 0;">Cross-cultural background across Beijing, Tokyo and Paris — well-placed for teams bridging Chinese and international markets.</p>
+    <p>I graduate in June 2027 and can start an internship in January. I’m looking for AI product and engineering roles. I’m also happy to talk about AI agents and how to evaluate them.</p>
     <div class="contact-links">
       <a href="mailto:siyao.zhang00@gmail.com" class="contact-btn primary">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
@@ -1837,7 +1700,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <!-- FOOTER -->
 <footer>
   <div class="container">
-    <p>Built with curiosity · Siyao Zhang · 2026</p>
+    <p>Siyao Zhang · 2026</p>
   </div>
 </footer>
 
@@ -1868,17 +1731,6 @@ document.addEventListener('keydown', event => {
 });
 window.matchMedia('(max-width: 900px)').addEventListener('change', () => setMenuOpen(false));
 
-// Scroll reveal
-const revealElements = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-revealElements.forEach(el => observer.observe(el));
 </script>
 
 </body>

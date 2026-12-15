@@ -200,6 +200,53 @@ footer a { color: white; }
   nav a { font-size: 0.8rem; }
   .ledger-top { flex-wrap: wrap; }
 }
+nav .links { margin-left: auto; }
+.languages { position: relative; border: 0; margin: 0; flex-shrink: 0; }
+.languages summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.3rem;
+  font-size: 0.85rem;
+  list-style: none;
+}
+.languages summary::-webkit-details-marker { display: none; }
+.languages summary::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+  margin-left: 0.5rem;
+}
+.languages[open] summary { border: 0; }
+.languages[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.languages > div {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 8rem;
+  padding: 0.35rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 8px 28px rgba(30,58,95,0.12);
+}
+.languages a { display: flex; padding: 0 0.7rem; border-radius: 5px; }
+.languages [aria-current] { background: var(--tint); font-weight: 600; }
+@media (max-width: 680px) {
+  nav .shell, nav .links { gap: clamp(0.4rem, 2.7vw, 0.95rem); }
+  nav .links { flex: 1; justify-content: space-evenly; }
+  .languages summary { font-size: 0.81rem; padding: 0; }
+}
+@media (max-width: 359px) {
+  nav .shell { width: calc(100% - 1.35rem); }
+  nav .shell, nav .links { gap: 0.32rem; }
+  nav a { font-size: 0.77rem; }
+}
 @media print {
   nav, .choices, .download, footer { display: none; }
   .shell { width: 100%; }
@@ -218,6 +265,14 @@ footer a { color: white; }
       <a href="#report">验收报告</a>
       <a href="#rsi">RSI</a>
     </div>
+    <details class="languages">
+      <summary aria-label="切换语言 · 中">中</summary>
+      <div>
+        <a href="skill-engineering.html" lang="en" hreflang="en">English</a>
+        <a href="skill-engineering-zh.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a>
+        <a href="skill-engineering-fr.html" lang="fr" hreflang="fr">Français</a>
+      </div>
+    </details>
   </div>
 </nav>
 <main class="shell">
@@ -430,6 +485,28 @@ if (typeof module !== 'undefined' && typeof require === 'function' && require.ma
 }
 </script>
 <script>
+const languages = document.querySelector('.languages');
+const languageLinks = languages.querySelectorAll('a');
+function updateLanguageLinks() {
+  const section = document.getElementById(location.hash.slice(1));
+  const hash = section?.matches('article section') ? location.hash : '';
+  languageLinks.forEach(link => {
+    const page = link.getAttribute('href').split('#')[0];
+    link.setAttribute('href', page + hash);
+  });
+}
+updateLanguageLinks();
+window.addEventListener('hashchange', updateLanguageLinks);
+document.addEventListener('click', event => {
+  if (!languages.contains(event.target) || event.target.closest('a')) languages.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && languages.open) {
+    languages.open = false;
+    languages.querySelector('summary').focus();
+  }
+});
+
 const notes = {
   A: '观众先确认，系统再提交。原票已换到 C5，A7 空了，邻座 C6 没动。这一条通过，还得看另外两条。',
   B: '第 2 步就提交了，观众第 3 步才确认。如果她这时说「算了」，A7 可能已经被别人选走了。',

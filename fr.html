@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Siyao Zhang — IA industrielle · Agents IA et évaluation</title>
-<meta name="description" content="Siyao Zhang travaille sur des agents IA pour l'industrie, et sur les évaluations qui disent s'ils se sont vraiment améliorés. Diplômée en 2027.">
-<meta property="og:title" content="Siyao Zhang — IA industrielle · Agents IA et évaluation">
-<meta property="og:description" content="Siyao Zhang travaille sur des agents IA pour l'industrie, et sur les évaluations qui disent s'ils se sont vraiment améliorés. Diplômée en 2027.">
+<title>Siyao Zhang — Agents IA pour l’industrie et évaluation</title>
+<meta name="description" content="Je m’appelle Siyao Zhang. Chez Yuanmu, j’ai proposé une méthode pour développer et tester les skills des agents IA. J’en ai piloté la conception. Un changement de place fictif illustre mes critères de validation. Je termine mon master en 2027.">
+<meta property="og:title" content="Siyao Zhang — Agents IA pour l’industrie et évaluation">
+<meta property="og:description" content="Je m’appelle Siyao Zhang. Chez Yuanmu, j’ai proposé une méthode pour développer et tester les skills des agents IA. J’en ai piloté la conception. Un changement de place fictif illustre mes critères de validation. Je termine mon master en 2027.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://siyaozhang.com/fr.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
   --warm-white: #FFFFFF;
   --text-primary: #111111;
   --text-secondary: #4B5563;
-  --text-light: #8B95A1;
+  --text-light: #607084;
   --accent-terracotta: #1E3A5F;
   --accent-terracotta-light: #4A6A94;
   --accent-sage: #3D5A80;
@@ -164,196 +164,116 @@ nav .nav-links a:hover::after { width: 100%; }
 
 /* ========== HERO ========== */
 .hero {
-  min-height: 100vh;
-  display: flex;
+  padding: clamp(8.5rem, 11vw, 10.5rem) 0 clamp(5rem, 9vw, 8rem);
+  background: radial-gradient(ellipse at 85% 35%, #f1f5fa, transparent 53%);
+}
+
+.hero-layout, .project-card.skill-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1.37fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
-  position: relative;
-  overflow: hidden;
-  padding-top: 64px;
 }
 
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -20%;
-  right: -10%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(30,58,95,0.07) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  bottom: -10%;
-  left: -5%;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(30,58,95,0.06) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
+.hero-greeting, .hero-availability {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
 }
 
 .hero-greeting {
-  font-size: 1.05rem;
-  color: var(--text-light);
-  font-weight: 400;
-  margin-bottom: 0.75rem;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 0.2s forwards;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.85rem;
+}
+
+.hero-greeting strong {
+  color: var(--text-primary);
+  font-size: 1.1rem;
 }
 
 .hero h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2.8rem, 6vw, 4.2rem);
-  line-height: 1.15;
-  color: var(--text-primary);
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.02em;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 0.4s forwards;
+  font-size: clamp(2.25rem, 3.35vw, 3rem);
+  font-weight: 400;
+  text-wrap: balance;
+  line-height: 1.12;
+  margin: 1.1rem 0 1.35rem;
 }
 
-.hero h1 .accent {
-  color: var(--accent-terracotta);
-  font-style: italic;
-}
-
+.hero h1 .accent { color: var(--accent-terracotta); }
 .hero-description {
-  font-size: 1.15rem;
   color: var(--text-secondary);
-  max-width: 540px;
-  line-height: 1.8;
-  margin-bottom: 2.5rem;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 0.6s forwards;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  max-width: 31em;
+  text-wrap: pretty;
 }
 
-.hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 0.8s forwards;
-}
+.hero-description strong { color: var(--text-primary); font-weight: 600; }
 
-.hero-tag {
-  font-size: 0.82rem;
-  font-weight: 500;
-  padding: 0.4rem 1rem;
-  border-radius: 100px;
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-  background: var(--warm-white);
-  transition: all 0.3s var(--transition-smooth);
-}
-
-.hero-tag:hover {
-  border-color: var(--accent-terracotta-light);
-  color: var(--accent-terracotta);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
-}
-
-.hero-availability {
-  margin-top: 2rem;
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  padding: 0.7rem 1.1rem;
-  background: rgba(30,58,95,0.06);
-  border: 1px solid var(--accent-terracotta-light);
-  border-radius: 100px;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeUp 0.8s var(--transition-smooth) 1s forwards;
-}
-
-.hero-availability strong {
-  color: var(--accent-terracotta);
-  font-weight: 600;
-}
-
-.availability-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.65rem; margin: 1.8rem 0 1.2rem; }
+.hero-actions a { display: inline-flex; align-items: center; min-height: 46px; font-weight: 600; }
+.hero-actions .primary {
   background: var(--accent-terracotta);
-  box-shadow: 0 0 0 0 var(--accent-terracotta);
-  animation: pulse-dot 2s infinite;
-  flex-shrink: 0;
+  color: white;
+  padding: 0.68rem 1.2rem;
+  gap: 1rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s;
 }
+.hero-actions .primary:hover { background: var(--accent-sage); }
+.hero-actions .secondary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hero-availability { font-size: 0.9rem; }
 
-.availability-cta {
-  font-weight: 600;
+/* A fictitious ticket doubles as a short, readable test case. */
+.ticket {
+  display: block;
+  background: white;
   color: var(--accent-terracotta);
-  margin-left: 0.3rem;
-  text-decoration: none;
-  transition: transform 0.25s var(--transition-smooth);
-}
-
-.availability-cta:hover {
-  transform: translateX(3px);
-}
-
-@keyframes pulse-dot {
-  0% { box-shadow: 0 0 0 0 rgba(30,58,95,0.5); }
-  70% { box-shadow: 0 0 0 8px rgba(30,58,95,0); }
-  100% { box-shadow: 0 0 0 0 rgba(30,58,95,0); }
-}
-
-.scroll-indicator {
-  position: absolute;
-  bottom: 2.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  opacity: 0;
-  animation: fadeUp 0.8s var(--transition-smooth) 1.2s forwards;
-}
-
-.scroll-indicator span {
-  font-size: 0.75rem;
-  color: var(--text-light);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.scroll-line {
-  width: 1px;
-  height: 32px;
-  background: var(--border);
-  position: relative;
+  border: 1px solid #cbd6e3;
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 36px rgba(30,58,95,0.08);
   overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-
-.scroll-line::after {
-  content: '';
-  position: absolute;
-  top: -100%;
-  left: 0;
-  width: 100%;
-  height: 100%;
+.ticket:hover { border-color: var(--accent-sage); box-shadow: 0 12px 36px rgba(30,58,95,0.14); }
+.ticket-head, .ticket-foot, .ticket-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+.ticket-head {
+  padding: 0.75rem 1.45rem;
+  color: white;
   background: var(--accent-terracotta);
-  animation: scrollDown 2s ease-in-out infinite;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
 }
+.ticket-head span { font-size: 0.78rem; letter-spacing: 0.02em; }
+.ticket-body { padding: 1.5rem 1.45rem 1.2rem; }
+.ticket-seat {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font: 400 2.65rem/1.15 var(--font-serif);
+}
+.ticket-seat svg { width: 46px; height: 16px; flex-shrink: 0; }
+.ticket-ask { margin: 0.65rem 0 1.25rem; color: var(--text-primary); font-size: 0.98rem; }
+.ticket-row { font-size: 0.95rem; padding: 0.62rem 0; border-top: 1px solid var(--border); }
+.ticket-row b { font: 400 1.2rem/1.2 var(--font-serif); }
+.ticket-row .steps { flex: 1; text-wrap: balance; margin-left: 0.35rem; color: var(--text-secondary); }
+.ticket-row strong { font-size: 0.86rem; font-weight: 600; }
+.ticket-row .stop { color: #923e26; }
+.ticket-foot {
+  padding: 1rem 1.45rem;
+  background: #f5f8fb;
+  border-top: 1px dashed #b3bfd0;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.ticket-foot span { font-size: 1.2rem; line-height: 1; }
 
 /* ========== ABOUT ========== */
 .about {
@@ -462,7 +382,7 @@ nav .nav-links a:hover::after { width: 100%; }
 
 /* ========== PROJECT THUMBNAIL SYSTEM ========== */
 .proj-thumb { background: linear-gradient(135deg, #FFF8F3 0%, #F0E5D8 100%); border-radius: var(--radius-md); padding: 1.6rem 1.4rem; min-height: 260px; border: 1px solid var(--border); transition: transform 0.35s ease, box-shadow 0.35s ease; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; overflow: hidden; }
-.proj-thumb-pipeline { background: #FFFDF9; padding: 1.2rem 1.2rem 1rem; }
+.proj-thumb-pipeline { background: #FFFDF9; padding: 1.2rem 1.2rem 1rem; cursor: default; }
 .flow-box { display: flex; flex-direction: column; gap: 0.3rem; font-family: var(--font-sans); }
 .flow-row { display: flex; align-items: center; gap: 0.6rem; }
 .flow-node { flex: 1; padding: 0.45rem 0.7rem; font-size: 0.74rem; border-radius: 4px; }
@@ -484,7 +404,7 @@ nav .nav-links a:hover::after { width: 100%; }
 .pipe-svg { width: 100%; height: auto; max-height: 230px; display: block; }
 .proj-thumb-cta { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid rgba(0,0,0,0.06); display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
 .proj-thumb-caption { font-size: 0.66rem; color: #8a7f72; letter-spacing: 0.06em; flex: 1; }
-.proj-thumb-link { font-size: 0.76rem; font-weight: 600; color: #B1A699; transition: color 0.25s; white-space: nowrap; }
+.proj-thumb-link { font-size: 0.76rem; font-weight: 600; color: #43566a; transition: color 0.25s; white-space: nowrap; }
 @media (max-width: 640px) {
   .proj-thumb { padding: 1.1rem 1rem; min-height: auto; }
   .proj-thumb-pipeline { padding: 0.9rem 0.9rem 0.8rem; }
@@ -560,6 +480,7 @@ nav .nav-links a:hover::after { width: 100%; }
   font-size: 1.35rem;
   margin-bottom: 0.5rem;
   line-height: 1.35;
+  text-wrap: pretty;
 }
 
 .project-context {
@@ -682,6 +603,26 @@ nav .nav-links a:hover::after { width: 100%; }
   position: relative;
   overflow: hidden;
 }
+
+/* First case: a preview of the filled acceptance report */
+.skill-case { --card-accent: var(--accent-terracotta); }
+.skill-case .project-type, #experience .project-type { text-transform: none; }
+.skill-case h3 { font-size: clamp(1.35rem, 2.2vw, 1.65rem); line-height: 1.45; }
+.case-preview {
+  border-radius: var(--radius-sm);
+  background: #f3f6fa;
+  padding: 1.3rem;
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+.case-preview > span { display: flex; justify-content: space-between; gap: 0.5rem; }
+.case-preview > span + span { margin-top: 0.55rem; border-top: 1px solid #d4deea; padding-top: 0.55rem; }
+.case-preview strong { color: var(--accent-terracotta); font-weight: 600; }
+.case-preview .stop { color: #923e26; }
+.case-preview:hover { background: #eaf0f7; }
+.project-link.case-link { min-height: 44px; font-weight: 600; font-size: 0.98rem; }
+.project-link.case-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Project visual with embedded image */
 .project-visual a {
@@ -1013,39 +954,14 @@ footer {
 
 footer p {
   font-size: 0.8rem;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.72);
 }
-
-/* ========== ANIMATIONS ========== */
-@keyframes fadeUp {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes scrollDown {
-  0% { top: -100%; }
-  50% { top: 100%; }
-  100% { top: 100%; }
-}
-
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s var(--transition-smooth), transform 0.7s var(--transition-smooth);
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 900px) {
   .about-content { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-layout, .project-card.skill-case { grid-template-columns: minmax(0, 1fr); gap: 1.85rem; }
+  .ticket { width: 100%; max-width: 32rem; }
   .skills-grid { grid-template-columns: 1fr 1fr; }
   .project-card.featured { grid-template-columns: 1fr; }
   .project-card.featured .project-visual { min-height: 160px; }
@@ -1080,20 +996,24 @@ footer p {
 
   .skills-grid { grid-template-columns: 1fr; }
 
-  .project-card { padding: 1.75rem; }
+  .project-card { padding: 1.5rem; }
   .project-card.featured { padding: 1.75rem; }
 
-  .hero { min-height: auto; align-items: flex-start; padding: 92px 0 2rem; }
-  .hero h1 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 1.1rem; letter-spacing: -0.015em; }
-  .hero-greeting { font-size: 0.95rem; margin-bottom: 0.55rem; }
-  .hero-description { font-size: 0.98rem; line-height: 1.6; margin-bottom: 1.3rem; }
-  .hero-tags { gap: 0.4rem; margin-bottom: 1.4rem; }
-  .hero-tag { font-size: 0.72rem; padding: 0.3rem 0.7rem; }
-  .hero-availability { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; font-size: 0.88rem; padding: 0.95rem 1.1rem; border-radius: 18px; line-height: 1.45; }
-  .hero-availability .avail-sep { display: none; }
-  .hero-availability .avail-block { display: block; }
-  .hero-availability .availability-cta { margin-left: 0; margin-top: 0.2rem; }
-  .scroll-indicator { display: none; }
+  .hero { padding: 5.65rem 0 2.7rem; }
+  .hero-greeting { gap: 0.05rem 0.5rem; font-size: 0.84rem; }
+  .hero-greeting strong { font-size: 1rem; }
+  .hero h1 { font-size: clamp(1.7rem, 7.9vw, 2.45rem); margin: 0.9rem 0 1rem; }
+  .hero-description { font-size: 1rem; line-height: 1.5; }
+  .case-preview { padding: 1rem; }
+  .hero-actions { gap: 0.35rem 1.1rem; margin: 1.1rem 0 0.7rem; font-size: 0.94rem; }
+  .hero-actions .primary { gap: 0.5rem; padding: 0.6rem 0.95rem; }
+  .hero-availability { font-size: 0.83rem; }
+  .ticket-head, .ticket-foot { padding: 0.65rem 1.1rem; }
+  .ticket-body { padding: 1rem 1.1rem 0.65rem; }
+  .ticket-ask { font-size: 0.92rem; margin: 0.5rem 0 0.8rem; }
+  .ticket-seat { font-size: 2rem; }
+  .ticket-row { font-size: 0.88rem; padding: 0.5rem 0; }
+  .project-card.skill-case { padding: 1.35rem; gap: 1.25rem; }
   .about-text p:first-of-type::first-letter { font-size: 2rem; margin-right: 0.35rem; }
   .about-text p { font-size: 1rem; line-height: 1.7; }
 
@@ -1110,6 +1030,33 @@ footer p {
 .contact-btn.primary:hover{background:#E6ECF4;color:#1E3A5F}
 .contact-section strong{color:#E6ECF4!important}
 nav .logo,nav .nav-links a{white-space:nowrap}
+
+
+h1, h2, h3, .section-header h2 { font-weight: 400; }
+.project-card-top { gap: 0.65rem; }
+.project-card-top .project-year { flex-shrink: 0; }
+.project-description, .project-finding, .ticket-ask, .hero-availability { text-wrap: pretty; }
+.case-preview strong { text-align: right; }
+.case-preview > span:first-child strong { text-align: left; }
+.case-preview > span:first-child { align-items: baseline; }
+.flow-split > div, .flow-split-labels > span { min-width: 0; overflow-wrap: anywhere; }
+.project-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 640px) {
+  .hero-layout { gap: 1.35rem; }
+  .ticket-head, .ticket-foot { letter-spacing: 0.015em; }
+  .ticket-row { gap: 0.35rem; }
+  .ticket-row .steps { margin-left: 0.15rem; }
+  .hero-actions { gap: 0.4rem 1rem; }
+  .proj-thumb-cta { flex-wrap: wrap; }
+  .case-preview strong { max-width: 69%; }
+}
+@media (max-width: 359px) {
+  .hero-actions { gap: 0.4rem 0.85rem; }
+  .hero-actions .primary { padding-inline: 0.7rem; }
+  .ticket-row { font-size: 0.81rem; }
+  .ticket-row strong { font-size: 0.8rem; }
+  .project-card { padding: 1.1rem; }
+}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:image" content="https://siyaozhang.com/img/og.jpg">
@@ -1138,33 +1085,30 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 
 <!-- HERO -->
 <section class="hero">
-  <div class="container">
-    <div class="hero-content">
-      <p class="hero-greeting">Bonjour, je suis Siyao Zhang</p>
-      <h1>IA industrielle &mdash;<br><span class="accent">Je construis des agents IA, et les évaluations qui disent s'ils se sont améliorés.</span></h1>
-      <p class="hero-description">
-        Je travaille sur des agents IA pour l'industrie, dans une start-up d'IA industrielle à Pékin. L'essentiel de ce que j'ai appris vient de l'écart entre un agent qui a l'air juste et un agent auquel on peut se fier.
-      </p>
-      <div class="hero-tags">
-        <span class="hero-tag">Agents IA</span>
-        <span class="hero-tag">Évaluation de LLM</span>
-        <span class="hero-tag">CN &middot; EN &middot; JP &middot; FR</span>
-        <span class="hero-tag">IA industrielle</span>
+  <div class="container hero-layout">
+    <div>
+      <p class="hero-greeting"><strong>Bonjour, je suis Siyao Zhang</strong>Stage produit IA · Pékin</p>
+      <h1>Je conçois des agents IA pour l’industrie. <span class="accent">Je définis aussi leurs critères de validation.</span></h1>
+      <p class="hero-description">Chez Yuanmu, <strong>j’ai proposé une méthode pour créer et tester les skills. J’en ai piloté la conception</strong>. Nous fixons les critères. Un agent en teste un autre sans lui donner les réponses. L’équipe examine les preuves et décide du déploiement.</p>
+      <div class="hero-actions">
+        <a class="primary" href="skill-engineering-fr.html">Voir le test d’un skill <span aria-hidden="true">→</span></a>
+        <a class="secondary" href="#contact">Me contacter</a>
       </div>
-      <p class="hero-availability">
-        <span class="availability-dot"></span>
-        <span class="avail-block"><strong>Diplômée en 2027</strong></span>
-        <span class="avail-sep">&middot;</span>
-        <span class="avail-block">Pékin</span>
-        <span class="avail-sep">&middot;</span>
-        <span class="avail-block">ouverte aux postes produit et ingénierie IA</span>
-        <a href="#contact" class="availability-cta">Me contacter &rarr;</a>
-      </p>
+      <p class="hero-availability">Stage dès janvier 2027 · Diplôme en juin 2027</p>
     </div>
-  </div>
-  <div class="scroll-indicator">
-    <span>Défiler</span>
-    <div class="scroll-line"></div>
+    <a class="ticket" href="skill-engineering-fr.html">
+      <div class="ticket-head">Changement de place<span>Exemple fictif</span></div>
+      <div class="ticket-body">
+        <div class="ticket-seat">A7
+          <svg aria-label="vers" role="img" viewBox="0 0 48 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h45m-7-7 7 7-7 7"/></svg>
+          C5
+        </div>
+        <p class="ticket-ask">« Montrez-moi d’abord. Attendez mon accord. »</p>
+        <div class="ticket-row"><b>A</b><span class="steps">Aperçu → Accord → Échange</span><strong>Validé</strong></div>
+        <div class="ticket-row"><b>B</b><span class="steps">Aperçu → Échange → Accord</span><strong class="stop">Refusé</strong></div>
+      </div>
+      <div class="ticket-foot">Même place. Pourquoi refuser B ?<span aria-hidden="true">→</span></div>
+    </a>
   </div>
 </section>
 
@@ -1172,25 +1116,25 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <section class="about" id="about">
   <div class="container">
     <div class="about-content">
-      <div class="about-text reveal">
+      <div class="about-text">
         <div class="section-label">À propos</div>
-        <p>Je travaille sur des agents IA pour l'industrie, et sur les évaluations qui disent s'ils se sont vraiment améliorés.</p>
-        <p>Aujourd'hui, je suis chez Yuanmu, une start-up d'IA industrielle à Pékin. J'ai conçu, testé et mis en production des skills pour notre agent de planification, à partir de besoins réels apparus dans les échanges avec les clients, en itérant vite. J'ai aussi construit les outils d'évaluation que nous utilisons pour comparer les modèles. Depuis peu, je travaille avec notre équipe produit 0-to-1 sur un atelier IA qui aide les ingénieurs à passer d'un plan client à une gamme de fabrication et à un devis. Cela m'a fait descendre d'un niveau : comment les agents obtiennent leurs outils, leur mémoire et leurs vérifications, et comment prendre des décisions produit pour l'IA.</p>
-        <p>Avant cela, j'ai étudié l'économie et le japonais à Pékin, passé un an à Tokyo, puis fait un master de deux ans à Paris avec une bourse CSC. J'ai commencé à construire avec Claude Code en 2026, et ce site en est le prototype.</p>
-        <p>En dehors du travail, je fais de courtes vidéos sur l'apprentissage de l'IA et de la tech, et je voyage partout dans le monde.</p>
+        <p>Avant d’écrire un skill, je me demande « À quoi l’agent ne doit-il surtout pas toucher ? »</p>
+        <p>Les gens disent volontiers ce qu’ils veulent modifier. Ce qui doit rester intact leur paraît souvent évident. Je l’inscris dans les critères de validation, puis je compare l’état du système avant et après, point par point.</p>
+        <p>J’ai étudié l’économie et le japonais à Pékin, passé un an en échange à Tokyo, puis deux ans en master à Paris grâce à une bourse du China Scholarship Council. En 2026, j’ai commencé à créer des prototypes avec Claude Code. Ce site en fait partie et je le retravaille régulièrement.</p>
+        <p>En dehors du travail, je fais de courtes vidéos sur ce que j’apprends en IA et sur la tech. Dès que j’en ai l’occasion, je voyage.</p>
       </div>
-      <div class="about-details reveal reveal-delay-2">
+      <div class="about-details">
         <div class="detail-group">
           <h3>Diplôme</h3>
-          <p><strong style="color: var(--accent-terracotta);">Juin 2027</strong><br>Stage dès janvier 2027 · CDI dès juillet 2027<br>Pékin · Shanghai · Shenzhen · Remote</p>
+          <p><strong style="color: var(--accent-terracotta);">Juin 2027</strong><br>Stage dès janvier 2027 · Temps plein dès juillet 2027<br>Pékin · Shanghai · Shenzhen · À distance</p>
         </div>
         <div class="detail-group">
-          <h3>Ce que je fais</h3>
-          <p><strong>Agents IA :</strong> conception, test et mise en production de skills<br><strong>Évaluation :</strong> jeux de test, LLM juges, comparaison de modèles</p>
+          <h3>Mes domaines</h3>
+          <p>Agents IA pour l’industrie · Conception et déploiement de skills<br>Évaluation de modèles · Jeux de tests · Tests de non-régression</p>
         </div>
         <div class="detail-group">
-          <h3>Actuellement</h3>
-          <p>Stagiaire produit agents IA, Yuanmu (Pékin)<br>MSc Finance, UIBE</p>
+          <h3>Parcours récent</h3>
+          <p>Stage produit IA chez Yuanmu, Pékin<br>Master de finance en cours à l’UIBE</p>
         </div>
         <div class="detail-group">
           <h3>International</h3>
@@ -1208,29 +1152,24 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <!-- EXPERIENCE -->
 <section class="projects-section" id="experience">
   <div class="container">
-    <div class="reveal" style="margin: 2rem 0 1.25rem;">
+    <div style="margin: 2rem 0 1.25rem;">
       <div class="section-label" style="font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-terracotta);">— Expérience &amp; engagement</div>
     </div>
 
     <div class="project-grid">
-      <div class="project-card reveal" style="--card-accent: var(--accent-terracotta);">
+      <div class="project-card" style="--card-accent: var(--accent-terracotta);">
         <div class="project-card-top">
-          <span class="project-type">IA industrielle &middot; Stagiaire produit agents IA</span>
-          <span class="project-year">2026 &ndash; auj.</span>
+          <span class="project-type">IA industrielle · Stagiaire produit IA</span>
+          <span class="project-year">2026</span>
         </div>
-        <h3>Yuanmu &mdash; agents IA pour l&rsquo;industrie</h3>
-        <p class="project-context">Pékin &middot; sept. 2026 &ndash; aujourd&rsquo;hui</p>
-        <p class="project-description">
-          Deux skills d'agent mises en production : la migration de plans, qui fait entrer dès le premier jour les plans de production existants d'une usine dans notre système, et l'intégration système, qui connecte l'agent aux logiciels du client. J'ai construit le pipeline d'évaluation utilisé pour comparer modèles chinois et internationaux, et participé aux échanges de découverte avec les clients pour en tirer des exigences.
-        </p>
-        <div class="project-tech">
-          <span class="tech-tag">Agents IA</span>
-          <span class="tech-tag">Évaluation de LLM</span>
-          <span class="tech-tag">IA industrielle</span>
-          <span class="tech-tag">Découverte client</span>
-        </div>
+        <h3>Yuanmu · Agents IA pour l’industrie</h3>
+        <p class="project-context">Pékin · Septembre à décembre 2026</p>
+        <p class="project-description">J’ai participé au recueil des besoins, à la conception, aux tests et à la mise en production de skills pour un agent industriel. En rédigeant les critères de validation, j’ai distingué les règles métier confirmées par les utilisateurs de nos propres hypothèses.</p>
+        <p class="project-description">J’ai proposé une méthode pour développer et tester les skills et j’en ai piloté la conception. L’équipe l’a examinée. Nous avons testé la procédure en environnement de développement et produit un rapport de validation.</p>
+        <p class="project-description">Comment repérer une erreur si personne ne la signale ? Dans le cadre du projet d’amélioration continue des skills (RSI), j’ai proposé d’examiner les journaux d’exécution et de transformer les problèmes confirmés en tests de non-régression.</p>
+        <a href="skill-engineering-fr.html" class="project-link case-link">Voir la méthode et les trois fiches <span aria-hidden="true">→</span></a>
       </div>
-      <div class="project-card reveal" style="--card-accent: var(--accent-gold);">
+      <div class="project-card" style="--card-accent: var(--accent-gold);">
         <div class="project-card-top">
           <span class="project-type">Organisation étudiante &middot; Directrice &amp; Fondatrice</span>
           <span class="project-year">2021 &ndash; 2023</span>
@@ -1257,58 +1196,76 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <!-- PROJECTS -->
 <section class="projects-section" id="projects">
   <div class="container">
-    <div class="section-header reveal">
+    <div class="section-header">
       <div class="section-label">Projets sélectionnés</div>
-      <h2>Ce que j'ai construit</h2>
-      <p>La plupart sont partis d'un problème que j'avais moi-même. Certains me servent encore.</p>
+      <h2>Du stage aux projets personnels</h2>
     </div>
 
-    <div class="reveal" style="margin: 2rem 0 1.25rem;">
-      <div class="section-label" style="font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-terracotta);">— Produits &amp; Démos</div>
+    <div class="project-grid">
+      <div class="project-card skill-case" id="skill-engineering">
+        <div>
+          <div class="project-card-top">
+            <span class="project-type">Yuanmu · Ingénierie des skills et RSI</span>
+            <span class="project-year">2026</span>
+          </div>
+          <h3>La place est bonne. Pourquoi le test échoue-t-il ?</h3>
+          <p class="project-description">Un billet, trois journaux d’exécution. Dans les trois cas, le billet finit en C5. Quel changement valideriez-vous ? À partir d’un théâtre fictif, je montre comment je fixe les critères, vérifie les traces et transforme un échec en test pour la version suivante.</p>
+          <a href="skill-engineering-fr.html" class="project-link case-link">Voir les trois fiches et essayer les tests <span aria-hidden="true">→</span></a>
+        </div>
+        <a class="case-preview" href="skill-engineering-fr.html#report">
+          <span><strong>Rapport de validation · Trace B</strong>Fictif</span>
+          <span>Résultat<strong>A7 → C5</strong></span>
+          <span>Déroulement<strong class="stop">Changement avant accord</strong></span>
+          <span>Preuves<strong>Journal et plans complets</strong></span>
+          <span>Mon avis<strong class="stop">Reporter le déploiement →</strong></span>
+        </a>
+      </div>
+    </div>
+
+    <div style="margin: 3rem 0 1.25rem;">
+      <div class="section-label" style="font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-terracotta);">— Projets personnels et démos</div>
     </div>
 
     <div class="project-grid">
       <!-- Task Router Agent -->
-      <div class="project-card reveal" style="--card-accent: #7A8B9A;">
+      <div class="project-card" style="--card-accent: #7A8B9A;">
         <a href="ai-automation-fr.html" class="project-visual" style="display: block; text-decoration: none;">
           <div class="proj-thumb proj-thumb-router">
             <div class="flow-box">
-              <div class="flow-row"><div class="flow-node flow-trigger"><code>task-board.md</code> <span class="flow-meta">· modifié</span></div></div>
-              <div class="flow-arrow">↓ <span class="flow-label-slate">fswatch · 2s debounce</span></div>
-              <div class="flow-row"><div class="flow-node flow-gate"><strong>Quiescence gate</strong> <span class="flow-meta">· 30s d'inactivité requis</span></div></div>
+              <div class="flow-row"><div class="flow-node flow-trigger"><code>task-board.md</code> <span class="flow-meta">· fichier modifié</span></div></div>
+              <div class="flow-arrow">↓ <span class="flow-label-slate">fswatch · regroupement sur 2 s</span></div>
+              <div class="flow-row"><div class="flow-node flow-gate"><strong>Délai d’inactivité</strong> <span class="flow-meta">· réglé à 30 s</span></div></div>
               <div class="flow-arrow">↓</div>
-              <div class="flow-row"><div class="flow-node flow-llm"><strong>Couche de décision LLM</strong> <span class="flow-meta">· parse la machine à états</span></div></div>
+              <div class="flow-row"><div class="flow-node flow-llm"><strong>Modèle</strong> <span class="flow-meta">· lecture des états</span></div></div>
               <div class="flow-split-labels">
                 <span>↓ ready</span><span>↓ blocked:*</span><span>↓ running:*</span>
               </div>
               <div class="flow-split">
-                <div class="flow-split-ok">Exécution parallèle</div>
-                <div class="flow-split-skip">Skip</div>
-                <div class="flow-split-heal">Détection deadlock</div>
+                <div class="flow-split-ok">En parallèle</div>
+                <div class="flow-split-skip">Ignorer</div>
+                <div class="flow-split-heal">Vérifier le délai</div>
               </div>
             </div>
             <div class="proj-thumb-cta">
-              <span class="proj-thumb-caption">Routage à machine à états · reprise des tâches bloquées · human-in-the-loop</span>
-              <span class="proj-thumb-link">Lire l'étude de cas &rarr;</span>
+              <span class="proj-thumb-caption">États · Réinitialisation · Validation humaine</span>
+              <span class="proj-thumb-link">Lire l’étude &rarr;</span>
             </div>
           </div>
         </a>
         <div>
           <div class="project-card-top">
-            <span class="project-type">Orchestration d'agents · Conception système</span>
+            <span class="project-type">Orchestration d’agents · Conception du système</span>
             <span class="project-year">2026</span>
           </div>
-          <h3>Task Router Agent — une couche d'orchestration à machine à états, dans un fichier Markdown</h3>
-          <p class="project-context">Construit en avril 2026 · le tableau reste mon espace de travail quotidien avec l&rsquo;IA</p>
-          <p class="project-description">
-            Un runtime de tâches piloté par LLM, où un simple fichier Markdown sert de plan de contrôle. <strong>Machine à états typée + protocole single-writer + reprise quand une tâche reste bloquée.</strong> Ce que j&rsquo;en retiens : avant de retoucher encore le prompt, il vaut souvent mieux soigner <strong>la façon dont l&rsquo;état est représenté</strong>.
-          </p>
+          <h3>Task Router — Coordonner des agents avec un fichier Markdown</h3>
+          <p class="project-context">Créé en avril 2026 · L’exécution en arrière-plan s’est arrêtée en septembre. J’utilise toujours le tableau.</p>
+          <p class="project-description">Je note mes tâches et leurs dépendances dans un tableau Markdown. Plusieurs agents peuvent travailler en parallèle. Seul l’agent principal met le tableau à jour. Un jour, il m’a demandé pourquoi j’attendais encore la fin d’une tâche déjà terminée. Je n’ai pas testé s’il aurait repéré la même chose dans des notes en texte libre.</p>
           <div class="project-tech">
             <span class="tech-tag">Orchestration d'agents</span>
             <span class="tech-tag">Machine à états</span>
             <span class="tech-tag">Architecture événementielle</span>
-            <span class="tech-tag">Conception de runtime LLM</span>
-            <span class="tech-tag">Markdown as UI</span>
+            <span class="tech-tag">Exécution des LLM</span>
+            <span class="tech-tag">Markdown comme interface</span>
           </div>
           <div class="project-actions">
             <a href="ai-automation-fr.html" class="project-link">
@@ -1324,7 +1281,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
       </div>
 
       <!-- AI Content Workflow System -->
-      <div class="project-card reveal" style="--card-accent: var(--accent-terracotta);">
+      <div class="project-card" style="--card-accent: var(--accent-terracotta);">
         <div class="project-visual" style="display: block;">
           <div class="proj-thumb proj-thumb-pipeline">
             <svg class="pipe-svg" viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
@@ -1346,7 +1303,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
                   <rect x="250" y="0" width="54" height="24" rx="4" fill="#FFFDF9" stroke="#C4735B" stroke-width="1"/>
                   <text x="277" y="15" font-weight="600">Qualité</text>
                   <rect x="310" y="0" width="60" height="24" rx="4" fill="#FFFDF9" stroke="#C9A96E" stroke-width="1.5"/>
-                  <text x="340" y="15" font-weight="600">Data Review</text>
+                  <text x="340" y="15" font-weight="600">Analyse</text>
                 </g>
                 <g stroke="#C4735B" stroke-width="1.2" fill="none" marker-end="url(#a-t-fr)">
                   <line x1="64"  y1="40" x2="68"  y2="40"/>
@@ -1368,8 +1325,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
               </g>
             </svg>
             <div class="proj-thumb-cta">
-              <span class="proj-thumb-caption">Méthodologie data-driven · boucle de feedback</span>
-              <span class="proj-thumb-link">Voir les détails &rarr;</span>
+              <span class="proj-thumb-caption">Les résultats de chaque vidéo guident le choix des sujets suivants</span>
             </div>
           </div>
         </div>
@@ -1381,24 +1337,24 @@ nav .logo,nav .nav-links a{white-space:nowrap}
           <h3>Workflow de contenu IA</h3>
           <p class="project-context">Construit en avril 2026 · un agent, huit skills, un fichier de méthodologie partagé</p>
           <p class="project-description">
-            Un agent avec huit skills pour mes vidéos courtes : filtre de sujets, script, accroche, titre, détection de style IA, benchmark et analyse des données. Après chaque publication, la skill d'analyse réécrit ce que les données ont montré dans un fichier de méthodologie partagé, que le filtre de sujets relit la fois suivante.
+            Pour mes vidéos courtes, j’utilise un agent doté de huit skills. Ils m’aident notamment à trier les sujets, à rédiger les scripts, les accroches et les titres, à repérer les tournures typiques de l’IA et à comparer les performances. Après chaque publication, le skill d’analyse consigne les résultats dans un fichier commun. Le filtre le relit avant de proposer de nouveaux sujets.
           </p>
           <div class="project-finding">
-            <strong>Ce qui a changé :</strong> le fichier de méthodologie a écarté <strong>4 types de contenu</strong> sur la base des données, pas de l&rsquo;intuition.
+            Le filtre écarte désormais <strong>4 types de contenu</strong> en fonction des résultats observés.
           </div>
           <div class="project-tech">
-            <span class="tech-tag">Ingénierie de Prompts</span>
+            <span class="tech-tag">Ingénierie des prompts</span>
             <span class="tech-tag">Conception de skills</span>
-            <span class="tech-tag">Boucles de feedback</span>
-            <span class="tech-tag">Itération Data-Driven</span>
+            <span class="tech-tag">Boucles de rétroaction</span>
+            <span class="tech-tag">Amélioration par les données</span>
           </div>
         </div>
       </div>
 
-      
+
 
       <!-- Rooted -->
-      <div class="project-card reveal" style="--card-accent: var(--accent-sage);">
+      <div class="project-card" style="--card-accent: var(--accent-sage);">
         <a href="https://rooted-azure.vercel.app" target="_blank" rel="noopener" class="project-visual" style="display: block; text-decoration: none;">
           <div style="background: linear-gradient(135deg, #F4F1EA 0%, #EAE3D3 100%); border-radius: var(--radius-md); padding: 2.2rem 1.8rem; position: relative; overflow: hidden; transition: transform 0.35s ease, box-shadow 0.35s ease; cursor: pointer; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; min-height: 260px;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 30px rgba(44,40,37,0.12)';this.querySelector('.vd').style.color='#8FA88A'" onmouseout="this.style.transform='';this.style.boxShadow='';this.querySelector('.vd').style.color=''">
             <div style="display: flex; flex-direction: column; align-items: center; gap: 1.4rem; flex: 1; justify-content: center;">
@@ -1473,7 +1429,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
       </div>
 
       <!-- Function Calling Demo -->
-      <div class="project-card reveal" style="--card-accent: #7A8B9A;">
+      <div class="project-card" style="--card-accent: #7A8B9A;">
         <div>
           <div class="project-card-top">
             <span class="project-type">Démo technique &middot; open source</span>
@@ -1505,13 +1461,13 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 
     </div>
 
-    <div class="reveal" style="margin: 4rem 0 1.25rem;">
+    <div style="margin: 4rem 0 1.25rem;">
       <div class="section-label" style="font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-terracotta);">— Recherche &amp; Modélisation</div>
     </div>
 
     <div class="project-grid">
       <!-- Deloitte Energy Study -->
-      <div class="project-card reveal" style="--card-accent: var(--accent-terracotta);">
+      <div class="project-card" style="--card-accent: var(--accent-terracotta);">
         <div class="project-visual-inline">
           <a href="deloitte-energy-case-study.pdf" download>
             <img src="deloitte-chart.png" width="1388" height="590" alt="Demand Forecast Comparison" loading="lazy">
@@ -1552,9 +1508,9 @@ nav .logo,nav .nav-links a{white-space:nowrap}
       </div>
 
       <!-- Robotics Exposure -->
-      <div class="project-card reveal" style="--card-accent: var(--accent-sage);">
+      <div class="project-card" style="--card-accent: var(--accent-sage);">
         <div class="project-card-top">
-          <span class="project-type">Research · NLP</span>
+          <span class="project-type">Recherche · NLP</span>
           <span class="project-year">2025</span>
         </div>
         <h3>Indice d'exposition à la robotique pour les marchés du travail européens</h3>
@@ -1599,54 +1555,54 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <!-- SKILLS -->
 <section class="skills-section" id="skills">
   <div class="container">
-    <div class="section-header reveal">
-      <div class="section-label">Stack technique</div>
-      <h2>Les outils avec lesquels je travaille</h2>
+    <div class="section-header">
+      <div class="section-label">Boîte à outils</div>
+      <h2>Mes méthodes et mes outils</h2>
     </div>
 
     <div class="skills-grid">
-      <div class="skill-group reveal">
+      <div class="skill-group">
         <div class="skill-icon" style="background: rgba(30,58,95,0.08); color: var(--accent-terracotta);">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
         </div>
-        <h3>Design de systèmes IA</h3>
-        <p>Je conçois, teste et évalue des agents IA, des skills qu'ils exécutent aux vérifications qui disent s'ils se sont améliorés.</p>
+        <h3>Conception de systèmes IA</h3>
+        <p>Je pars du besoin de l’utilisateur pour écrire un skill. J’en tire des critères de réussite et des tests que je peux relancer.</p>
         <div class="skill-items">
           <span class="skill-item">Ingénierie augmentée par l'IA</span>
-          <span class="skill-item">Agent Workflow Design</span>
-          <span class="skill-item">LLM Evaluation</span>
-          <span class="skill-item">Prompt Engineering</span>
-          <span class="skill-item">Context Engineering</span>
+          <span class="skill-item">Flux de travail des agents</span>
+          <span class="skill-item">Évaluation des LLM</span>
+          <span class="skill-item">Ingénierie des prompts</span>
+          <span class="skill-item">Gestion du contexte</span>
         </div>
       </div>
 
-      <div class="skill-group reveal reveal-delay-1">
+      <div class="skill-group">
         <div class="skill-icon" style="background: rgba(30,58,95,0.08); color: var(--accent-sage);">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
         </div>
         <h3>Données & ingénierie</h3>
-        <p>Pour moi, la seule façon de vérifier qu'un système IA marche vraiment, c'est de regarder les données. Chaque décision doit s'appuyer sur des chiffres, pas sur une intuition.</p>
+        <p>Pour comparer deux versions, je garde les mêmes entrées et le même état initial. Je regarde ensuite les résultats, la durée et la consommation de tokens.</p>
         <div class="skill-items">
           <span class="skill-item">Python</span>
-          <span class="skill-item">Machine Learning</span>
+          <span class="skill-item">Apprentissage automatique</span>
           <span class="skill-item">SQL</span>
-          <span class="skill-item">Econometrics</span>
-          <span class="skill-item">Forecasting</span>
-          <span class="skill-item">Data Analysis</span>
+          <span class="skill-item">Économétrie</span>
+          <span class="skill-item">Prévision</span>
+          <span class="skill-item">Analyse de données</span>
         </div>
       </div>
 
-      <div class="skill-group reveal reveal-delay-2">
+      <div class="skill-group">
         <div class="skill-icon" style="background: rgba(30,58,95,0.08); color: var(--accent-gold);">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
         </div>
         <h3>Interculturel · international</h3>
-        <p>J'ai étudié et travaillé à Pékin, Tokyo et Paris. Parler chinois, anglais, japonais et français, ça veut dire moins d'angles morts, et une vraie capacité à comprendre les contextes locaux quand on fait de l'international.</p>
+        <p>J’ai vécu et étudié à Pékin, Tokyo et Paris. Je parle chinois, anglais, japonais et un peu français. Cela m’aide à comprendre le contexte de mes interlocuteurs.</p>
         <div class="skill-items">
-          <span class="skill-item">CN · JP · FR · EN</span>
-          <span class="skill-item">Build in Public</span>
-          <span class="skill-item">International Research</span>
-          <span class="skill-item">Content Strategy</span>
+          <span class="skill-item">CN · EN · JP · FR</span>
+          <span class="skill-item">Partage de projets en cours</span>
+          <span class="skill-item">Recherche internationale</span>
+          <span class="skill-item">Stratégie de contenu</span>
         </div>
       </div>
     </div>
@@ -1656,12 +1612,12 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <!-- EDUCATION -->
 <section class="education-section" id="education">
   <div class="container">
-    <div class="section-header reveal">
+    <div class="section-header">
       <div class="section-label">Formation</div>
       <h2>Où j'ai étudié</h2>
     </div>
 
-    <div class="timeline reveal">
+    <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-year">2026 – 2027</div>
         <h3>MSc — Finance (master professionnel)</h3>
@@ -1709,8 +1665,8 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <section class="contact-section" id="contact">
   <div class="container">
     <div class="section-label">Contact</div>
-    <h2>On en discute ?</h2>
-    <p>Diplômée en juin 2027, je cherche des postes en produit ou en ingénierie IA, avec un stage possible dès janvier 2027. Et si c'est juste pour échanger sur les agents IA et l'évaluation, n'hésitez pas non plus.</p>
+    <h2>On en discute ?</h2>
+    <p>Je termine mon master en juin 2027 et je suis disponible pour un stage dès janvier. Je cherche un poste en produit ou en ingénierie IA. Si vous souhaitez simplement discuter des agents IA et de leur évaluation, écrivez-moi aussi.</p>
     <div class="contact-links">
       <a href="mailto:siyao.zhang00@gmail.com" class="contact-btn primary">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
@@ -1731,7 +1687,7 @@ nav .logo,nav .nav-links a{white-space:nowrap}
 <!-- FOOTER -->
 <footer>
   <div class="container">
-    <p>Fait avec curiosité · Siyao Zhang · 2026</p>
+    <p>Siyao Zhang · 2026</p>
   </div>
 </footer>
 
@@ -1762,17 +1718,6 @@ document.addEventListener('keydown', event => {
 });
 window.matchMedia('(max-width: 900px)').addEventListener('change', () => setMenuOpen(false));
 
-// Scroll reveal
-const revealElements = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-revealElements.forEach(el => observer.observe(el));
 </script>
 
 </body>
