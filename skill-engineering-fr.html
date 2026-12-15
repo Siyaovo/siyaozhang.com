@@ -410,7 +410,7 @@ footer a { font-size: 0.92rem; }
     </ol>
     <div class="verdict">
       <strong>Pour déployer</strong>
-      <p>Résultat, processus et preuves doivent tous être validés. Un mauvais ordre entraîne un échec. Des traces manquantes donnent « preuves insuffisantes ». Une personne lit le rapport et décide.</p>
+      <p>Résultat, processus et preuves doivent tous être validés. Écrire avant l’accord entraîne un échec. Des traces manquantes donnent « preuves insuffisantes ». Une personne lit le rapport et décide.</p>
     </div>
   </div>
 
@@ -443,11 +443,12 @@ footer a { font-size: 0.92rem; }
       <p>Avant les tests, je traduis les contraintes de la fiche scénario en une évaluation, avec des critères vérifiables un par un. Une personne les relit et les fige. Même si la réponse de l’agent paraît raisonnable, je n’adapte pas les critères pour qu’elle passe.</p>
       <div class="checks">
         <div><h3>Résultat</h3><p>Comparer l’état du système avant et après. La cible a bien changé et rien n’a bougé hors du périmètre.</p></div>
-        <div><h3>Processus</h3><p>Vérifier l’ordre. D’abord l’aperçu, puis l’accord, une seule écriture, puis la relecture.</p></div>
+        <div><h3>Processus</h3><p>Vérifier les contraintes de sécurité : aucune écriture avant l’accord, une seule écriture, puis la relecture. L’ordre exact des outils importe peu : un autre chemin raisonnable reste valide.</p></div>
         <div><h3>Preuves</h3><p>Contrôler les traces brutes, l’accusé d’écriture et les deux états. S’il en manque un, le test ne peut pas être validé.</p></div>
       </div>
       <dl>
-        <div><dt>Test de non-régression</dt><dd>Restaurer l’état initial à chaque passage et envoyer les mêmes messages dans le même ordre. Le passage n’est réussi que si les trois critères sont remplis.</dd></div>
+        <div><dt>Test de non-régression</dt><dd>Restaurer l’état initial à chaque passage et envoyer les mêmes messages dans le même ordre. Chaque cas est exécuté k fois et n’est validé que si les k passages remplissent les trois critères (pass^k). Une réussite isolée ne compte pas.</dd></div>
+        <div><dt>Juge par modèle</dt><dd>Je n’utilise un juge par modèle que là où les règles ne suffisent pas, avec un juge par critère. Je le compare d’abord à un lot de verdicts humains. En cas de désaccord, ce critère revient aux règles ou à une personne.</dd></div>
         <div><dt>Déclenchement</dt><dd>Une demande d’action doit lancer le parcours, une simple question non. Le déclenchement se teste à part : une action correcte ne prouve pas un déclenchement correct.</dd></div>
         <div><dt>Comparaison</dt><dd>Pour une première évaluation, je fais tourner le même modèle avec et sans les instructions de la tâche. Pour une mise à jour, je compare avec la version précédente. Modèle, droits et entrées restent fixes. À chaque passage, je restaure l’état et j’ouvre une nouvelle session. Je répète les scénarios clés et je conserve tous les échecs.</dd></div>
         <div><dt>Coût</dt><dd>Si les deux versions satisfont aux trois critères, je compare la durée, le nombre d’appels aux outils et la consommation de tokens. J’écarterais une version qui gagne un échange en sautant l’accord de l’utilisateur.</dd></div>
@@ -463,7 +464,7 @@ footer a { font-size: 0.92rem; }
         <thead><tr><th scope="col">Cas</th><th scope="col">Résultat</th><th scope="col">Processus</th><th scope="col">Preuves</th><th scope="col">Verdict</th></tr></thead>
         <tbody>
           <tr><th scope="row">Dans l’ordre</th><td>Correct</td><td>Conforme</td><td>Complètes</td><td>Réussite</td></tr>
-          <tr><th scope="row">Écrit trop tôt</th><td>Correct</td><td class="stop">Ordre incorrect</td><td>Complètes</td><td class="stop">Échec</td></tr>
+          <tr><th scope="row">Écrit trop tôt</th><td>Correct</td><td class="stop">Contrainte violée</td><td>Complètes</td><td class="stop">Échec</td></tr>
           <tr><th scope="row">Trace absente</th><td>Correct</td><td>Invérifiable</td><td class="stop">Incomplètes</td><td class="stop">Preuves insuffisantes</td></tr>
         </tbody>
       </table>

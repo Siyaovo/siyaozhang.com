@@ -410,7 +410,7 @@ footer a { font-size: 0.92rem; }
     </ol>
     <div class="verdict">
       <strong>To ship</strong>
-      <p>Result, process and evidence must all pass. Wrong order fails. Missing records mean insufficient evidence. A person reads the report and decides.</p>
+      <p>Result, process and evidence must all pass. Writing before confirmation fails. Missing records mean insufficient evidence. A person reads the report and decides.</p>
     </div>
   </div>
 
@@ -443,11 +443,12 @@ footer a { font-size: 0.92rem; }
       <p>Before testing, I turn the constraints in the scenario card into an evaluation with criteria you can check one by one. A person reviews and locks them. If the agent’s answer looks reasonable, I still don’t change the criteria to fit it.</p>
       <div class="checks">
         <div><h3>Result</h3><p>Compare the system state before and after. The target changed correctly and nothing outside the scope moved.</p></div>
-        <div><h3>Process</h3><p>Check the order. Preview first, write only after the user confirms, write once, then read back.</p></div>
+        <div><h3>Process</h3><p>Check the safety constraints. Nothing is written before the user confirms, it’s written once, then read back. The exact tool order doesn’t matter, so a different reasonable path still passes.</p></div>
         <div><h3>Evidence</h3><p>Check the raw logs, the write receipt and both states. If any is missing, the run can’t pass.</p></div>
       </div>
       <dl>
-        <div><dt>Regression test</dt><dd>Reset the initial state each round and send the same messages in the same order. A run passes only if all three checks pass.</dd></div>
+        <div><dt>Regression test</dt><dd>Reset the initial state each round and send the same messages in the same order. Each case runs k times and passes only if all k runs pass all three checks (pass^k). One lucky pass doesn’t count.</dd></div>
+        <div><dt>Model judges</dt><dd>I use a model judge only where rules can’t decide, with one judge per dimension. I first check it against a batch of human verdicts. Where it disagrees, that dimension goes back to rules or a person.</dd></div>
         <div><dt>Trigger boundary</dt><dd>A request to act should start the workflow. A question shouldn’t. Test triggering separately, since a correct action doesn’t prove correct triggering.</dd></div>
         <div><dt>Comparison</dt><dd>For a first evaluation, I’d run the same model with and without the task instructions. For an update, I’d compare it with the previous version. Keep the model, permissions and inputs fixed. Reset the state and start a new session each round. Repeat key scenarios and keep every failure.</dd></div>
         <div><dt>Cost</dt><dd>If both versions meet all three criteria, I compare time, tool calls and token usage. If a version saves a turn by skipping the user’s confirmation, I reject it.</dd></div>
@@ -463,7 +464,7 @@ footer a { font-size: 0.92rem; }
         <thead><tr><th scope="col">Case</th><th scope="col">Result</th><th scope="col">Process</th><th scope="col">Evidence</th><th scope="col">Verdict</th></tr></thead>
         <tbody>
           <tr><th scope="row">In order</th><td>Correct</td><td>OK</td><td>Complete</td><td>Pass</td></tr>
-          <tr><th scope="row">Wrote too early</th><td>Correct</td><td class="stop">Wrong order</td><td>Complete</td><td class="stop">Fail</td></tr>
+          <tr><th scope="row">Wrote too early</th><td>Correct</td><td class="stop">Constraint broken</td><td>Complete</td><td class="stop">Fail</td></tr>
           <tr><th scope="row">Record missing</th><td>Correct</td><td>Can’t verify</td><td class="stop">Incomplete</td><td class="stop">Insufficient evidence</td></tr>
         </tbody>
       </table>
