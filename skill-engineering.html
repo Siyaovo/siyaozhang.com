@@ -296,6 +296,29 @@ footer a { font-size: 0.92rem; }
   .ledger, table, dl div, .checks { break-inside: avoid; }
   section { padding: 1.5rem 0; }
 }
+
+.flow { margin: 0 0 3rem; }
+.flow-svg { display: block; width: 100%; height: auto; margin: 1.2rem 0 0.6rem; font-family: var(--sans); }
+.flow-svg text { fill: var(--ink); }
+.flow-svg .fn { fill: white; stroke: var(--navy); stroke-width: 1.4; }
+.flow-svg .fmodel { stroke-dasharray: 4 4; fill: var(--tint); }
+.flow-svg .fnum { fill: var(--navy); font-weight: 700; }
+.flow-svg .fbox { fill: var(--tint); stroke: #c9d4e1; }
+.flow-svg .flabel { fill: var(--navy) !important; font-weight: 600; letter-spacing: 0.04em; }
+.flow-svg .fe { fill: none; stroke: var(--navy); stroke-width: 1.4; }
+.flow-svg .fdot { stroke-dasharray: 2 4; }
+.flow-svg .frsi { stroke: var(--stop); stroke-dasharray: 6 5; }
+.flow-svg .frsit { fill: var(--stop) !important; }
+.flow-svg .fsmall { fill: var(--muted) !important; }
+.flow-list { display: none; }
+.flow figcaption { font-size: 0.9rem; color: var(--muted); }
+@media (max-width: 680px) {
+  .flow-svg { display: none; }
+  .flow-list { display: block; padding-left: 1.4rem; margin: 1rem 0; }
+  .flow-list li { margin: 0.3rem 0; }
+  .flow-list li::marker { color: var(--navy); font-weight: 600; }
+  .flow-list .frsil { list-style: none; margin-top: 0.6rem; margin-left: -1.4rem; color: var(--stop); font-size: 0.94rem; }
+}
 </style>
 </head>
 <body>
@@ -325,6 +348,54 @@ footer a { font-size: 0.92rem; }
     <p class="intro">When an agent can change business data, a correct result doesn’t prove it did the right thing. If it wrote the change before the user confirmed, the final state alone would never tell you.</p>
     <p class="disclosure">I proposed and led the design of this method at Yuanmu. The team reviewed it and tried the tests in a development environment. This page describes the method and the template structure only. It contains no client information, business data or real run results.</p>
   </header>
+
+  <section class="flow" id="flow" aria-labelledby="flow-title">
+    <p class="eyebrow">The whole loop</p>
+    <h2 id="flow-title">From requirements to release, and back</h2>
+    <p>Acceptance is one step. Here is the full path an agent takes: write, test and fix in a development environment, ship only after the acceptance report, then feed production issues back into the next round of requirements.</p>
+    <figure>
+<svg class="flow-svg" viewBox="0 0 1000 410" role="img" aria-label="Flow of an agent from requirements to release">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1e3a5f"/></marker><marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#923e26"/></marker></defs>
+<rect x="165" y="34" width="510" height="210" rx="12" class="fbox"/>
+<text x="420" y="60" text-anchor="middle" class="flabel" font-size="13">Development loop</text>
+<path d="M85 278 C85 170 120 114 176 114" class="fe " marker-end="url(#fa)"/>
+<path d="M310 104 L346 104" class="fe " marker-end="url(#fa)"/>
+<path d="M350 126 L314 126" class="fe " marker-end="url(#fa)"/>
+<path d="M480 114 L526 114" class="fe " marker-end="url(#fa)"/>
+<path d="M660 114 L701 114" class="fe " marker-end="url(#fa)"/>
+<path d="M815 114 L846 114" class="fe " marker-end="url(#fa)"/>
+<path d="M915 140 L915 276" class="fe " marker-end="url(#fa)"/>
+<path d="M415 270 L415 146" class="fe fdot" marker-end="url(#fa)"/>
+<path d="M915 332 C915 382 880 386 830 386 L170 386 C110 386 85 380 85 336" class="fe frsi" marker-end="url(#fb)"/>
+<text x="330" y="172" text-anchor="middle" class="fsmall" font-size="11">Fails: revise</text>
+<rect x="15" y="280" width="140" height="52" rx="8" class="fn"/>
+<text x="85.0" y="301.4" text-anchor="middle" font-size="13"><tspan class="fnum">1</tspan> Research</text>
+<text x="85.0" y="319.0" text-anchor="middle" font-size="13">needs · data</text>
+<rect x="180" y="88" width="130" height="52" rx="8" class="fn"/>
+<text x="245.0" y="109.5" text-anchor="middle" font-size="13"><tspan class="fnum">2</tspan> Write task</text>
+<text x="245.0" y="127.0" text-anchor="middle" font-size="13">instructions</text>
+<rect x="350" y="88" width="130" height="52" rx="8" class="fn"/>
+<text x="415.0" y="109.5" text-anchor="middle" font-size="13"><tspan class="fnum">3</tspan> Test the</text>
+<text x="415.0" y="127.0" text-anchor="middle" font-size="13">agent’s runs</text>
+<rect x="530" y="88" width="130" height="52" rx="8" class="fn"/>
+<text x="595.0" y="109.5" text-anchor="middle" font-size="13"><tspan class="fnum">4</tspan> Acceptance</text>
+<text x="595.0" y="127.0" text-anchor="middle" font-size="13">report</text>
+<rect x="705" y="88" width="110" height="52" rx="8" class="fn"/>
+<text x="760.0" y="118.5" text-anchor="middle" font-size="13"><tspan class="fnum">5</tspan> Ship</text>
+<rect x="850" y="88" width="130" height="52" rx="8" class="fn"/>
+<text x="915.0" y="118.5" text-anchor="middle" font-size="13"><tspan class="fnum">6</tspan> Users</text>
+<rect x="850" y="280" width="130" height="52" rx="8" class="fn"/>
+<text x="915.0" y="310.6" text-anchor="middle" font-size="13"><tspan class="fnum">7</tspan> Troubleshoot</text>
+<rect x="335" y="272" width="160" height="52" rx="8" class="fn fmodel"/>
+<text x="415" y="293.4" text-anchor="middle" font-size="13">Model comparison</text>
+<text x="415" y="311.0" text-anchor="middle" class="fsmall" font-size="11">when a test fails</text>
+<rect x="268" y="374" width="463" height="24" fill="white"/>
+<text x="500" y="391" text-anchor="middle" class="frsit" font-size="12">RSI: replay runs on a schedule to catch what slipped through (proposal)</text>
+</svg>
+      <ol class="flow-list"><li>Research · needs · data</li><li>Write task instructions</li><li>Test the agent’s runs</li><li>Acceptance report</li><li>Ship</li><li>Users</li><li>Troubleshoot</li><li class="frsil">RSI: replay runs on a schedule to catch what slipped through (proposal)</li></ol>
+      <figcaption>Solid lines show steps the team actually ran. The dashed RSI loop is still a proposal. The acceptance sequence below zooms in on step 4.</figcaption>
+    </figure>
+  </section>
 
   <div class="ledger" aria-label="Acceptance sequence for an agent that writes data" role="group">
     <div class="ledger-top">Agents that write data · Acceptance sequence<span>Method</span></div>

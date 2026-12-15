@@ -296,6 +296,29 @@ footer a { font-size: 0.92rem; }
   .ledger, table, dl div, .checks { break-inside: avoid; }
   section { padding: 1.5rem 0; }
 }
+
+.flow { margin: 0 0 3rem; }
+.flow-svg { display: block; width: 100%; height: auto; margin: 1.2rem 0 0.6rem; font-family: var(--sans); }
+.flow-svg text { fill: var(--ink); }
+.flow-svg .fn { fill: white; stroke: var(--navy); stroke-width: 1.4; }
+.flow-svg .fmodel { stroke-dasharray: 4 4; fill: var(--tint); }
+.flow-svg .fnum { fill: var(--navy); font-weight: 700; }
+.flow-svg .fbox { fill: var(--tint); stroke: #c9d4e1; }
+.flow-svg .flabel { fill: var(--navy) !important; font-weight: 600; letter-spacing: 0.04em; }
+.flow-svg .fe { fill: none; stroke: var(--navy); stroke-width: 1.4; }
+.flow-svg .fdot { stroke-dasharray: 2 4; }
+.flow-svg .frsi { stroke: var(--stop); stroke-dasharray: 6 5; }
+.flow-svg .frsit { fill: var(--stop) !important; }
+.flow-svg .fsmall { fill: var(--muted) !important; }
+.flow-list { display: none; }
+.flow figcaption { font-size: 0.9rem; color: var(--muted); }
+@media (max-width: 680px) {
+  .flow-svg { display: none; }
+  .flow-list { display: block; padding-left: 1.4rem; margin: 1rem 0; }
+  .flow-list li { margin: 0.3rem 0; }
+  .flow-list li::marker { color: var(--navy); font-weight: 600; }
+  .flow-list .frsil { list-style: none; margin-top: 0.6rem; margin-left: -1.4rem; color: var(--stop); font-size: 0.94rem; }
+}
 </style>
 </head>
 <body>
@@ -325,6 +348,54 @@ footer a { font-size: 0.92rem; }
     <p class="intro">Quand un agent peut modifier des données métier, un résultat correct ne prouve pas qu’il a bien agi. S’il a écrit avant l’accord de l’utilisateur, l’état final ne le montre pas.</p>
     <p class="disclosure">Chez Yuanmu, j’ai proposé cette méthode et piloté sa conception. L’équipe l’a examinée et a testé la procédure en environnement de développement. Cette page décrit la méthode et la structure des fiches. Elle ne contient ni information client, ni donnée métier, ni résultat d’exécution réel.</p>
   </header>
+
+  <section class="flow" id="flow" aria-labelledby="flow-title">
+    <p class="eyebrow">Le cycle complet</p>
+    <h2 id="flow-title">Des besoins au déploiement, puis retour aux besoins</h2>
+    <p>La validation n’est qu’une étape. Voici le parcours complet d’un agent : rédiger, tester et corriger en environnement de développement, déployer seulement après le rapport de validation, puis renvoyer les problèmes de production vers les besoins du cycle suivant.</p>
+    <figure>
+<svg class="flow-svg" viewBox="0 0 1000 410" role="img" aria-label="Parcours d’un agent, des besoins au déploiement">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1e3a5f"/></marker><marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#923e26"/></marker></defs>
+<rect x="165" y="34" width="510" height="210" rx="12" class="fbox"/>
+<text x="420" y="60" text-anchor="middle" class="flabel" font-size="13">Boucle de développement</text>
+<path d="M85 278 C85 170 120 114 176 114" class="fe " marker-end="url(#fa)"/>
+<path d="M310 104 L346 104" class="fe " marker-end="url(#fa)"/>
+<path d="M350 126 L314 126" class="fe " marker-end="url(#fa)"/>
+<path d="M480 114 L526 114" class="fe " marker-end="url(#fa)"/>
+<path d="M660 114 L701 114" class="fe " marker-end="url(#fa)"/>
+<path d="M815 114 L846 114" class="fe " marker-end="url(#fa)"/>
+<path d="M915 140 L915 276" class="fe " marker-end="url(#fa)"/>
+<path d="M415 270 L415 146" class="fe fdot" marker-end="url(#fa)"/>
+<path d="M915 332 C915 382 880 386 830 386 L170 386 C110 386 85 380 85 336" class="fe frsi" marker-end="url(#fb)"/>
+<text x="330" y="172" text-anchor="middle" class="fsmall" font-size="11">Échec : corriger</text>
+<rect x="15" y="280" width="140" height="52" rx="8" class="fn"/>
+<text x="85.0" y="301.4" text-anchor="middle" font-size="13"><tspan class="fnum">1</tspan> Étude</text>
+<text x="85.0" y="319.0" text-anchor="middle" font-size="13">besoins · données</text>
+<rect x="180" y="88" width="130" height="52" rx="8" class="fn"/>
+<text x="245.0" y="109.5" text-anchor="middle" font-size="13"><tspan class="fnum">2</tspan> Rédiger les</text>
+<text x="245.0" y="127.0" text-anchor="middle" font-size="13">instructions</text>
+<rect x="350" y="88" width="130" height="52" rx="8" class="fn"/>
+<text x="415.0" y="109.5" text-anchor="middle" font-size="13"><tspan class="fnum">3</tspan> Tester</text>
+<text x="415.0" y="127.0" text-anchor="middle" font-size="13">l’agent</text>
+<rect x="530" y="88" width="130" height="52" rx="8" class="fn"/>
+<text x="595.0" y="109.5" text-anchor="middle" font-size="13"><tspan class="fnum">4</tspan> Rapport de</text>
+<text x="595.0" y="127.0" text-anchor="middle" font-size="13">validation</text>
+<rect x="705" y="88" width="110" height="52" rx="8" class="fn"/>
+<text x="760.0" y="118.5" text-anchor="middle" font-size="13"><tspan class="fnum">5</tspan> Déploiement</text>
+<rect x="850" y="88" width="130" height="52" rx="8" class="fn"/>
+<text x="915.0" y="118.5" text-anchor="middle" font-size="13"><tspan class="fnum">6</tspan> Utilisation</text>
+<rect x="850" y="280" width="130" height="52" rx="8" class="fn"/>
+<text x="915.0" y="310.6" text-anchor="middle" font-size="13"><tspan class="fnum">7</tspan> Diagnostic</text>
+<rect x="335" y="272" width="160" height="52" rx="8" class="fn fmodel"/>
+<text x="415" y="293.4" text-anchor="middle" font-size="13">Comparer les modèles</text>
+<text x="415" y="311.0" text-anchor="middle" class="fsmall" font-size="11">si un test échoue</text>
+<rect x="259" y="374" width="482" height="24" fill="white"/>
+<text x="500" y="391" text-anchor="middle" class="frsit" font-size="12">RSI : relire les exécutions régulièrement pour repérer les oublis (projet)</text>
+</svg>
+      <ol class="flow-list"><li>Étude · besoins · données</li><li>Rédiger les instructions</li><li>Tester l’agent</li><li>Rapport de validation</li><li>Déploiement</li><li>Utilisation</li><li>Diagnostic</li><li class="frsil">RSI : relire les exécutions régulièrement pour repérer les oublis (projet)</li></ol>
+      <figcaption>Les traits pleins sont des étapes que l’équipe a réellement suivies. La boucle RSI en pointillés reste un projet. L’ordre de validation ci-dessous détaille l’étape 4.</figcaption>
+    </figure>
+  </section>
 
   <div class="ledger" aria-label="Ordre de validation d’un agent qui écrit des données" role="group">
     <div class="ledger-top">Agents qui écrivent des données · Ordre de validation<span>Méthode</span></div>
