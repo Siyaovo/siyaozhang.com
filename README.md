@@ -20,3 +20,4 @@ Every published version has a git tag, so any of them can be restored with `git 
 - `v2026-11-08-no-harness`: removes that card again
 - `v2026-12-15-redesign`: Agent case study first, with a fictional seat example; English and French localised
 - `v2026-12-15-harness`: seat example removed; agent harness and evaluation method with flow and RSI diagrams; personal summary in the hero; one Yuanmu card; leadership after projects
+- `v2026-12-15-own-method`: method described as my own way of working; economics and finance background
