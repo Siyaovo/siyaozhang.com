@@ -1034,6 +1034,7 @@ body{font-family:var(--font-sans);line-height:1.85;letter-spacing:.01em}
 h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter-spacing:.02em}
 .project-context,em,i{font-style:normal}
 .project-description,.project-finding,.about-text p{text-align:justify;text-justify:inter-ideograph}
+.ticket .hero-flow { display: block; width: 100%; height: auto; font-family: inherit; }
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:image" content="https://siyaozhang.com/img/og.jpg">
@@ -1068,20 +1069,44 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
       <h1>我做 AI Agent，<br><span class="accent">也搭它的 harness。</span></h1>
       <p class="hero-description">经济学和金融出身，在北京、东京、巴黎读书。被 AI 吸引后，我一直自己动手做：调度 Agent 的小工具、短视频内容工作流、交互原型，这个网站也是边做边改的。在圆木做 Agent 时，我把自己的工作方法整理成了一套 <strong>Agent harness 和评测流程</strong>。</p>
       <div class="hero-actions">
-        <a class="primary" href="skill-engineering-zh.html">看我怎么验收一个 Agent <span aria-hidden="true">→</span></a>
+        <a class="primary" href="skill-engineering-zh.html">看我的 Agent harness <span aria-hidden="true">→</span></a>
         <a class="secondary" href="#contact">联系我</a>
       </div>
       <p class="hero-availability">2027 年 1 月起可实习 · 6 月毕业 · AI 产品与工程</p>
     </div>
-    <a class="ticket" href="skill-engineering-zh.html">
-      <div class="ticket-head">Agent 验收<span>三项都过才放行</span></div>
+    <a class="ticket" href="skill-engineering-zh.html#flow">
+      <div class="ticket-head">Agent harness<span>全流程</span></div>
       <div class="ticket-body">
-        <p class="ticket-ask">「先给我看看，确认了再改。」</p>
-        <div class="ticket-row"><b>1</b><span class="steps">结果 · 前后状态逐项对照</span><strong>必查</strong></div>
-        <div class="ticket-row"><b>2</b><span class="steps">过程 · 确认后才写入，只写一次</span><strong>必查</strong></div>
-        <div class="ticket-row"><b>3</b><span class="steps">证据 · 记录、回执、前后状态齐全</span><strong>必查</strong></div>
+          <svg class="hero-flow" viewBox="0 0 400 186" role="img" aria-label="Agent 从需求到上线的流程">
+          <defs><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1e3a5f"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#923e26"/></marker></defs>
+          <rect x="100" y="14" width="186" height="66" rx="10" fill="#f3f6fa" stroke="#c9d4e1"/>
+          <text x="193" y="98" text-anchor="middle" font-size="11" fill="#56687c">开发环境内循环</text>
+          <path d="M80 47 L106 47" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M182 41 L200 41" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M204 53 L186 53" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M276 47 L308 47" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M351 64 L351 124" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M312 145 L280 145" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M204 145 L186 145" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M110 145 L58 145 Q45 145 45 132 L45 68" fill="none" stroke="#923e26" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#hb)"/>
+          <text x="50" y="178" font-size="11" fill="#923e26">RSI 回放（方案）</text>
+          <rect x="10" y="30" width="70" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="45.0" y="51.7" text-anchor="middle" font-size="13" fill="#121820">需求</text>
+          <rect x="110" y="30" width="72" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="146.0" y="51.7" text-anchor="middle" font-size="13" fill="#121820">写说明</text>
+          <rect x="204" y="30" width="72" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="240.0" y="51.7" text-anchor="middle" font-size="13" fill="#121820">测试</text>
+          <rect x="312" y="30" width="78" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="351.0" y="51.7" text-anchor="middle" font-size="13" fill="#121820">验收</text>
+          <rect x="312" y="128" width="78" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="351.0" y="149.7" text-anchor="middle" font-size="13" fill="#121820">上线</text>
+          <rect x="204" y="128" width="72" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="240.0" y="149.7" text-anchor="middle" font-size="13" fill="#121820">使用</text>
+          <rect x="110" y="128" width="72" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="146.0" y="149.7" text-anchor="middle" font-size="13" fill="#121820">排查</text>
+          </svg>
       </div>
-      <div class="ticket-foot">结果对了，为什么还可能不放行？<span aria-hidden="true">→</span></div>
+      <div class="ticket-foot">从需求到上线，再回到需求<span aria-hidden="true">→</span></div>
     </a>
   </div>
 </section>
@@ -1092,10 +1117,9 @@ h1,h2,h3,.section-header h2{font-family:var(--font-serif);font-weight:700;letter
     <div class="about-content">
       <div class="about-text">
         <div class="section-label">关于我</div>
-        <p>让 Agent 动手之前，我会先问一句「哪些东西它绝对不能动？」</p>
-        <p>想改什么，用户通常会说。哪些东西得原样留着，大家往往觉得理所当然。我会把这些也写进验收标准，再对照系统里前后的状态，逐项检查。</p>
-        <p>更早之前，我在北京读经济和日语，去东京交换了一年，后来拿国家留学基金委的奖学金在巴黎读了两年硕士。2026 年开始用 Claude Code 做东西，这个网站也是一个边做边改的原型。</p>
-        <p>工作之外，我会拍一些学 AI、聊科技的短视频，有空就出去旅行。</p>
+        <p>我喜欢把一件事拆到每一步都看得清。做 Agent 是这样，学东西也是：为了弄懂 Agent 框架，我不用框架手写过一个 tool-use 循环；为了讲清一个汉字是怎么来的，我做了一个交互原型。</p>
+        <p>我说中文、英语、日语和法语。大学时带过 60 人的志愿者团队，给北京冬奥会培训过学生志愿者。</p>
+        <p>工作之外，我会拍学 AI、聊科技的短视频，有空就出去旅行。</p>
       </div>
       <div class="about-details">
         <div class="detail-group">

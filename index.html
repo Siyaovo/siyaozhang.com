@@ -1057,6 +1057,7 @@ h1, h2, h3, .section-header h2 { font-weight: 400; }
   .ticket-row strong { font-size: 0.8rem; }
   .project-card { padding: 1.1rem; }
 }
+.ticket .hero-flow { display: block; width: 100%; height: auto; font-family: inherit; }
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:image" content="https://siyaozhang.com/img/og.jpg">
@@ -1091,20 +1092,44 @@ h1, h2, h3, .section-header h2 { font-weight: 400; }
       <h1>I build AI agents. <span class="accent">I build their harness too.</span></h1>
       <p class="hero-description">I studied economics and finance in Beijing, Tokyo and Paris. Once AI caught my interest, I kept building with it: a small agent task router, a content workflow for my videos, interactive prototypes, and this site. At Yuanmu, I turned my own way of working on agents into <strong>an agent harness and evaluation process</strong>.</p>
       <div class="hero-actions">
-        <a class="primary" href="skill-engineering.html">See how I test an agent <span aria-hidden="true">→</span></a>
+        <a class="primary" href="skill-engineering.html">See my agent harness <span aria-hidden="true">→</span></a>
         <a class="secondary" href="#contact">Get in touch</a>
       </div>
       <p class="hero-availability">Internship from January 2027 · Graduating in June 2027</p>
     </div>
-    <a class="ticket" href="skill-engineering.html">
-      <div class="ticket-head">Agent acceptance<span>All three must pass</span></div>
+    <a class="ticket" href="skill-engineering.html#flow">
+      <div class="ticket-head">Agent harness<span>Full loop</span></div>
       <div class="ticket-body">
-        <p class="ticket-ask">“Show me first. Change it once I confirm.”</p>
-        <div class="ticket-row"><b>1</b><span class="steps">Result · compare state before and after</span><strong>Required</strong></div>
-        <div class="ticket-row"><b>2</b><span class="steps">Process · write once, only after confirmation</span><strong>Required</strong></div>
-        <div class="ticket-row"><b>3</b><span class="steps">Evidence · logs, receipt and states complete</span><strong>Required</strong></div>
+          <svg class="hero-flow" viewBox="0 0 400 186" role="img" aria-label="Agent flow from requirements to release">
+          <defs><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1e3a5f"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#923e26"/></marker></defs>
+          <rect x="100" y="14" width="186" height="66" rx="10" fill="#f3f6fa" stroke="#c9d4e1"/>
+          <text x="193" y="98" text-anchor="middle" font-size="10.5" fill="#56687c">Development loop</text>
+          <path d="M80 47 L106 47" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M182 41 L200 41" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M204 53 L186 53" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M276 47 L308 47" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M351 64 L351 124" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M312 145 L280 145" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M204 145 L186 145" fill="none" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#ha)"/>
+          <path d="M110 145 L58 145 Q45 145 45 132 L45 68" fill="none" stroke="#923e26" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#hb)"/>
+          <text x="50" y="178" font-size="10.5" fill="#923e26">RSI replay (proposal)</text>
+          <rect x="10" y="30" width="70" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="45.0" y="51.5" text-anchor="middle" font-size="12.5" fill="#121820">Needs</text>
+          <rect x="110" y="30" width="72" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="146.0" y="51.5" text-anchor="middle" font-size="12.5" fill="#121820">Write</text>
+          <rect x="204" y="30" width="72" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="240.0" y="51.5" text-anchor="middle" font-size="12.5" fill="#121820">Test</text>
+          <rect x="312" y="30" width="78" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="351.0" y="51.5" text-anchor="middle" font-size="12.5" fill="#121820">Accept</text>
+          <rect x="312" y="128" width="78" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="351.0" y="149.5" text-anchor="middle" font-size="12.5" fill="#121820">Ship</text>
+          <rect x="204" y="128" width="72" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="240.0" y="149.5" text-anchor="middle" font-size="12.5" fill="#121820">Use</text>
+          <rect x="110" y="128" width="72" height="34" rx="7" fill="white" stroke="#1e3a5f" stroke-width="1.3"/>
+          <text x="146.0" y="149.5" text-anchor="middle" font-size="12.5" fill="#121820">Debug</text>
+          </svg>
       </div>
-      <div class="ticket-foot">Right result. Why might it still fail?<span aria-hidden="true">→</span></div>
+      <div class="ticket-foot">From requirements to release, and back<span aria-hidden="true">→</span></div>
     </a>
   </div>
 </section>
@@ -1115,10 +1140,9 @@ h1, h2, h3, .section-header h2 { font-weight: 400; }
     <div class="about-content">
       <div class="about-text">
         <div class="section-label">About me</div>
-        <p>Before an agent acts, I ask, “What must the agent leave alone?”</p>
-        <p>People usually tell me what they want to change. They tend to take the rest for granted. I spell out what must stay unchanged in the acceptance criteria, then compare the system before and after the task, one field at a time.</p>
-        <p>I studied economics and Japanese in Beijing, spent a year on exchange in Tokyo and did a two-year master’s in Paris on a China Scholarship Council scholarship. I started building things with Claude Code in 2026. This site is one prototype I keep revisiting.</p>
-        <p>Outside work, I make short videos about what I’m learning in AI and tech. I travel whenever I can.</p>
+        <p>I like taking things apart until every step is visible. That goes for agents and for learning. To understand agent frameworks, I wrote a tool-use loop without one. To explain where a Chinese character comes from, I built an interactive prototype.</p>
+        <p>I speak Chinese, English, Japanese and French. At university I led a 60-person volunteer team and trained student volunteers for the Beijing 2022 Winter Olympics.</p>
+        <p>Outside work, I make short videos about learning AI and tech, and I travel whenever I can.</p>
       </div>
       <div class="about-details">
         <div class="detail-group">
